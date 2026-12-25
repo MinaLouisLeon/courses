@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "typescript",
+    "oxc",
+    "node"
+  ],
+  "ignorePatterns": [
+    "tasks/**",
+    "assignments/**",
+    "**/mutants/**"
+  ],
+  "rules": {
+    "no-console": "off"
+  }
+}
