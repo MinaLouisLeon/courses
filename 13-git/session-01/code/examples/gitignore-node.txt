@@ -1,0 +1,27 @@
+# A .gitignore for a Node.js / Vite / React project. Copy it to your project as .gitignore.
+# Dependencies: installed from package-lock.json by npm ci, never committed
+node_modules/
+
+# Build output and reports: made by the tools, made again in CI
+dist/
+build/
+coverage/
+reports/
+*.tsbuildinfo
+
+# Secrets and local settings: never in a repository (commit a .env.example with placeholders instead)
+.env
+.env.*
+!.env.example
+
+# Logs, caches, operating-system and editor files
+*.log
+npm-debug.log*
+.vite/
+.eslintcache
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

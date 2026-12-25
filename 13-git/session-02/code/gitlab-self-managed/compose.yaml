@@ -1,0 +1,46 @@
+# GitLab Community Edition, self-managed, in Docker: for a demo or a lab, on one computer.
+#   docker compose up -d          then wait 3–5 minutes: docker compose ps until gitlab is "healthy"
+#   http://localhost:8929         sign in as root (password: see README.md)
+#
+# GitLab doesn't run on Windows directly. On Windows this runs inside Docker Desktop's Linux VM (WSL 2); GitLab's
+# documentation lists Docker Desktop for Windows as not officially supported, so use it to learn, and a Linux server
+# for real work. Named volumes (not folders from C:\) avoid the file-permission problems it warns about.
+name: gitlab
+
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:19.6.3-ce.0 # pinned: upgrade one minor version at a time, following GitLab's upgrade path
+    hostname: localhost
+    restart: unless-stopped
+    shm_size: 256m
+    ports:
+      - "127.0.0.1:8929:8929" # the web interface and Git over HTTP
+      - "127.0.0.1:2224:22" # Git over SSH (port 22 is usually taken)
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'http://localhost:8929'
+        gitlab_rails['gitlab_shell_ssh_port'] = 2224
+        # Smaller footprint for a laptop (GitLab's "constrained environments" settings)
+        puma['worker_processes'] = 0
+        sidekiq['concurrency'] = 10
+        prometheus_monitoring['enable'] = false
+        gitlab_rails['env'] = { 'MALLOC_CONF' => 'dirty_decay_ms:1000,muzzy_decay_ms:1000' }
+    volumes:
+      - gitlab-config:/etc/gitlab
+      - gitlab-logs:/var/log/gitlab
+      - gitlab-data:/var/opt/gitlab
+
+  # A runner executes the CI jobs of .gitlab-ci.yml, each in a fresh container. Register it once (README.md).
+  runner:
+    image: gitlab/gitlab-runner:v19.6.0 # keep the runner's major.minor in step with GitLab's
+    restart: unless-stopped
+    depends_on: [gitlab]
+    volumes:
+      - runner-config:/etc/gitlab-runner
+      - /var/run/docker.sock:/var/run/docker.sock # the runner starts job containers through Docker
+
+volumes:
+  gitlab-config: {}
+  gitlab-logs: {}
+  gitlab-data: {}
+  runner-config: {}
