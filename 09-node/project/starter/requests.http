@@ -1,0 +1,63 @@
+# Try the API from VS Code (REST Client extension) or JetBrains: npm run seed, npm run dev, then "Send Request".
+# Or open http://localhost:4000/api/docs for the same calls in Swagger UI.
+@api = http://localhost:4000/api
+
+### Register (gives a token)
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "name": "Nour", "email": "nour@example.com", "password": "pyramids-2026" }
+
+### Sign in: copy the token into @token below
+# @name login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "nour@example.com", "password": "pyramids-2026" }
+
+###
+@token = {{login.response.body.token}}
+
+### Who am I?
+GET {{api}}/auth/me
+Authorization: Bearer {{token}}
+
+### Products (public)
+GET {{api}}/products?category=Audio&sort=price
+
+### Place an order
+POST {{api}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "lines": [{ "id": "lamp", "qty": 1 }, { "id": "hub", "qty": 2 }],
+  "customer": { "fullName": "Nour Hassan", "email": "nour@example.com", "mobile": "01012345678" },
+  "address": { "governorate": "Alexandria", "city": "Smouha", "street": "14 Victor Emmanuel St." },
+  "payment": "card"
+}
+
+### My orders
+GET {{api}}/orders/mine
+Authorization: Bearer {{token}}
+
+### Admin: sign in as the seeded admin
+# @name adminLogin
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@shoplite.test", "password": "shoplite-admin" }
+
+### Admin: every order, newest first
+GET {{api}}/orders?page=1
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Admin: mark an order shipped
+PATCH {{api}}/orders/SL-1001/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "status": "shipped" }
+
+### Health (what the platform checks)
+GET {{api}}/health

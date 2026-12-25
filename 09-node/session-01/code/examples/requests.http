@@ -1,0 +1,31 @@
+# Requests for examples/06-routing.ts. In VS Code, install the "REST Client" extension and click "Send Request"
+# above each one (or use curl, Postman, Bruno or Thunder Client).
+
+GET http://localhost:3006/api/notes
+
+###
+GET http://localhost:3006/api/notes/2
+
+###
+GET http://localhost:3006/api/search?q=lamp
+
+###
+POST http://localhost:3006/api/notes
+Content-Type: application/json
+
+{ "text": "Call the courier" }
+
+###
+POST http://localhost:3006/api/notes
+Content-Type: application/json
+
+{ "text": "" }
+
+###
+PUT http://localhost:3006/api/notes/1/done
+
+###
+GET http://localhost:3006/files/manuals/lamp.pdf
+
+###
+GET http://localhost:3006/api/products/audio

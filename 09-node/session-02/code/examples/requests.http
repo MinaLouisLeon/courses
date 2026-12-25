@@ -1,0 +1,51 @@
+# Requests for the Session 2 examples and the API (npm run dev, port 4000). VS Code: REST Client extension.
+
+### 01: the chain (watch the terminal)
+GET http://localhost:3101/api/hello
+
+### 01: next("route")
+GET http://localhost:3101/api/maybe?skip=1
+
+### 02: send this four times in a minute: the fourth is 429
+POST http://localhost:3102/api/newsletter
+Content-Type: application/json
+
+{ "email": "salma@example.com" }
+
+### 02: not JSON → 415 (restart example 02 first, or the rate limit answers 429)
+POST http://localhost:3102/api/newsletter
+Content-Type: text/plain
+
+salma@example.com
+
+### 03: JSON and form bodies
+POST http://localhost:3103/api/echo
+Content-Type: application/x-www-form-urlencoded
+
+email=omar%40example.com&gift=yes
+
+### 04: nested router with mergeParams
+GET http://localhost:3104/api/v1/products/lamp/reviews
+
+### 05: query validation
+GET http://localhost:3105/api/products?page=0&limit=500&sort=random
+
+### 06: an async error
+GET http://localhost:3106/async
+
+### API: filters, sorting, pages
+GET http://localhost:4000/api/products?category=accessories&sort=-price&page=1&limit=10
+
+### API: create (needs the key)
+POST http://localhost:4000/api/products
+X-Api-Key: dev-admin-key
+Content-Type: application/json
+
+{ "id": "lamp-mini", "name": "Arc mini lamp", "category": "Accessories", "price": 450, "short": "A small lamp." }
+
+### API: invalid body
+POST http://localhost:4000/api/products
+X-Api-Key: dev-admin-key
+Content-Type: application/json
+
+{ "id": "Lamp Mini", "price": "450" }
