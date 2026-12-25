@@ -1,2 +1,16 @@
 /React-Track Leaders V2.docx
 /docs/
+
+# build
+node_modules/
+*.html.tmp
+dist/
+
+# generated
+coverage/
+reports/
+sandbox/
+.transfer/
+*.tsbuildinfo
+.env.local
+shoplite/api/.env
