@@ -1,0 +1,6 @@
+# Prettier also skips what .gitignore lists
+package-lock.json
+# Kept messy on purpose: run "npx prettier examples/01-style/messy.tsx" to see Prettier's version
+examples/01-style/messy.tsx
+# Task starters are yours to format: npm run task checks them
+tasks/

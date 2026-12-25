@@ -1,0 +1,74 @@
+PR #42 "Recently viewed products" by a new teammate
+Adds a strip of the last products a visitor looked at, under the product page.
+
+diff --git a/src/features/products/ProductPage.tsx b/src/features/products/ProductPage.tsx
+@@ -12,6 +12,7 @@ import { Accordion } from "../../components/Accordion.tsx";
+ import { Reviews } from "../reviews/Reviews.tsx";
++import RecentlyViewed from "../recent/RecentlyViewed";
+ 
+@@ -98,6 +99,8 @@ export function ProductPage() {
+       <Reviews product={product} />
+ 
++      <RecentlyViewed current={product.id} />
++
+       {related.length > 0 && (
+
+diff --git a/src/features/recent/RecentlyViewed.tsx b/src/features/recent/RecentlyViewed.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/features/recent/RecentlyViewed.tsx
+@@ -0,0 +1,58 @@
++import { useState, useEffect } from 'react'
++import { useNavigate } from "react-router";
++
++export const saveRecent = (id: string) => {
++  let ids = JSON.parse(localStorage.getItem('recent')!)
++  ids = [id, ...ids.filter((x: any) => x != id)].slice(0, 8)
++  localStorage.setItem('recent', JSON.stringify(ids))
++}
++
++export default function RecentlyViewed(props: any) {
++  const [ids, setIds] = useState<string[]>([])
++  const [data2, setData2] = useState<any[]>([])
++  const [count, setCount] = useState(0)
++  const navigate = useNavigate()
++
++  saveRecent(props.current)
++
++  useEffect(() => {
++    setIds(JSON.parse(localStorage.getItem('recent')!))
++  }, [])
++
++  useEffect(() => {
++    console.log('loading recent', ids)
++    fetch('http://localhost:4000/api/products')
++      .then(r => r.json())
++      .then(all => {
++        setData2(all.filter((p: any) => ids.includes(p.id) && p.id != props.current))
++      })
++  }, [ids])
++
++  useEffect(() => {
++    setCount(data2.length)
++  }, [data2])
++
++  if (count == 0) return null
++
++  return (
++    <div className="mt-5">
++      <div className="h3">Recently viewed ({count})</div>
++      <div className="d-flex gap-3 overflow-auto">
++        {data2.map((p, i) => (
++          <div key={i} className="card" style={{ width: 180 }} onClick={() => navigate('/products/' + p.id)}>
++            <img src={p.image} />
++            <div className="card-body">
++              <div className="fw-bold">{p.name}</div>
++              <div dangerouslySetInnerHTML={{ __html: p.description }} />
++              <div>{p.price} EGP</div>
++            </div>
++          </div>
++        ))}
++      </div>
++    </div>
++  )
++}

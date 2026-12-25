@@ -1,0 +1,49 @@
+/* Just enough styling to read the examples. */
+:root {
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color-scheme: light dark;
+}
+body {
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: 1.5rem;
+}
+[role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 2px solid currentColor;
+  margin-bottom: 1rem;
+}
+[role="tab"] {
+  font: inherit;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #8884;
+  border-bottom: 0;
+  border-radius: 0.4rem 0.4rem 0 0;
+  background: transparent;
+  cursor: pointer;
+}
+[role="tab"][aria-selected="true"] {
+  background: #e8590c;
+  color: white;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem;
+}
+.pair > section {
+  border: 1px solid #8884;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  max-height: 24rem;
+  overflow: auto;
+}
+.counts {
+  font-family: ui-monospace, monospace;
+  background: #8882;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.4rem;
+}
