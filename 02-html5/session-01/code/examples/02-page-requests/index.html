@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page requests demo</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+
+    <h1>One page, several requests</h1>
+    <p>Open DevTools (F12) → <strong>Network</strong>, then reload the page (Ctrl+R).</p>
+    <p>You will see one request for this HTML file, then one each for the CSS, the image and the script.</p>
+    <img src="images/mouse.jpg" alt="A white wireless mouse on an orange circle" width="400" height="300" />
+    <p id="status">The script has not run yet.</p>
+  </body>
+</html>

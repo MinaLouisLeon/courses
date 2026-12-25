@@ -1,0 +1,14 @@
+{
+  "name": "shoplite",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ShopLite: the React Track running project",
+  "scripts": {
+    "start": "node server.js",
+    "validate": "html-validate \"*.html\""
+  },
+  "devDependencies": {
+    "html-validate": "^11.21.1"
+  }
+}

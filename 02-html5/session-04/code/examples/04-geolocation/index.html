@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Geolocation and maps</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #14162b; }
+      canvas { border: 1px solid #dcdfea; border-radius: 8px; max-width: 100%; height: auto; }
+      button { font: inherit; padding: 0.4rem 0.9rem; }
+      code { background: #f2f3f8; padding: 0 0.3rem; border-radius: 4px; }
+      iframe { border: 1px solid #dcdfea; border-radius: 8px; max-width: 100%; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>Geolocation and mapping</h1>
+      <p>The browser asks the user for permission first. It only works on <code>https://</code> or <code>localhost</code>.</p>
+
+      <button type="button" id="locate">Find stores near me</button>
+      <p id="status" role="status">Your location is only used in this page and never sent anywhere.</p>
+
+      <dl id="details" hidden>
+        <dt>Latitude</dt><dd id="lat"></dd>
+        <dt>Longitude</dt><dd id="lon"></dd>
+        <dt>Accuracy</dt><dd id="acc"></dd>
+      </dl>
+
+      <!-- OpenStreetMap: a free map you can embed with an iframe, no API key needed. -->
+      <iframe id="map" title="Map of your location" width="600" height="360" loading="lazy"
+              src="about:blank" hidden></iframe>
+      <p><a id="map-link" href="https://www.openstreetmap.org/" hidden>Open the larger map</a></p>
+
+      <h2>Our store</h2>
+      <p>ShopLite Alexandria: <a href="https://www.openstreetmap.org/?mlat=31.2001&amp;mlon=29.9187#map=16/31.2001/29.9187">view on the map</a>.</p>
+    </main>
+
+    <script>
+      const status = document.getElementById("status");
+      const STORE = { lat: 31.2001, lon: 29.9187 };   // ShopLite Alexandria
+
+      // Distance between two points on Earth, in km (the "haversine" formula)
+      function distanceKm(a, b) {
+        const R = 6371, rad = (d) => (d * Math.PI) / 180;
+        const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);
+        const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
+        return 2 * R * Math.asin(Math.sqrt(h));
+      }
+
+      function showMap(lat, lon) {
+        const d = 0.01;   // how far to zoom out around the point
+        const bbox = [lon - d, lat - d, lon + d, lat + d].join(",");
+        const map = document.getElementById("map");
+        map.src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`;
+        map.hidden = false;
+        const link = document.getElementById("map-link");
+        link.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`;
+        link.hidden = false;
+      }
+
+      document.getElementById("locate").addEventListener("click", () => {
+        if (!("geolocation" in navigator)) {
+          status.textContent = "Sorry, your browser doesn't support geolocation.";
+          return;
+        }
+        status.textContent = "Finding your location…";
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const { latitude, longitude, accuracy } = position.coords;
+            document.getElementById("lat").textContent = latitude.toFixed(5);
+            document.getElementById("lon").textContent = longitude.toFixed(5);
+            document.getElementById("acc").textContent = `about ${Math.round(accuracy)} m`;
+            document.getElementById("details").hidden = false;
+            const km = distanceKm({ lat: latitude, lon: longitude }, STORE);
+            status.textContent = `Found you! Our Alexandria store is ${km.toFixed(1)} km away.`;
+            showMap(latitude, longitude);
+          },
+          (error) => {
+            const messages = {
+              1: "You didn't allow location access. You can still search for a store by city.",
+              2: "Your location isn't available right now.",
+              3: "Finding your location took too long. Please try again.",
+            };
+            status.textContent = messages[error.code] || "Something went wrong.";
+          },
+          { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+        );
+      });
+    </script>
+  </body>
+</html>

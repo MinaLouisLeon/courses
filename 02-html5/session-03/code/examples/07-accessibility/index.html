@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accessible forms and media</title>
+    <style>
+      /* Just enough CSS to make forms readable. CSS is the next course. */
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+      label, legend { font-weight: 600; }
+      input, select, textarea { display: block; margin: 0.25rem 0 1rem; padding: 0.4rem; font: inherit; }
+      input[type="checkbox"], input[type="radio"] { display: inline; margin: 0 0.4rem 0 0; }
+      fieldset { margin: 0 0 1rem; border: 1px solid #dcdfea; border-radius: 8px; }
+      .hint { color: #5d6279; font-size: 0.9rem; margin-top: -0.75rem; }
+      .error { color: #b42328; font-size: 0.9rem; margin-top: -0.75rem; }
+      input:user-invalid, select:user-invalid, textarea:user-invalid { border: 2px solid #e5484d; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>Accessible forms and media</h1>
+
+      <h2>An accessible form</h2>
+      <form action="#" method="post" novalidate>
+        <p>Fields marked <span aria-hidden="true">*</span><span class="visually-hidden">with a star</span> are required.</p>
+
+        <!-- 1. Every field has a visible label linked with for/id -->
+        <label for="fullname">Full name <span aria-hidden="true">*</span></label>
+        <!-- 2. autocomplete lets browsers and password managers fill it in -->
+        <input type="text" id="fullname" name="fullname" autocomplete="name" required aria-required="true" />
+
+        <!-- 3. Hints are linked with aria-describedby, so screen readers read them with the label -->
+        <label for="mobile">Mobile <span aria-hidden="true">*</span></label>
+        <input id="mobile" name="mobile" type="tel" autocomplete="tel" required pattern="01[0-9]{9}"
+               aria-describedby="mobile-hint mobile-error" aria-invalid="true" />
+        <p id="mobile-hint" class="hint">11 digits, starting with 01.</p>
+        <!-- 4. Errors say what's wrong AND how to fix it, in text (not only red colour) -->
+        <p id="mobile-error" class="error">Error: the number is too short. Enter 11 digits, like 01012345678.</p>
+
+        <!-- 5. Related controls are grouped with fieldset + legend -->
+        <fieldset>
+          <legend>Delivery time <span aria-hidden="true">*</span></legend>
+          <input id="morning" type="radio" name="time" value="morning" required />
+          <label for="morning">Morning (9–12)</label>
+          <input id="evening" type="radio" name="time" value="evening" />
+          <label for="evening">Evening (5–9)</label>
+        </fieldset>
+
+        <!-- 6. Buttons say what they do -->
+        <button type="submit">Place order</button>
+      </form>
+
+      <h2>Accessible media</h2>
+      <!-- Captions for deaf and hard-of-hearing users; no autoplay with sound; a transcript; a text alternative -->
+      <video controls width="640" height="360" poster="media/product-tour-poster.jpg" preload="metadata"
+             aria-describedby="video-transcript">
+        <source src="media/product-tour.webm" type="video/webm" />
+        <source src="media/product-tour.mp4" type="video/mp4" />
+        <track kind="captions" src="media/product-tour.en.vtt" srclang="en" label="English" default />
+      </video>
+      <details id="video-transcript">
+        <summary>Transcript</summary>
+        <p>[Music] Welcome to ShopLite, tech gear for everyday work. Every product ships free in Egypt within 3 days.
+          Questions? Use the contact form below the video.</p>
+      </details>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShopLite Sketch</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#14162b" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+
+    <header>
+      <h1>ShopLite Sketch</h1>
+      <p id="status" role="status"></p>
+    </header>
+    <main>
+      <div class="toolbar" role="toolbar" aria-label="Drawing tools">
+        <label for="color">Colour</label>
+        <input id="color" type="color" value="#ff6b3d" />
+        <label for="size">Brush size</label>
+        <input id="size" type="range" min="2" max="40" value="8" />
+        <button type="button" id="undo">Undo</button>
+        <button type="button" id="clear">Clear</button>
+        <button type="button" id="download">Download PNG</button>
+      </div>
+      <canvas id="pad" width="900" height="520">
+        A drawing area. Use a mouse, pen or finger to draw. Your drawing is saved in this browser.
+      </canvas>
+      <p class="hint">Your drawing is saved automatically and the app works without an internet connection.</p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

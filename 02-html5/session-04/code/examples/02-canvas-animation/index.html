@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canvas animation</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #14162b; }
+      canvas { border: 1px solid #dcdfea; border-radius: 8px; max-width: 100%; height: auto; }
+      button { font: inherit; padding: 0.4rem 0.9rem; }
+      code { background: #f2f3f8; padding: 0 0.3rem; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>Canvas animation</h1>
+      <canvas id="stage" width="600" height="300">A ball bouncing around a box.</canvas>
+      <p>
+        <button type="button" id="toggle" aria-pressed="false">Pause</button>
+        <label for="speed">Speed</label>
+        <input id="speed" type="range" min="1" max="10" value="4" />
+      </p>
+      <p>Animation = <strong>clear → update → draw</strong>, about 60 times a second, with <code>requestAnimationFrame</code>.</p>
+    </main>
+
+    <script>
+      const canvas = document.getElementById("stage");
+      const ctx = canvas.getContext("2d");
+      const ball = { x: 80, y: 80, r: 24, dx: 1, dy: 1 };
+      let running = true;
+
+      // Respect users who asked their system for less motion: start paused.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) running = false;
+
+      function update() {
+        const speed = Number(document.getElementById("speed").value);
+        ball.x += ball.dx * speed;
+        ball.y += ball.dy * speed;
+        // Bounce off the walls
+        if (ball.x + ball.r > canvas.width || ball.x - ball.r < 0) ball.dx *= -1;
+        if (ball.y + ball.r > canvas.height || ball.y - ball.r < 0) ball.dy *= -1;
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);  // 1. clear
+        ctx.beginPath();                                    // 3. draw
+        ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#ff6b3d";
+        ctx.fill();
+      }
+
+      function frame() {
+        if (running) update();                              // 2. update
+        draw();
+        requestAnimationFrame(frame);                       // ask for the next frame
+      }
+      requestAnimationFrame(frame);
+
+      const toggle = document.getElementById("toggle");
+      const sync = () => { toggle.textContent = running ? "Pause" : "Play"; toggle.setAttribute("aria-pressed", String(!running)); };
+      toggle.addEventListener("click", () => { running = !running; sync(); });
+      sync();
+    </script>
+  </body>
+</html>

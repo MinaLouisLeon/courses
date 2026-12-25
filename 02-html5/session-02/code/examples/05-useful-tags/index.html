@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Useful tags</title>
+  </head>
+  <body>
+
+    <main>
+      <h1>Useful tags</h1>
+
+      <section>
+        <h2>Lists</h2>
+        <h3>Unordered list (order doesn't matter)</h3>
+        <ul><li>Mouse</li><li>Keyboard</li></ul>
+        <h3>Ordered list (steps)</h3>
+        <ol><li>Add to cart</li><li>Pay</li><li>Track your order</li></ol>
+        <h3>Description list (terms and descriptions)</h3>
+        <dl>
+          <dt>Weight</dt><dd>85 g</dd>
+          <dt>Battery</dt><dd>18 months</dd>
+        </dl>
+      </section>
+
+      <section>
+        <h2>Tables (for data, never for layout)</h2>
+        <table>
+          <caption>Delivery times</caption>
+          <thead>
+            <tr><th scope="col">City</th><th scope="col">Days</th><th scope="col">Cost</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Cairo</th><td>1–2</td><td>Free</td></tr>
+            <tr><th scope="row">Alexandria</th><td>2–3</td><td>Free</td></tr>
+            <tr><th scope="row">Aswan</th><td>3–5</td><td>50 EGP</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">Free delivery on orders over 500 EGP.</td></tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section>
+        <h2>Quotes</h2>
+        <blockquote cite="https://example.com/reviews/42">
+          <p>The quietest keyboard I've ever used.</p>
+        </blockquote>
+        <p>— <cite>Sara, verified buyer</cite></p>
+        <p>As she said, <q>it's worth every pound</q>.</p>
+      </section>
+
+      <section>
+        <h2>Code and keyboard</h2>
+        <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save. Use the <code>&lt;main&gt;</code> element once per page.</p>
+        <pre><code>&lt;p&gt;Hello&lt;/p&gt;
+  &lt;p&gt;Spaces and line breaks are kept inside pre.&lt;/p&gt;</code></pre>
+      </section>
+
+      <section>
+        <h2>Text-level meaning</h2>
+        <p><abbr title="HyperText Markup Language">HTML</abbr> is the structure of the web.</p>
+        <p>Order placed on <time datetime="2026-11-24T14:30">24 November, 2:30 pm</time>.</p>
+        <p>Search results for <mark>keyboard</mark>.</p>
+        <p>H<sub>2</sub>O and E = mc<sup>2</sup>. <small>Prices include VAT.</small></p>
+        <p><strong>Warning:</strong> important. <em>Stress</em> changes meaning. <b>Bold</b> and <i>italic</i> only for style or terms.</p>
+        <p><del>1,600 EGP</del> <ins>1,450 EGP</ins></p>
+      </section>
+
+      <section>
+        <h2>Show and hide: details</h2>
+        <details>
+          <summary>What is your return policy?</summary>
+          <p>You can return any product within 14 days.</p>
+        </details>
+        <details open>
+          <summary>Do you ship outside Egypt?</summary>
+          <p>Not yet.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2>Dialog (a pop-up window)</h2>
+        <button type="button" id="open-dialog">Open dialog</button>
+        <dialog id="info">
+          <h3>Newsletter</h3>
+          <p>Get 10% off your first order.</p>
+          <form method="dialog"><button type="submit">Close</button></form>
+        </dialog>
+      </section>
+
+      <section>
+        <h2>Contact details</h2>
+        <address>
+          ShopLite, 12 Fouad Street, Alexandria<br />
+          <a href="mailto:hello@shoplite.example">hello@shoplite.example</a>
+        </address>
+      </section>
+    </main>
+    <script>
+      // A tiny bit of JavaScript to open the dialog. JS is covered later in the track.
+      document.getElementById("open-dialog").addEventListener("click", () => document.getElementById("info").showModal());
+    </script>
+  </body>
+</html>

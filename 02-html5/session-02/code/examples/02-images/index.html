@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Images in HTML5</title>
+  </head>
+  <body>
+
+    <main>
+      <h1>Images in HTML5</h1>
+
+      <h2>1. The basics</h2>
+      <!-- src = the file, alt = the text alternative, width/height = the real size (prevents the page jumping while loading) -->
+      <img src="images/mouse-400.jpg" alt="White wireless mouse" width="400" height="300" />
+
+      <h2>2. Lazy loading</h2>
+      <!-- loading="lazy": the browser only downloads the image when you scroll near it. Use it for images below the fold. -->
+      <img src="images/keyboard-400.jpg" alt="Mechanical keyboard with white keys" width="400" height="300" loading="lazy" />
+
+      <h2>3. Different sizes for different screens: srcset + sizes</h2>
+      <!-- The browser picks the best file for the screen width and pixel density. -->
+      <img
+        src="images/hub-800.jpg"
+        srcset="images/hub-400.jpg 400w, images/hub-800.jpg 800w"
+        sizes="(max-width: 600px) 100vw, 400px"
+        alt="USB-C hub with four ports"
+        width="400"
+        height="300"
+        loading="lazy"
+      />
+
+      <h2>4. Modern formats with a fallback: picture</h2>
+      <!-- Browsers that support WebP use the first source; others use the <img>. The <img> is always required. -->
+      <picture>
+        <source type="image/webp" srcset="images/mouse-400.webp 400w, images/mouse-800.webp 800w" sizes="400px" />
+        <img src="images/mouse-400.jpg" srcset="images/mouse-400.jpg 400w, images/mouse-800.jpg 800w" sizes="400px"
+             alt="White wireless mouse" width="400" height="300" loading="lazy" />
+      </picture>
+
+      <h2>5. Images with a caption: figure</h2>
+      <figure>
+        <img src="images/keyboard-400.jpg" alt="Mechanical keyboard with white keys" width="400" height="300" loading="lazy" />
+        <figcaption>The KX-80 keyboard: quiet switches, aluminium frame.</figcaption>
+      </figure>
+
+      <h2>6. SVG: sharp at any size</h2>
+      <img src="images/logo.svg" alt="ShopLite" width="320" height="77" />
+
+      <h2>Which format?</h2>
+      <table>
+        <caption>Image formats on the web</caption>
+        <thead>
+          <tr><th scope="col">Format</th><th scope="col">Best for</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>JPEG</td><td>Photos</td></tr>
+          <tr><td>PNG</td><td>Screenshots, images that need transparency</td></tr>
+          <tr><td>WebP / AVIF</td><td>Photos and graphics, much smaller files</td></tr>
+          <tr><td>SVG</td><td>Logos, icons, simple illustrations</td></tr>
+          <tr><td>GIF</td><td>Old animations (use video instead)</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>

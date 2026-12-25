@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SVG</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #14162b; }
+      canvas { border: 1px solid #dcdfea; border-radius: 8px; max-width: 100%; height: auto; }
+      button { font: inherit; padding: 0.4rem 0.9rem; }
+      code { background: #f2f3f8; padding: 0 0.3rem; border-radius: 4px; }
+      .dot { fill: #dcdfea; transition: fill 0.2s, r 0.2s; }
+      .dot:hover { fill: #ff6b3d; r: 44; }
+      .sprite { position: absolute; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>SVG: Scalable Vector Graphics</h1>
+
+      <h2>1. Shapes, written in markup</h2>
+      <svg width="600" height="220" viewBox="0 0 600 220" role="img" aria-labelledby="shapes-title">
+        <title id="shapes-title">Basic SVG shapes: a rectangle, a circle, a line, a polyline, a path and text</title>
+        <rect x="10" y="10" width="140" height="90" rx="12" fill="#14162b" />
+        <circle cx="230" cy="55" r="45" fill="#ff6b3d" />
+        <line x1="300" y1="15" x2="400" y2="95" stroke="#1fae9e" stroke-width="6" stroke-linecap="round" />
+        <polyline points="420,95 460,20 500,80 540,30 580,95" fill="none" stroke="#14162b" stroke-width="4" />
+        <path d="M10 200 C 100 120, 200 260, 300 180 S 500 120, 590 200" fill="none" stroke="#ff6b3d" stroke-width="5" />
+        <text x="300" y="150" font-size="28" font-family="system-ui, sans-serif" fill="#14162b">Hello, SVG</text>
+      </svg>
+
+      <h2>2. viewBox: sharp at any size</h2>
+      <p>The same drawing at three sizes. The <code>viewBox="0 0 100 100"</code> defines its own coordinate system.</p>
+      <svg class="logo" width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mark" /></svg>
+      <svg class="logo" width="100" height="100" viewBox="0 0 100 100" aria-hidden="true"><use href="#logo-mark" /></svg>
+      <svg class="logo" width="200" height="200" viewBox="0 0 100 100" role="img" aria-label="ShopLite logo"><use href="#logo-mark" /></svg>
+
+      <h2>3. Styling SVG with CSS</h2>
+      <p>Hover the circles. SVG elements are part of the DOM, so CSS and JavaScript can change them.</p>
+      <svg width="360" height="100" viewBox="0 0 360 100" aria-hidden="true">
+        <circle class="dot" cx="50" cy="50" r="36" />
+        <circle class="dot" cx="180" cy="50" r="36" />
+        <circle class="dot" cx="310" cy="50" r="36" />
+      </svg>
+
+      <h2>4. Accessible icons</h2>
+      <p>
+        <!-- Decorative: next to visible text, so hide it from screen readers -->
+        <button type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-cart" /></svg>
+          Add to cart
+        </button>
+        <!-- Icon-only: the button needs an accessible name -->
+        <button type="button" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-search" /></svg>
+        </button>
+      </p>
+
+      <!-- 5. A sprite: define symbols once, reuse them with <use> -->
+      <svg width="0" height="0" class="sprite" aria-hidden="true">
+        <symbol id="logo-mark" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="#ff6b3d" />
+          <path d="M30 38h40l-5 28H35z" fill="#fff" />
+        </symbol>
+        <symbol id="icon-cart" viewBox="0 0 24 24">
+          <path d="M3 4h2l2.4 10.5a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2" fill="none" stroke="currentColor" stroke-width="2" />
+          <circle cx="9" cy="19" r="1.6" fill="currentColor" /><circle cx="17" cy="19" r="1.6" fill="currentColor" />
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4" />
+          <path d="M15 15l6 6" stroke="currentColor" stroke-width="2.4" />
+        </symbol>
+      </svg>
+
+      <h2>Canvas or SVG?</h2>
+      <table>
+        <caption>Canvas vs SVG</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Canvas</th><th scope="col">SVG</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">What it is</th><td>A bitmap you paint with JavaScript</td><td>Shapes written as markup (part of the DOM)</td></tr>
+          <tr><th scope="row">Scaling</th><td>Can get blurry</td><td>Sharp at any size</td></tr>
+          <tr><th scope="row">Best for</th><td>Games, many moving objects, photo editing, charts with thousands of points</td><td>Logos, icons, diagrams, simple charts, illustrations</td></tr>
+          <tr><th scope="row">Accessibility</th><td>Needs fallback text and extra work</td><td><code>&lt;title&gt;</code>, <code>role="img"</code>, real text</td></tr>
+          <tr><th scope="row">Events</th><td>On the whole canvas only</td><td>On each shape</td></tr>
+        </tbody>
+      </table>
+    </main>
+  </body>
+</html>

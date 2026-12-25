@@ -1,0 +1,10 @@
+{
+  "name": "validate-example",
+  "private": true,
+  "scripts": {
+    "validate": "html-validate \"*.html\""
+  },
+  "devDependencies": {
+    "html-validate": "^11.21.1"
+  }
+}

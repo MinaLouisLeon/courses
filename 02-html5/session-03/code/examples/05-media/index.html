@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Audio and video</title>
+  </head>
+  <body>
+
+    <main>
+      <h1>Audio and video</h1>
+      <p>Open with Live Server: captions only load over <code>http://</code>.</p>
+
+      <h2>Video</h2>
+      <video controls width="640" height="360" poster="media/product-tour-poster.jpg" preload="metadata">
+        <!-- The browser plays the first source it supports. -->
+        <source src="media/product-tour.webm" type="video/webm" />
+        <source src="media/product-tour.mp4" type="video/mp4" />
+        <!-- Captions: subtitles in WebVTT files. -->
+        <track kind="captions" src="media/product-tour.en.vtt" srclang="en" label="English" default />
+        <track kind="subtitles" src="media/product-tour.ar.vtt" srclang="ar" label="العربية" />
+        <!-- Shown only by browsers that can't play video at all: -->
+        <p>Your browser can't play this video. <a href="media/product-tour.mp4">Download it (MP4, 110 KB)</a>.</p>
+      </video>
+
+      <details>
+        <summary>Transcript</summary>
+        <p>Welcome to ShopLite, tech gear for everyday work. Every product ships free in Egypt within 3 days.
+          Questions? Use the contact form below the video.</p>
+      </details>
+
+      <h2>Audio</h2>
+      <audio controls preload="none">
+        <source src="media/jingle.ogg" type="audio/ogg" />
+        <source src="media/jingle.mp3" type="audio/mpeg" />
+        <a href="media/jingle.mp3">Download the jingle (MP3)</a>
+      </audio>
+
+      <h2>Useful attributes</h2>
+      <table>
+        <caption>Media attributes</caption>
+        <thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>controls</code></td><td>Show the browser's play, pause, volume and fullscreen buttons</td></tr>
+          <tr><td><code>poster</code></td><td>Image shown before the video plays</td></tr>
+          <tr><td><code>preload</code></td><td><code>none</code>, <code>metadata</code> (just length and size) or <code>auto</code></td></tr>
+          <tr><td><code>autoplay</code></td><td>Start playing automatically. Browsers only allow it when the video is also <code>muted</code></td></tr>
+          <tr><td><code>muted</code>, <code>loop</code></td><td>Start silent; start again at the end</td></tr>
+          <tr><td><code>playsinline</code></td><td>On iPhone, play inside the page instead of fullscreen</td></tr>
+        </tbody>
+      </table>
+
+      <h2>A muted, looping background clip</h2>
+      <figure>
+        <!-- Autoplay is only acceptable when the video is muted, short and not essential.
+             The validator warns about autoplay on purpose, so we switch that one rule off here: -->
+        <!-- [html-validate-disable-next no-autoplay] -->
+        <video autoplay muted loop playsinline width="320" height="180">
+          <source src="media/product-tour.webm" type="video/webm" />
+          <source src="media/product-tour.mp4" type="video/mp4" />
+        </video>
+        <figcaption>Muted preview of the product tour</figcaption>
+      </figure>
+    </main>
+  </body>
+</html>
