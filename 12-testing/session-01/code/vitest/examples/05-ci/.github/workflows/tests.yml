@@ -1,0 +1,44 @@
+# Continuous integration: every push and pull request runs the same checks as npm run ci, on a clean machine.
+# Copy to .github/workflows/ at the root of your repository. If the project is in a subfolder, set working-directory.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency: # a new push cancels the run for the previous commit of the same branch
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: . # e.g. 12-testing/session-01/code/vitest
+    strategy:
+      matrix:
+        node: [22, 24, 26] # every Node.js version you support
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run docs:check # the spec is complete
+      - run: npm run coverage # tests + coverage thresholds
+      - run: npm run trace # every acceptance criterion has a passing test
+      - if: always() && matrix.node == 26 # keep the reports, even when a step failed
+        uses: actions/upload-artifact@v6
+        with:
+          name: test-reports
+          path: |
+            coverage/
+            reports/

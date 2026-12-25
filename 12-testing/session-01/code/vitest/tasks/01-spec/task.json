@@ -1,0 +1,8 @@
+{
+  "type": "spec",
+  "file": "FEATURE.md",
+  "prefix": "CAN",
+  "minStories": 3,
+  "minCriteria": 8,
+  "mention": ["25", "30 minutes", "business day"]
+}

@@ -1,0 +1,27 @@
+{
+  "name": "testing-session-01-vitest",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "typecheck": "tsc",
+    "lint": "oxlint",
+    "docs:check": "node scripts/check-docs.mjs docs/returns/FEATURE.md",
+    "trace": "node scripts/trace.mjs docs/returns/FEATURE.md",
+    "ci": "npm run lint && npm run typecheck && npm run docs:check && npm run coverage && npm run trace",
+    "task": "node scripts/task.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxlint": "^1.94.0",
+    "typescript": "7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

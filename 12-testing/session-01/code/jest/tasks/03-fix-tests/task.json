@@ -1,0 +1,7 @@
+{
+  "type": "fix-tests",
+  "tests": "returns.test.ts",
+  "zones": ["Africa/Cairo", "Pacific/Kiritimati", "America/Los_Angeles"],
+  "moments": ["2026-12-01T22:30:00Z", "2026-07-15T13:00:00Z"],
+  "seeds": [1, 7]
+}
