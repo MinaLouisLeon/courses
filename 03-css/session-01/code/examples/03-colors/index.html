@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Colors</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>Colors in CSS</h1>
+
+    <h2>The same orange, written different ways</h2>
+    <ul class="swatches">
+        <li><span class="swatch" style="background: tomato;"></span><strong>Named</strong> <code>tomato</code></li>
+        <li><span class="swatch" style="background: #ff6b3d;"></span><strong>Hex</strong> <code>#ff6b3d</code></li>
+        <li><span class="swatch" style="background: #f63;"></span><strong>Short hex</strong> <code>#f63</code></li>
+        <li><span class="swatch" style="background: rgb(255 107 61);"></span><strong>rgb()</strong> <code>rgb(255 107 61)</code></li>
+        <li><span class="swatch" style="background: hsl(14 100% 62%);"></span><strong>hsl()</strong> <code>hsl(14 100% 62%)</code></li>
+        <li><span class="swatch" style="background: oklch(70% 0.19 40);"></span><strong>oklch()</strong> <code>oklch(70% 0.19 40)</code></li>
+        <li><span class="swatch" style="background: rgb(255 107 61 / 50%);"></span><strong>Transparent: rgb(… / 50%)</strong> <code>rgb(255 107 61 / 50%)</code></li>
+        <li><span class="swatch" style="background: color-mix(in oklch, #ff6b3d, white 40%);"></span><strong>color-mix()</strong> <code>color-mix(in oklch, #ff6b3d, white 40%)</code></li>
+    </ul>
+
+    <h2>HSL: easy to adjust</h2>
+    <p>Keep the hue, change the lightness to get a whole palette.</p>
+    <ul class="scale">
+      <li style="background: hsl(14 100% 95%);">95%</li>
+      <li style="background: hsl(14 100% 85%);">85%</li>
+      <li style="background: hsl(14 100% 70%);">70%</li>
+      <li style="background: hsl(14 100% 55%); color: white;">55%</li>
+      <li style="background: hsl(14 90% 40%); color: white;">40%</li>
+      <li style="background: hsl(14 80% 25%); color: white;">25%</li>
+    </ul>
+
+    <h2>currentColor</h2>
+    <p class="current">The border and the icon use <code>currentColor</code>: change one colour and everything follows.
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="currentColor" /></svg>
+    </p>
+
+    <h2>Contrast</h2>
+    <p class="bad-contrast">Light grey on white: hard to read (about 2.3:1). Fails.</p>
+    <p class="good-contrast">Dark grey on white: easy to read (about 10:1). Passes.</p>
+    <p>Body text needs a contrast ratio of at least <strong>4.5:1</strong>; large text 3:1. DevTools shows the ratio when
+      you click a colour swatch in the Styles panel.</p>
+  </body>
+</html>

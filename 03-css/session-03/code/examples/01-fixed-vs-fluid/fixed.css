@@ -1,0 +1,37 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.page {
+  width: 960px;            /* fixed: too wide for a phone */
+  margin: 0 auto;
+}
+
+.cols {
+  display: flex;
+}
+
+.cols > * {
+  width: 320px;
+}
+
+section {
+  background: #f2f3f8;
+  padding: 1rem;
+  border-radius: 8px;
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desk Week | ShopLite</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <a href="#top" class="logo">ShopLite</a>
+      <nav aria-label="Main">
+        <ul class="nav"><li><a href="#top" aria-current="page">Deals</a></li><li><a href="#top">Products</a></li><li><a href="#top">About</a></li></ul>
+      </nav>
+      <button type="button" class="theme-toggle" aria-pressed="false">Dark mode</button>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow">This week only</p>
+        <h1 class="hero-title">Desk Week: up to 20% off</h1>
+        <p class="hero-text">Keyboards, mice and lamps at their best prices of the year.</p>
+        <a href="#deals" class="btn">See the deals</a>
+      </section>
+
+      <section id="deals" aria-labelledby="deals-title">
+        <h2 id="deals-title">Today's deals</h2>
+        <ul class="deals">
+          <li class="deal" style="--i: 0;">
+            <a href="#top" class="deal-link">
+              <span class="tag">-10%</span>
+              <img src="images/mouse.jpg" alt="" width="400" height="300" />
+              <h3>Glide M2 wireless mouse</h3>
+            </a>
+            <p class="price">350 EGP</p>
+          </li>
+          <li class="deal" style="--i: 1;">
+            <a href="#top" class="deal-link">
+              <span class="tag">-20%</span>
+              <img src="images/keyboard.jpg" alt="" width="400" height="300" />
+              <h3>KX-80 mechanical keyboard</h3>
+            </a>
+            <p class="price">1,450 EGP</p>
+          </li>
+          <li class="deal" style="--i: 2;">
+            <a href="#top" class="deal-link">
+              <span class="tag">-15%</span>
+              <img src="images/hub.jpg" alt="" width="400" height="300" />
+              <h3>7-in-1 USB-C hub</h3>
+            </a>
+            <p class="price">900 EGP</p>
+          </li>
+          <li class="deal" style="--i: 3;">
+            <a href="#top" class="deal-link">
+              <span class="tag">-10%</span>
+              <img src="images/lamp.jpg" alt="" width="400" height="300" />
+              <h3>Arc LED desk lamp</h3>
+            </a>
+            <p class="price">650 EGP</p>
+          </li>
+          <li class="deal" style="--i: 4;">
+            <a href="#top" class="deal-link">
+              <span class="tag">-20%</span>
+              <img src="images/headphones.jpg" alt="" width="400" height="300" />
+              <h3>Calm H5 headphones</h3>
+            </a>
+            <p class="price">2,300 EGP</p>
+          </li>
+          <li class="deal" style="--i: 5;">
+            <a href="#top" class="deal-link">
+              <span class="tag">-15%</span>
+              <img src="images/backpack.jpg" alt="" width="400" height="300" />
+              <h3>Commuter laptop backpack</h3>
+            </a>
+            <p class="price">1,100 EGP</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="loading-title">
+        <h2 id="loading-title">More deals loading…</h2>
+        <ul class="deals" aria-hidden="true">
+          <li class="deal skeleton-card"><div class="sk sk-img"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></li>
+          <li class="deal skeleton-card"><div class="sk sk-img"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></li>
+          <li class="deal skeleton-card"><div class="sk sk-img"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></li>
+        </ul>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions about Desk Week</h2>
+        <div class="faq-columns">
+          <article><h3>When does it end?</h3><p>Friday at midnight, Cairo time.</p></article>
+          <article><h3>Can I combine discounts?</h3><p>Desk Week prices can't be combined with other coupons.</p></article>
+          <article><h3>Is delivery free?</h3><p>Yes, on every Desk Week order over 500 EGP.</p></article>
+          <article><h3>Can I return a deal?</h3><p>Yes, within 14 days, like any other order.</p></article>
+        </div>
+      </section>
+    </main>
+    <script>
+      // Theme toggle: sets data-theme on <html>; the CSS does the rest with custom properties.
+      const toggle = document.querySelector(".theme-toggle");
+      toggle.addEventListener("click", () => {
+        const dark = toggle.getAttribute("aria-pressed") !== "true";
+        toggle.setAttribute("aria-pressed", String(dark));
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      });
+    </script>
+  </body>
+</html>

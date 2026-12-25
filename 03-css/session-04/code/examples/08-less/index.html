@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Less example</title>
+    <link rel="stylesheet" href="dist/styles.css" />
+  </head>
+  <body>
+
+    <main>
+      <h1>Built with Less</h1>
+      <p>This page uses <code>dist/styles.css</code>, compiled from <code>styles.less</code>.</p>
+      <p><button type="button" class="btn">Add to cart</button> <button type="button" class="btn btn--success">In stock</button></p>
+      <section class="grid" aria-label="Cards">
+        <article class="card"><h2>Variables</h2><p><code>@accent: #ff6b3d;</code></p></article>
+        <article class="card"><h2>Mixins</h2><p><code>.focus-ring(@success);</code></p></article>
+      </section>
+    </main>
+  </body>
+</html>

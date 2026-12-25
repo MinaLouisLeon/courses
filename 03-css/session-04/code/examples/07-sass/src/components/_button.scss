@@ -1,0 +1,37 @@
+@use "sass:map";
+@use "sass:color";
+@use "../index" as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: map.get($space, 1);
+  padding: map.get($space, 1) map.get($space, 3);
+  border: 0;
+  border-radius: $radius;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--color-accent);
+  color: var(--color-ink);
+
+  @include focus-ring(map.get($colors, "success"));
+
+  // Nesting with & : .btn:hover
+  &:hover {
+    background: color.adjust(map.get($colors, "accent"), $lightness: -8%);
+  }
+
+  // Generate one modifier per colour with @each: .btn--success, .btn--danger
+  @each $name in ("success", "danger") {
+    &--#{$name} {
+      background: map.get($colors, $name);
+      color: map.get($colors, "paper");
+    }
+  }
+
+  &--large {
+    padding: map.get($space, 2) map.get($space, 4);
+    font-size: rem(20px);
+  }
+}

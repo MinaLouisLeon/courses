@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Browser capabilities</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>Browser capabilities</h1>
+
+    <h2>1. Unknown CSS is ignored</h2>
+    <p class="fallback">This box has a solid fallback colour, then a modern <code>color-mix()</code> background on top.
+      A browser that doesn't understand the second line simply keeps the first.</p>
+
+    <h2>2. Feature queries: @supports</h2>
+    <p class="supports-demo">If your browser supports <code>:has()</code>, this text is teal. Otherwise it's grey,
+      and the page still works.</p>
+    <div class="cards"><div class="card"><img src="hub.jpg" alt="" width="200" height="150" /></div><div class="card">No image</div></div>
+
+    <h2>3. Progressive enhancement</h2>
+    <p>Build a page that works everywhere, then add improvements for browsers that can use them:</p>
+    <ol>
+      <li>Semantic HTML: readable with no CSS at all.</li>
+      <li>Basic CSS that every browser understands.</li>
+      <li>Modern features (<code>:has()</code>, container queries, <code>@starting-style</code>) as extras.</li>
+    </ol>
+  </body>
+</html>

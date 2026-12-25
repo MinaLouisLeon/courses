@@ -1,0 +1,47 @@
+// Entry file: compiled to dist/main.css
+@use "sass:map";
+@use "index" as *;
+@use "components/button";
+@use "components/card";
+
+// Output the Sass tokens as CSS custom properties, so the browser (and JavaScript) can use them.
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+main {
+  width: min(100% - 2rem, 60rem);
+  margin: map.get($space, 3) auto;
+}
+
+.grid {
+  display: grid;
+  gap: map.get($space, 2);
+
+  @include up("md") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include up("lg") {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}

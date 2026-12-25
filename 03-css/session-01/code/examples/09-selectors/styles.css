@@ -1,0 +1,56 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+}
+
+/* --- Combinators --- */
+.post p { background: #f2f3f8; }                 /* descendant: any p inside .post */
+.post > p { border-left: 4px solid #ff6b3d; padding-left: 0.5rem; }   /* child: direct children only */
+.post div + p { font-weight: 700; }              /* adjacent sibling: the p right after a div */
+.post div ~ p { color: #0f766e; }                /* general sibling: every p after a div */
+
+/* --- Structural pseudo-classes --- */
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 0.5rem; text-align: left; }
+tbody tr:nth-child(even) { background: #f2f3f8; }    /* zebra stripes; also odd, 3n, 2n+1 */
+tbody tr:first-child td { font-weight: 700; }
+tbody tr:last-child { border-bottom: 2px solid #14162b; }
+th:last-child, td:last-child { text-align: right; }
+
+/* --- :not(), :is(), :where() --- */
+.tags {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tags li {
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+}
+
+.tags li:not(.sale) { background: #f2f3f8; }      /* everything except .sale */
+.tags li.sale { background: #ff6b3d; color: #fff; }
+
+:is(h1, h2, h3) { line-height: 1.2; }             /* shorter than "h1, h2, h3" */
+:where(h2) { margin-top: 2rem; }                   /* :where() has zero specificity: easy to override */
+
+/* --- :has() --- */
+.cards { display: flex; gap: 1rem; }
+
+.card {
+  flex: 1;
+  border: 1px solid #dcdfea;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.card:has(img) { background: #ffe6dc; }           /* style the card because it contains an image */
+
+.form:has(input:user-invalid) label { color: #dc2626; }
+input:user-invalid { border-color: #dc2626; }       /* invalid, but only after the user touched it */
+img { max-width: 100%; height: auto; }

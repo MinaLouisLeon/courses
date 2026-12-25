@@ -1,0 +1,45 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Practical lab: make this product page responsive with Grid and media queries. Mobile first!
+   The base styles below are for small screens. Follow README.md. */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* TODO 1: header: logo, nav and cart in a flex row that wraps */
+
+/* TODO 2: .page: centred, with min() for the width and clamp() for the padding */
+
+/* TODO 3: .product: a one-column grid on phones, using grid-template-areas
+   ("gallery" "details" "specs") */
+
+/* TODO 4: @media (width >= 40rem): gallery and details side by side; specs below, full width */
+
+/* TODO 5: @media (width >= 60rem): .page becomes a grid with the product and the related sidebar */
+
+/* TODO 6: .related-list: a grid of cards with auto-fit + minmax(min(100%, 10rem), 1fr) */
+
+/* TODO 7: fluid heading size with clamp(); buttons and inputs at least 44px tall */

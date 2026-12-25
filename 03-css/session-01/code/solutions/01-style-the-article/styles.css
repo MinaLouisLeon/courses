@@ -1,0 +1,80 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  color: #1f2233;
+  background: #fffdf9;
+}
+
+article {
+  max-width: 65ch;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  color: #14162b;
+}
+
+h1 {
+  font-size: 2.4rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-top: 2.2em;
+}
+
+.category {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #c2410c;
+  margin: 0;
+}
+
+.intro {
+  font-size: 1.25rem;
+  color: #4a4e69;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #ff6b3d;
+  background: #fff1ea;
+  font-style: italic;
+}
+
+blockquote p {
+  margin: 0 0 0.5rem;
+}
+
+blockquote footer {
+  font-size: 0.875rem;
+  font-style: normal;
+  color: #5d6279;
+}
+
+a {
+  color: #c2410c;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid #1fae9e;
+  outline-offset: 2px;
+}
+
+.note {
+  font-size: 0.875rem;
+  color: #5d6279;
+}

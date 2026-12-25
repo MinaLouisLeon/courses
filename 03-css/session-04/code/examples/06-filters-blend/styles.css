@@ -1,0 +1,108 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  width: min(100% - 2rem, 60rem);
+  margin: 1.5rem auto 3rem;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+}
+
+.filters figure {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.filters img {
+  border-radius: 8px;
+}
+
+/* Frosted glass over a busy background */
+.glass-demo {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  border-radius: 14px;
+  background: url("images/hero.jpg") center / cover;
+}
+
+.glass {
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  background: rgb(255 255 255 / 20%);     /* fallback: still readable without backdrop-filter */
+  color: #fff;
+  backdrop-filter: blur(10px) saturate(1.5);
+}
+
+/* Text blended with the background */
+.blend-demo {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  border-radius: 14px;
+  background: url("images/hero.jpg") center / cover;
+}
+
+.blend-text {
+  margin: 0;
+  font-size: clamp(3rem, 12vw, 7rem);
+  font-weight: 900;
+  color: #ff6b3d;
+  mix-blend-mode: screen;
+}
+
+/* Duotone: a colour blended into the photo */
+.duotone {
+  height: 200px;
+  border-radius: 14px;
+  background: url("images/headphones.jpg") center / cover, #1fae9e;
+  background-blend-mode: multiply;
+  filter: grayscale(0.2) contrast(1.2);
+}
+
+/* Mask: transparent where the gradient is transparent */
+.masked {
+  max-width: 320px;
+  border-radius: 12px;
+  mask-image: linear-gradient(to bottom, black 50%, transparent);
+}
+
+.logos {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+}
+
+.logos img {
+  width: 120px;
+  border-radius: 10px;
+  filter: grayscale(1) opacity(0.6);
+  transition: filter 0.3s;
+}
+
+.logos img:hover {
+  filter: none;
+}

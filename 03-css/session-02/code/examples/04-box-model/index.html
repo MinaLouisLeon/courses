@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The box model</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>The box model</h1>
+
+    <h2>1. Content, padding, border, margin</h2>
+    <div class="outer"><div class="box">Content</div></div>
+
+    <h2>2. box-sizing</h2>
+    <div class="compare">
+      <div class="sizing content-box">width: 200px<br />content-box: 250px wide on screen</div>
+      <div class="sizing border-box">width: 200px<br />border-box: 200px wide on screen</div>
+    </div>
+
+    <h2>3. Margin collapsing</h2>
+    <p class="stack">margin-bottom: 2rem</p>
+    <p class="stack">margin-top: 1rem: the gap is 2rem, not 3rem</p>
+
+    <h2>4. Logical properties (they flip in Arabic)</h2>
+    <div class="compare">
+      <p class="logical">padding-inline-start + border-inline-start</p>
+      <p class="logical" lang="ar" dir="rtl">نفس الـ CSS بالعربية</p>
+    </div>
+
+    <h2>5. overflow</h2>
+    <div class="compare">
+      <p class="overflow visible">overflow: visible (default). This text is too long for its box and spills out of it.</p>
+      <p class="overflow auto">overflow: auto. This text is too long for its box, so a scrollbar appears when it's needed.</p>
+    </div>
+
+    <h2>6. aspect-ratio</h2>
+    <div class="ratio">16 / 9</div>
+  </body>
+</html>

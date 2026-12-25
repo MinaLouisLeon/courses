@@ -1,0 +1,74 @@
+/* ============================================================
+   5. Cascade layers (@layer) are declared first: later layers win.
+   ============================================================ */
+@layer base, components;
+
+@layer components {
+  .layered {
+    color: #7c3aed;     /* wins: "components" is the later layer, even with lower specificity */
+  }
+}
+
+@layer base {
+  body p.layered {
+    color: #1d4ed8;     /* loses, despite the higher specificity (0,1,2) */
+  }
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+}
+
+section {
+  border-top: 1px solid #dcdfea;
+  padding-block: 0.5rem;
+}
+
+/* 1. Source order: same specificity (0,1,0), the later one wins */
+.order {
+  color: #ff6b3d;
+}
+
+/* stylelint-disable-next-line no-duplicate-selectors -- on purpose, to show source order */
+.order {
+  color: #1fae9e;
+}
+
+/* 2. Specificity: id (1,0,0) beats class (0,1,0) beats type (0,0,1) */
+#special {
+  color: #ff6b3d;
+}
+
+.note {
+  color: #4338ca;
+}
+
+p {
+  color: #14162b;
+}
+
+/* 3. Inheritance: color and font are inherited by children */
+.card {
+  color: #0f766e;
+  font-family: Georgia, serif;
+  background: #ecfdf9;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.fixed {
+  font: inherit;
+}
+
+/* 4. !important beats normal declarations, even more specific ones */
+.warn {
+  color: #dc2626 !important;
+}
+
+#loud {
+  color: #14162b;   /* crossed out in DevTools */
+}

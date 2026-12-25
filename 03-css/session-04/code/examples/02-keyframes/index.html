@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keyframe animations</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <main>
+      <h1 class="fade-up">Keyframe animations</h1>
+
+      <section class="demos" aria-label="Animation demos">
+        <div class="demo"><div class="spinner" role="status"><span class="visually-hidden">Loading</span></div><p>Spinner</p></div>
+        <div class="demo"><span class="dot pulse" aria-hidden="true"></span><p>Pulse (infinite, alternate)</p></div>
+        <div class="demo"><span class="badge wiggle">-10%</span><p>Wiggle on hover</p></div>
+        <div class="demo"><div class="bar"><div class="fill"></div></div><p>Progress (forwards)</p></div>
+      </section>
+
+      <h2>Skeleton loader</h2>
+      <div class="skeleton-card" aria-hidden="true">
+        <div class="skeleton img"></div>
+        <div class="skeleton line"></div>
+        <div class="skeleton line short"></div>
+      </div>
+
+      <h2>Pause on hover</h2>
+      <section class="ticker" aria-label="Offers">
+        <p class="ticker-track">Free delivery over 500 EGP · 14-day returns · New KX-80 keyboards in stock · Pay on delivery ·</p>
+      </section>
+
+      <h2>Scroll-driven animation</h2>
+      <p>Scroll down: each card fades in as it enters the screen, driven by the scroll position, with no JavaScript.
+        Older browsers simply show the cards.</p>
+      <div class="reveal-list">
+        <p class="reveal">Delivery in 1–2 days in Cairo and Alexandria.</p>
+        <p class="reveal">14 days to return anything, for free.</p>
+        <p class="reveal">At least a one-year warranty on every product.</p>
+        <p class="reveal">Pay by card, mobile wallet or cash on delivery.</p>
+      </div>
+      <div class="progress-bar" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,108 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 820px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+/* ---- Pseudo-classes: the element in a certain state ---- */
+.form {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 340px;
+}
+
+input {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid #aeb3cc;
+  border-radius: 6px;
+}
+
+input:focus-visible { outline: 3px solid #1fae9e; outline-offset: 1px; }
+input:required { border-left: 4px solid #ff6b3d; }
+input:disabled { background: #f2f3f8; color: #5d6279; cursor: not-allowed; }
+input:user-invalid { border-color: #b91c1c; }
+.check:has(input:checked) { font-weight: 700; color: #0f766e; }
+.form:focus-within { background: #fffaf7; }   /* something inside the form has focus */
+
+/* ---- Pseudo-elements: a part of the element, written with :: ---- */
+input::placeholder { color: #6b7088; }        /* placeholders still need 4.5:1 contrast */
+
+.story p::first-letter {
+  float: left;                                /* float's original job: wrap text around something */
+  font-size: 3.2em;
+  line-height: 1;
+  padding-right: 0.1em;
+  font-family: Georgia, serif;
+  color: #ff6b3d;
+}
+
+.story p::first-line { font-weight: 600; }
+::selection { background: #ff6b3d; color: #14162b; }
+
+/* ::before and ::after need "content", and are decoration only: screen readers may read their text */
+.fancy::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.4rem;
+  border-radius: 2px;
+  background: #ff6b3d;
+}
+
+.new::after {
+  content: "New";
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  background: #1fae9e;
+  color: #14162b;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.required-mark::after {
+  content: " *" / "";                         /* the "/ ''" part gives it an empty alternative text */
+  color: #b91c1c;
+}
+
+/* A tooltip from a data attribute */
+.tip {
+  position: relative;
+  font: inherit;
+}
+
+.tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  background: #14162b;
+  color: #fff;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.tip:hover::after,
+.tip:focus-visible::after {
+  opacity: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

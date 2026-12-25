@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Designing for accessibility</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <main id="main">
+      <h1>Designing for accessibility</h1>
+
+      <h2>1. Focus you can see</h2>
+      <p><a href="#main">A link</a> <button type="button">A button</button> <input type="text" aria-label="A text field" /></p>
+
+      <h2>2. Targets big enough to tap</h2>
+      <p class="targets">
+        <button type="button" class="tiny" aria-label="Close (too small)">×</button>
+        <button type="button" class="good" aria-label="Close (big enough)">×</button>
+      </p>
+
+      <h2>3. Not by colour alone</h2>
+      <form class="form" action="#">
+        <label for="email">Email</label>
+        <input id="email" type="email" value="not-an-email" aria-invalid="true" aria-describedby="email-error" />
+        <p id="email-error" class="error"><span aria-hidden="true">⚠</span> Enter an email address like name@example.com</p>
+        <button type="submit">Save</button>
+      </form>
+
+      <h2>4. Motion</h2>
+      <div class="spinner" aria-hidden="true"></div>
+      <p>This spinner stops if your system is set to reduce motion.</p>
+
+      <h2>5. Light and dark</h2>
+      <p class="themed">This box follows your system's light or dark setting.</p>
+
+      <h2>6. High contrast mode</h2>
+      <p><button type="button" class="pill">A button with only a background</button> keeps a border in Windows high contrast mode.</p>
+    </main>
+  </body>
+</html>

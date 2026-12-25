@@ -1,0 +1,23 @@
+/* Task 2: a navigation bar with Flexbox and a product grid with Grid. */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #14162b;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* TODO 1: .site-header: a flex row, items centred vertically, space between them, padding, a dark background */
+
+/* TODO 2: .nav: remove the bullets and padding, a flex row with a gap; style the links;
+   highlight a[aria-current="page"] */
+
+/* TODO 3: .cart: pushed to the far right */
+
+/* TODO 4: .products: remove the bullets; a grid with as many 220px+ columns as fit, and a gap */
+
+/* TODO 5: .card: border, rounded corners, padding; the price bold, in an accent colour */

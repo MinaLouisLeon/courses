@@ -1,0 +1,33 @@
+@use "sass:map";
+@use "../index" as *;
+
+// A placeholder selector: shared styles that only exist if something @extends them.
+%surface {
+  border-radius: $radius;
+  background: var(--color-surface);
+}
+
+.product-card {
+  @extend %surface;
+
+  display: grid;
+  gap: map.get($space, 1);
+  padding: map.get($space, 2);
+
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: $radius - 2px;   // Sass maths at compile time
+  }
+
+  h3 {
+    margin: 0;
+    font-size: rem(18px);
+  }
+
+  .price {
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+}

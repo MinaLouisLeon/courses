@@ -1,0 +1,64 @@
+/* Font stack: the browser uses the first font it has. system-ui = the operating system's font. */
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
+  font-size: 100%;           /* = the user's setting, usually 16px. Never fix it in px. */
+  line-height: 1.6;          /* unitless: multiplies each element's own font size */
+  color: #14162b;
+}
+
+article {
+  max-width: 65ch;           /* about 65 characters per line: comfortable to read */
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.2;
+  text-wrap: balance;        /* evens out the line lengths of short headings */
+}
+
+h1 {
+  font-size: 2.5rem;         /* rem = relative to the root font size: 2.5 × 16px = 40px */
+  font-weight: 700;
+  letter-spacing: -0.02em;   /* em = relative to this element's font size */
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-top: 2em;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #c2410c;
+}
+
+.lead {
+  font-size: 1.25rem;
+  color: #3d4160;
+}
+
+p {
+  text-wrap: pretty;         /* avoids one word alone on the last line */
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+.truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.small {
+  font-size: 0.875rem;
+  color: #5d6279;
+}

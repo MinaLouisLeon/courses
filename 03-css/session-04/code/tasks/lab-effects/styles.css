@@ -1,0 +1,49 @@
+/* Practical lab: advanced effects and animations. Follow README.md. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* TODO 1: tokens on :root (colours, radius, shadow) and a dark theme on :root[data-theme="dark"] */
+
+/* TODO 2: a sticky header with a frosted-glass background (backdrop-filter, with a fallback) */
+
+/* TODO 3: the hero: background image + gradient overlay; a keyframe entrance for .hero-title and .hero-text */
+
+/* TODO 4: the deals grid; cards fade up one after another (animation-delay from --i) */
+
+/* TODO 5: card hover/focus: lift with translate, image filter (grayscale → colour), a "pulse" on the tag */
+
+/* TODO 6: skeleton loader with a shimmer animation */
+
+/* TODO 7: FAQ in multi-column layout, cards not split between columns */
+
+/* TODO 8: prefers-reduced-motion: no movement; everything still visible */

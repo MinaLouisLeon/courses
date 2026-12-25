@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advanced selectors</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>Advanced selectors</h1>
+
+    <h2>Combinators</h2>
+    <article class="post">
+      <h3>Descendant and child</h3>
+      <p>Direct child paragraph.</p>
+      <div><p>Nested paragraph (descendant, not a child).</p></div>
+      <p>Paragraph right after the div (adjacent sibling).</p>
+      <p>Another sibling (general sibling).</p>
+    </article>
+
+    <h2>Structural pseudo-classes</h2>
+    <table>
+      <caption>Orders</caption>
+      <thead><tr><th scope="col">Order</th><th scope="col">Total</th></tr></thead>
+      <tbody>
+        <tr><td>#1001</td><td>350 EGP</td></tr>
+        <tr><td>#1002</td><td>1,450 EGP</td></tr>
+        <tr><td>#1003</td><td>900 EGP</td></tr>
+        <tr><td>#1004</td><td>650 EGP</td></tr>
+      </tbody>
+    </table>
+
+    <h2>:not(), :is() and :where()</h2>
+    <ul class="tags">
+      <li>Keyboards</li><li class="sale">Sale</li><li>Mice</li><li>Audio</li>
+    </ul>
+
+    <h2>:has(), the "parent selector"</h2>
+    <div class="cards">
+      <article class="card"><h3>With an image</h3><img src="mouse.jpg" alt="" width="200" height="150" /></article>
+      <article class="card"><h3>Without an image</h3><p>Text only.</p></article>
+    </div>
+    <form class="form">
+      <label for="email">Email</label>
+      <input id="email" type="email" required placeholder="you@example.com" />
+      <button type="submit">Subscribe</button>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+/* External stylesheet: linked from index.html with <link rel="stylesheet" href="styles.css" /> */
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 720px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+}
+
+.external {
+  color: #4338ca;
+  border-left: 4px solid currentcolor;
+  padding-left: 0.75rem;
+}
+
+pre {
+  background: #f2f3f8;
+  padding: 1rem;
+  border-radius: 8px;
+}

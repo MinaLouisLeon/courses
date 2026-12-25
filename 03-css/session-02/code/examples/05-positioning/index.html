@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Positioning</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <header class="sticky-header">Sticky header: stays at the top while you scroll the page</header>
+    <main>
+      <h1>Positioning</h1>
+
+      <h2>1. relative: moved from its normal place</h2>
+      <p>Box <span class="relative">nudged</span> down and right; its old space stays empty.</p>
+
+      <h2>2. absolute: placed inside the nearest positioned ancestor</h2>
+      <article class="card">
+        <span class="badge">-10%</span>
+        <img src="keyboard.jpg" alt="" width="400" height="300" />
+        <h3>KX-80 keyboard</h3>
+      </article>
+
+      <h2>3. z-index and stacking</h2>
+      <div class="stack-demo">
+        <div class="layer one">z-index: 1</div>
+        <div class="layer two">z-index: 3</div>
+        <div class="layer three">z-index: 2</div>
+      </div>
+
+      <h2>4. fixed</h2>
+      <p>The "Help" button at the bottom right is fixed to the window: it doesn't move when you scroll.</p>
+
+      <h2>5. sticky inside a long list</h2>
+      <div class="list">
+        <h3 class="letter">A</h3><p>Adapters</p><p>Audio cables</p><p>Arm rests</p>
+        <h3 class="letter">B</h3><p>Backpacks</p><p>Batteries</p><p>Bluetooth speakers</p>
+        <h3 class="letter">C</h3><p>Cables</p><p>Chargers</p><p>Cases</p>
+      </div>
+      <p class="spacer">Scroll down to see the sticky header and the fixed button.</p>
+    </main>
+    <a href="#top" class="help">Help</a>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "less-example",
+  "private": true,
+  "scripts": {
+    "build": "lessc --math=parens-division styles.less dist/styles.css"
+  },
+  "devDependencies": {
+    "less": "^4.3.0"
+  }
+}

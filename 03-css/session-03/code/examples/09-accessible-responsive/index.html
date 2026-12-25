@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accessible responsive design</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <a href="#top" class="logo">ShopLite</a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">
+        <span class="bars" aria-hidden="true"></span> Menu
+      </button>
+      <nav id="main-nav" aria-label="Main">
+        <ul class="nav">
+          <li><a href="#top" aria-current="page">Home</a></li><li><a href="#top">Products</a></li>
+          <li><a href="#top">Deals</a></li><li><a href="#top">About</a></li><li><a href="#top">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <h1>Accessible responsive design</h1>
+      <p>Narrow the window to 320 px (or zoom to 400%): the menu collapses behind a <strong>Menu</strong> button, nothing
+        scrolls sideways, and the text still wraps.</p>
+      <table class="specs">
+        <caption>Delivery prices</caption>
+        <thead><tr><th scope="col">Area</th><th scope="col">Time</th><th scope="col">Price</th><th scope="col">Free over</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cairo and Alexandria</th><td>1–2 days</td><td>40 EGP</td><td>500 EGP</td></tr>
+          <tr><th scope="row">Other governorates</th><td>3–5 days</td><td>60 EGP</td><td>500 EGP</td></tr>
+        </tbody>
+      </table>
+    </main>
+    <script>
+      // Show the toggle only when JavaScript runs; without JS the menu simply stays open.
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.getElementById("main-nav");
+      document.documentElement.classList.add("js");
+      toggle.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!open));
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

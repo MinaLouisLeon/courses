@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accessible navigation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <a href="#top" class="logo">ShopLite</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="#top" aria-current="page">Home</a></li>
+          <li class="has-menu">
+            <button type="button" class="menu-button" aria-expanded="false" aria-controls="shop-menu">
+              Shop <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <ul class="submenu" id="shop-menu" hidden>
+              <li><a href="#top">Keyboards and mice</a></li>
+              <li><a href="#top">Audio</a></li>
+              <li><a href="#top">Accessories</a></li>
+              <li><a href="#top">Bags</a></li>
+            </ul>
+          </li>
+          <li><a href="#top">Deals</a></li>
+          <li><a href="#top">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <h1>Accessible navigation</h1>
+      <p>Try the menu with the mouse, then with the keyboard only (<kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Escape</kbd>),
+        then with a screen reader. Zoom to 200%.</p>
+    </main>
+    <script src="menu.js"></script>
+  </body>
+</html>

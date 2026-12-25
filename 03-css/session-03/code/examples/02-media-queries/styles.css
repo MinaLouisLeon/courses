@@ -1,0 +1,78 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  padding: 1rem;
+}
+
+/* ---------- Mobile first: the base styles are for small screens ---------- */
+.current::after {
+  content: " Active: base (small screens).";
+  font-weight: 700;
+}
+
+.grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;            /* one column */
+  gap: 0.75rem;
+}
+
+.grid li {
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: #ffe6dc;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* ---------- Then add rules as the screen grows (min-width) ---------- */
+@media (width >= 40rem) {                /* 640px: large phones, small tablets */
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .current::after { content: " Active: base + 40rem."; }
+}
+
+@media (width >= 64rem) {                /* 1024px: laptops */
+  main {
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .current::after { content: " Active: base + 40rem + 64rem."; }
+}
+
+/* ---------- Other media features ---------- */
+@media (hover: hover) and (pointer: fine) {      /* a mouse or trackpad */
+  .grid li:hover { background: #ff6b3d; }
+  .pointer-note { color: #0f766e; }
+}
+
+@media (pointer: coarse) {                         /* a finger: make targets bigger */
+  .pointer-note { color: #c2410c; }
+}
+
+@media (orientation: landscape) {
+  .orientation-note::after { content: " (landscape)"; }
+}
+
+@media (orientation: portrait) {
+  .orientation-note::after { content: " (portrait)"; }
+}

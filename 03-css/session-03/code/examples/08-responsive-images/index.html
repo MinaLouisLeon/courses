@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive images and media</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <main>
+      <h1>Responsive images and media</h1>
+
+      <h2>1. Resolution switching: srcset + sizes</h2>
+      <p>The browser picks the smallest file that is sharp enough for the slot and the screen.</p>
+      <img src="images/keyboard-800.jpg"
+           srcset="images/keyboard-400.jpg 400w, images/keyboard-800.jpg 800w"
+           sizes="(width >= 48rem) 40rem, 100vw"
+           alt="KX-80 mechanical keyboard" width="800" height="600" class="photo" />
+
+      <h2>2. Art direction: a different crop on phones</h2>
+      <picture>
+        <source media="(width >= 48rem)" srcset="images/banner-wide.jpg" width="1600" height="600" />
+        <img src="images/banner-square.jpg" alt="ShopLite: desk upgrades, delivered" width="800" height="800" class="banner" />
+      </picture>
+
+      <h2>3. Modern formats with a fallback</h2>
+      <picture>
+        <source type="image/webp" srcset="images/mouse-400.webp 400w, images/mouse-800.webp 800w" sizes="(width >= 48rem) 20rem, 60vw" />
+        <img src="images/mouse-400.jpg" srcset="images/mouse-400.jpg 400w, images/mouse-800.jpg 800w"
+             sizes="(width >= 48rem) 20rem, 60vw" alt="Glide M2 wireless mouse" width="400" height="300" class="small" loading="lazy" />
+      </picture>
+
+      <h2>4. Video that keeps its shape</h2>
+      <video controls preload="metadata" poster="media/product-tour-poster.jpg" width="640" height="360" class="video">
+        <source src="media/product-tour.mp4" type="video/mp4" />
+        <track kind="captions" src="media/product-tour.en.vtt" srclang="en" label="English" default />
+      </video>
+
+      <h2>5. A map that keeps its shape</h2>
+      <iframe class="map" title="Map of the ShopLite Alexandria store" loading="lazy"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=29.9087,31.1951,29.9287,31.2051&amp;layer=mapnik&amp;marker=31.2001,29.9187"></iframe>
+    </main>
+  </body>
+</html>

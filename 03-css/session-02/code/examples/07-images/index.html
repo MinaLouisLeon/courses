@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Styling images</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>Styling images with pseudo-classes</h1>
+
+    <h2>1. object-fit: one size, any photo</h2>
+    <div class="fits">
+      <figure><img class="fit fill" src="hero.jpg" alt="" width="800" height="300" /><figcaption>fill (stretched)</figcaption></figure>
+      <figure><img class="fit cover" src="hero.jpg" alt="" width="800" height="300" /><figcaption>cover (cropped)</figcaption></figure>
+      <figure><img class="fit contain" src="hero.jpg" alt="" width="800" height="300" /><figcaption>contain (letterboxed)</figcaption></figure>
+    </div>
+
+    <h2>2. Avatars</h2>
+    <p class="team">
+      <img class="avatar" src="mouse.jpg" alt="Nour" width="400" height="300" />
+      <img class="avatar" src="keyboard.jpg" alt="Karim" width="400" height="300" />
+      <img class="avatar" src="headphones.jpg" alt="Mariam" width="400" height="300" />
+    </p>
+
+    <h2>3. Hover and focus effects</h2>
+    <p>Hover a tile with the mouse, or <kbd>Tab</kbd> to it: the photo zooms and the caption slides up.</p>
+    <ul class="tiles">
+        <li class="tile">
+          <a href="#top">
+            <img src="mouse.jpg" alt="" width="400" height="300" />
+            <span class="caption">Glide M2 mouse</span>
+          </a>
+        </li>
+        <li class="tile">
+          <a href="#top">
+            <img src="keyboard.jpg" alt="" width="400" height="300" />
+            <span class="caption">KX-80 keyboard</span>
+          </a>
+        </li>
+        <li class="tile">
+          <a href="#top">
+            <img src="headphones.jpg" alt="" width="400" height="300" />
+            <span class="caption">Calm H5 headphones</span>
+          </a>
+        </li>
+    </ul>
+
+    <h2>4. Fade the others: :has() with :hover</h2>
+    <ul class="tiles dim">
+        <li class="tile">
+          <a href="#top">
+            <img src="mouse.jpg" alt="" width="400" height="300" />
+            <span class="caption">Glide M2 mouse</span>
+          </a>
+        </li>
+        <li class="tile">
+          <a href="#top">
+            <img src="keyboard.jpg" alt="" width="400" height="300" />
+            <span class="caption">KX-80 keyboard</span>
+          </a>
+        </li>
+        <li class="tile">
+          <a href="#top">
+            <img src="headphones.jpg" alt="" width="400" height="300" />
+            <span class="caption">Calm H5 headphones</span>
+          </a>
+        </li>
+    </ul>
+  </body>
+</html>

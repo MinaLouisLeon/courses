@@ -1,0 +1,10 @@
+// Mixins (Session 4: Sass). Signatures only: write the bodies.
+@use "sass:map";
+@use "tokens" as *;
+
+// @include up("md") { ... }      → @media (width >= 56rem) { ... }
+// @include down("md") { ... }    → @media (width < 56rem) { ... }
+// @include focus-ring;           → a visible :focus-visible outline in var(--color-focus)
+// @include visually-hidden;      → hidden on screen, still read by screen readers
+// @include hover { ... }         → only on devices that really hover: @media (hover: hover)
+// @include motion-ok { ... }     → only when the user hasn't asked for reduced motion
