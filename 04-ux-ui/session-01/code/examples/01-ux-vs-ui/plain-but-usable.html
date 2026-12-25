@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="The same checkout step, redesigned for usability." />
+    <title>Delivery details: ShopLite checkout</title>
+    <link rel="stylesheet" href="plain-but-usable.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="../../../../../shoplite/index.html">ShopLite</a>
+      <p class="steps">Step 1 of 2: delivery details</p>
+    </header>
+    <main class="wrap">
+      <h1>Where should we deliver?</h1>
+      <div class="layout">
+        <form class="form" action="thanks.html">
+          <p class="hint">All fields are required unless marked optional. You can check out as a guest.</p>
+          <label for="name">Full name</label>
+          <input id="name" type="text" name="name" autocomplete="name" required />
+
+          <label for="phone">Mobile number</label>
+          <p class="hint" id="phone-hint">The courier calls this number. Spaces are fine, for example 010 1234 5678.</p>
+          <input id="phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-hint"
+            pattern="[0-9 +]{10,16}" required />
+
+          <label for="address">Street address</label>
+          <input id="address" type="text" name="address" autocomplete="address-line1" required />
+
+          <label for="area">Governorate</label>
+          <select id="area" name="area" autocomplete="address-level1" required>
+            <option value="">Choose…</option>
+            <option>Alexandria</option>
+            <option>Aswan</option>
+            <option>Cairo</option>
+            <option>Giza</option>
+            <option>Red Sea</option>
+            <option>Sohag</option>
+          </select>
+
+          <label for="email">Email <span class="optional">(optional, for the receipt)</span></label>
+          <input id="email" type="email" name="email" autocomplete="email" />
+
+          <div class="check">
+            <input id="terms" type="checkbox" name="terms" required />
+            <label for="terms">I agree to the <a href="../../../../../shoplite/about.html#delivery">delivery and returns policy</a></label>
+          </div>
+
+          <button class="primary" type="submit">Continue to payment</button>
+          <p><a href="../../../../../shoplite/cart.html">Back to cart</a></p>
+        </form>
+        <aside class="summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Your order</h2>
+          <ul>
+            <li><span>KX-80 mechanical keyboard</span> <span>1,450 EGP</span></li>
+            <li><span>Glide M2 wireless mouse</span> <span>350 EGP</span></li>
+            <li><span>Delivery to Alexandria, in 2–3 days</span> <span>60 EGP</span></li>
+          </ul>
+          <p class="total"><span>Total</span> <span>1,860 EGP</span></p>
+        </aside>
+      </div>
+      <p class="fine">Pay by card or cash on delivery on the next step. Free returns within 14 days.</p>
+    </main>
+  </body>
+</html>

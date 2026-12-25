@@ -1,0 +1,156 @@
+/* Visual hierarchy: before and after. */
+:root {
+  --ink: #14162b;
+  --muted: #5d6279;
+  --accent: #c2410c;
+  --line: #dcdfea;
+
+  color: var(--ink);
+  font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.wrap {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.lead {
+  color: var(--muted);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 2rem;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.card {
+  max-width: 20rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Before: competing sizes, colours and alignments */
+.card--before {
+  padding: 6px;
+  text-align: center;
+}
+
+.card--before p {
+  margin: 3px 0;
+}
+
+.b1 {
+  color: #e5484d;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.b2 {
+  color: #1d4ed8;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.b3 {
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.b4 {
+  color: #15803d;
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.b5 {
+  color: #ca8a04;
+  font-size: 1.1rem;
+}
+
+.b6 a {
+  display: inline-block;
+  margin: 2px;
+  padding: 4px 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* After: a clear path, 8-point spacing */
+.card--after .body {
+  padding: 16px;
+}
+
+.card--after h2 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.rating {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.rating span {
+  margin-inline-start: 4px;
+}
+
+.desc {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.price {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.buy {
+  display: block;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.buy:focus-visible,
+.b6 a:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 2px;
+}

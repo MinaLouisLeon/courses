@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Live demos of interaction design principles." />
+    <title>Interaction design demos</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Interaction design, live</h1>
+      <p class="lead">Six small demos of the principles in this session. Use the mouse, then try everything again with the
+      keyboard only (Tab, Shift+Tab, Enter, Space).</p>
+
+      <section aria-labelledby="states-title">
+        <h2 id="states-title">1. Every state of a button</h2>
+        <p>A component isn't designed until all its states are. These are drawn side by side; the last one is real.</p>
+        <div class="row">
+          <span class="btn">Default</span>
+          <span class="btn is-hover">Hover</span>
+          <span class="btn is-focus">Focus</span>
+          <span class="btn is-active">Pressed</span>
+          <span class="btn is-disabled">Disabled</span>
+          <span class="btn is-loading"><span class="spinner" aria-hidden="true"></span> Adding…</span>
+          <button class="btn" type="button">Try me</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="feedback-title">
+        <h2 id="feedback-title">2. Feedback: say what happened</h2>
+        <p>Press the button. It shows progress, then confirms, and a screen reader hears the same message.</p>
+        <div class="row">
+          <button class="btn btn--primary" type="button" id="add">Add to cart</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="undo-title">
+        <h2 id="undo-title">3. Forgive mistakes: undo instead of "are you sure?"</h2>
+        <ul class="cart" id="cart">
+          <li><span>Glide M2 wireless mouse</span> <button class="link" type="button" data-remove>Remove</button></li>
+          <li><span>Arc LED desk lamp</span> <button class="link" type="button" data-remove>Remove</button></li>
+        </ul>
+        <p class="status" id="undo-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section aria-labelledby="validate-title">
+        <h2 id="validate-title">4. Validate at the right moment</h2>
+        <p>The error appears when you leave the field, not while you're still typing, and it says how to fix it.</p>
+        <div class="form">
+          <label for="phone">Mobile number</label>
+          <p class="hint" id="phone-hint">For example 010 1234 5678. Spaces are fine.</p>
+          <input id="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="phone-hint phone-error" />
+          <p class="error" id="phone-error"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="fitts-title">
+        <h2 id="fitts-title">5. Fitts's law: big and close is fast</h2>
+        <p>The time to hit a target depends on its distance and its size. Which "Place order" is easier on a phone?</p>
+        <div class="fitts">
+          <div class="phone"><span class="tiny">Place order</span></div>
+          <div class="phone"><span class="big">Place order</span></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="time-title">
+        <h2 id="time-title">6. Response times</h2>
+        <p>Under 0.1 s feels instant. Around 1 s, people notice but stay in flow. Over 10 s, they leave unless they see progress.</p>
+        <div class="row">
+          <button class="btn" type="button" data-wait="100">0.1 s</button>
+          <button class="btn" type="button" data-wait="1000">1 s</button>
+          <button class="btn" type="button" data-wait="4000" data-progress>4 s with progress</button>
+        </div>
+        <progress id="bar" max="100" value="0" hidden>0%</progress>
+        <p class="status" id="time-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="The same product card before and after applying visual hierarchy." />
+    <title>Visual hierarchy: before and after</title>
+    <link rel="stylesheet" href="before-after.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Visual hierarchy: before and after</h1>
+      <p class="lead">Same content, same colours. Only size, weight, spacing, alignment and grouping change.</p>
+      <div class="pair">
+        <figure>
+          <figcaption>Before: everything shouts</figcaption>
+          <article class="card card--before">
+            <img src="images/mouse.jpg" alt="" width="400" height="300" />
+            <p class="b1">NEW!!</p>
+            <p class="b2">Glide M2 wireless mouse</p>
+            <p class="b3">Silent clicks, 18-month battery, works on glass. 2.4 GHz + Bluetooth 5.2. 6 buttons.</p>
+            <p class="b4">350 EGP</p>
+            <p class="b5">★★★★☆ (24 reviews)</p>
+            <p class="b6"><a href="#before">ADD TO CART</a> <a href="#before">WISHLIST</a> <a href="#before">COMPARE</a> <a href="#before">SHARE</a></p>
+          </article>
+        </figure>
+        <figure>
+          <figcaption>After: one thing at a time</figcaption>
+          <article class="card card--after">
+            <img src="images/mouse.jpg" alt="" width="400" height="300" />
+            <div class="body">
+              <h2>Glide M2 wireless mouse</h2>
+              <p class="rating">★★★★☆ <span>24 reviews</span></p>
+              <p class="desc">Silent clicks, works on glass, 18-month battery.</p>
+              <p class="price">350 EGP</p>
+              <a class="buy" href="#after">Add to cart</a>
+            </div>
+          </article>
+        </figure>
+      </div>
+      <h2>What changed</h2>
+      <ul>
+        <li><strong>One focal point</strong>: the name, then the price, then the button. The eye has a path.</li>
+        <li><strong>One primary action.</strong> Wishlist, compare and share move to the product page.</li>
+        <li><strong>Spacing on an 8-point grid</strong> (8, 16, 24 px), with more space between groups than inside them (proximity).</li>
+        <li><strong>Left-aligned text</strong>, sentence case, no shouting badge. Specs go to the product page.</li>
+        <li><strong>A type scale</strong>: 20 / 16 / 14 px, two weights. Not six sizes and four colours.</li>
+      </ul>
+    </main>
+  </body>
+</html>

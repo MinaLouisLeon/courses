@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Moderated usability test script and observation sheet." />
+    <title>Usability test script</title>
+    <link rel="stylesheet" href="worksheet.css" />
+  </head>
+  <body>
+    <section class="sheet">
+      <header class="sheet-head">
+        <h1>Usability test script: ShopLite checkout</h1>
+        <p>Moderated, in person or on a video call · about 20 minutes per participant</p>
+      </header>
+      <div class="box box--tint">
+        <p><strong>Goal:</strong> find out whether first-time visitors can find a product, add it to the cart and reach the payment step
+        without help, and where they hesitate.</p>
+        <p class="small"><strong>Setup:</strong> ShopLite running locally, browser at the home page, cart empty. Recording on (with
+        consent). Note-taker uses the observation sheet.</p>
+      </div>
+      <h2>1. Welcome <span class="muted small">(read this)</span></h2>
+      <p>"Thanks for helping. We're testing <strong>the website, not you</strong>: if something is hard, that's exactly what we need to
+      know. Please <strong>think aloud</strong>: say what you're looking at, what you expect, and what you're trying to do. I may not
+      answer questions during the tasks, because I want to see what you'd do on your own. You can stop at any time."</p>
+      <h2>2. Tasks <span class="muted small">(read one at a time, hand over the card)</span></h2>
+      <table>
+        <thead><tr><th>#</th><th>Scenario (what you say)</th><th>Success means</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>"You work from home and your mouse just broke. Find a wireless mouse for less than 500 EGP."</td>
+            <td>Reaches the Glide M2 product page</td></tr>
+          <tr><td>2</td><td>"You want it delivered to Alexandria. Find out how much delivery costs and when it would arrive."</td>
+            <td>States the fee and the delivery time</td></tr>
+          <tr><td>3</td><td>"Buy it, paying cash on delivery. Stop when you reach the last screen before the order is placed."</td>
+            <td>Reaches review/place-order with COD selected</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted">Scenarios give a goal and a reason, not instructions. Don't use the words on the buttons ("click Add to
+      cart"): you would be giving the answer away.</p>
+      <h2>3. After each task</h2>
+      <p>"Overall, how easy or difficult was this task?" (Single Ease Question)</p>
+      <ul class="likert likert--7"><li>1<br />Very difficult</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7<br />Very easy</li></ul>
+      <p>"What, if anything, was confusing?"</p>
+      <h2>4. Wrap-up</h2>
+      <ul>
+        <li>"What was the hardest part?" · "If you could change one thing, what would it be?"</li>
+        <li>Optional: the System Usability Scale questionnaire (Session 2).</li>
+        <li>Thank them. Stop the recording.</li>
+      </ul>
+      <div class="box box--accent small">
+        <strong>When they ask "What should I do?"</strong> answer with a question: "What would you do if I weren't here?" Help only if
+        they are completely stuck, and mark the task as "assisted".
+      </div>
+    </section>
+    <section class="sheet">
+      <header class="sheet-head">
+        <h1>Observation sheet</h1>
+        <p>One sheet per participant · write what they do and say, not what you think</p>
+      </header>
+      <div class="grid-3">
+        <div class="field"><span>Participant</span><div class="write" style="--lines: 1"></div></div><div class="field"><span>Date</span><div class="write" style="--lines: 1"></div></div><div class="field"><span>Device and browser</span><div class="write" style="--lines: 1"></div></div>
+      </div>
+      <table>
+        <thead><tr><th style="width: 9%">Task</th><th style="width: 16%">Result</th><th style="width: 12%">SEQ (1–7)</th><th>What happened (quotes, hesitations, errors, paths)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="small">☐ Success<br />☐ Assisted<br />☐ Failed</td><td class="blank"></td><td class="blank" style="height: 45mm"></td></tr>
+          <tr><td>2</td><td class="small">☐ Success<br />☐ Assisted<br />☐ Failed</td><td class="blank"></td><td class="blank" style="height: 45mm"></td></tr>
+          <tr><td>3</td><td class="small">☐ Success<br />☐ Assisted<br />☐ Failed</td><td class="blank"></td><td class="blank" style="height: 45mm"></td></tr>
+        </tbody>
+      </table>
+      <div class="field"><span>Hardest part / one thing to change (their words)</span><div class="write" style="--lines: 3"></div></div>
+      <div class="field"><span>Top 3 problems I saw</span><div class="write" style="--lines: 3"></div></div>
+    </section>
+  </body>
+</html>

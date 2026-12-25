@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="User flow for the primary persona buying a mouse." />
+    <title>User flow: buying a mouse</title>
+    <link rel="stylesheet" href="user-flow.css" />
+  </head>
+  <body>
+    <main>
+      <h1>User flow: Layla replaces her mouse</h1>
+      <p class="lead">A user flow shows the steps one persona takes to finish one task, including decisions. Rectangles
+      are pages, orange boxes are decisions, and the dashed box is where the current site loses her.</p>
+      <ol class="flow">
+        <li><span class="node">Instagram ad or search</span></li>
+        <li><span class="node">Product page: Glide M2</span></li>
+        <li><span class="node node--task">Is the full price clear?<small>price + delivery + date</small></span>
+          <ul class="branches">
+            <li><strong>No</strong> → leaves to compare elsewhere <span class="node node--new">lost order</span></li>
+            <li><strong>Yes</strong> → Add to cart</li>
+          </ul>
+        </li>
+        <li><span class="node">Cart</span></li>
+        <li><span class="node node--task">Account required?</span>
+          <ul class="branches">
+            <li><strong>Yes</strong> → leaves <span class="node node--new">lost order</span></li>
+            <li><strong>No, guest checkout</strong> → continue</li>
+          </ul>
+        </li>
+        <li><span class="node">Delivery details</span></li>
+        <li><span class="node">Payment: cash on delivery</span></li>
+        <li><span class="node node--home">Order placed<small>SMS with order number and delivery day</small></span></li>
+      </ol>
+    </main>
+  </body>
+</html>
