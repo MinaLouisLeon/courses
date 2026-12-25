@@ -1,0 +1,11 @@
+{
+  // A typical tsconfig while a project moves from JavaScript to TypeScript
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "allowJs": true,          // .js files are part of the project, and can be imported from .ts
+    "checkJs": false,         // don't check every .js file yet: opt in per file with // @ts-check
+    "strict": false,          // start loose if there are hundreds of errors...
+    "noImplicitAny": true     // ...and turn the strict flags on one at a time
+  },
+  "include": ["."]
+}

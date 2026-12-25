@@ -1,0 +1,11 @@
+{
+  // Type-checks the tests (which run on the .ts sources with Node.js type stripping) without emitting anything
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src/lib", "tests"]
+}

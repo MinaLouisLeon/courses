@@ -1,0 +1,36 @@
+[
+  {
+    "id": "mouse",
+    "name": "Glide M2 wireless mouse",
+    "price": 350,
+    "was": null,
+    "stock": 42
+  },
+  {
+    "id": "lamp",
+    "name": "Arc LED desk lamp",
+    "price": "650",
+    "was": 750,
+    "stock": 8
+  },
+  {
+    "id": "hub",
+    "name": "7-in-1 USB-C hub",
+    "price": 900,
+    "was": null,
+    "stock": 15
+  },
+  {
+    "name": "Mystery item",
+    "price": 100,
+    "was": null,
+    "stock": 1
+  },
+  {
+    "id": "stand",
+    "name": "Riser laptop stand",
+    "price": 480,
+    "was": 560,
+    "stock": 2.5
+  }
+]

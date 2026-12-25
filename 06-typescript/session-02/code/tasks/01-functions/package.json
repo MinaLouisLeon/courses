@@ -1,0 +1,9 @@
+{
+  "name": "01-functions",
+  "private": true,
+  "type": "module",
+  "description": "Functions and interfaces",
+  "scripts": {
+    "test": "tsc -p . && node --test"
+  }
+}

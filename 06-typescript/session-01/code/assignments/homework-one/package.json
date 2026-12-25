@@ -1,0 +1,9 @@
+{
+  "name": "homework-one",
+  "private": true,
+  "type": "module",
+  "description": "Homework one: typed ShopLite models",
+  "scripts": {
+    "test": "tsc -p . && node --test"
+  }
+}

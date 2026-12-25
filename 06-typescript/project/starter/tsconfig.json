@@ -1,0 +1,30 @@
+{
+  // Milestone 4: the TypeScript in src/ compiles to the JavaScript in js/, which the HTML pages load.
+  //   npm run build:ts    compile once        npm run watch:ts    recompile on every save
+  // Don't edit js/ by hand: it's generated (the comments are kept so it stays readable).
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "nodenext",
+    "rootDir": "src",
+    "outDir": "js",
+    "types": [],
+
+    // Imports name the .ts file ("./money.ts"); the compiled JavaScript imports "./money.js"
+    "rewriteRelativeImportExtensions": true,
+    // A file without imports or exports (menu.ts) stays a classic script, not a module
+    "moduleDetection": "legacy",
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.base.json",
+  "include": [
+    "*/*.ts"
+  ],
+  "exclude": [
+    "legacy",
+    "07-vite-react-ts"
+  ]
+}

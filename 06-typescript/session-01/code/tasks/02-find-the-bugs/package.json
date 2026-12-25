@@ -1,0 +1,9 @@
+{
+  "name": "02-find-the-bugs",
+  "private": true,
+  "type": "module",
+  "description": "Find the bugs",
+  "scripts": {
+    "test": "tsc -p . && node --test"
+  }
+}

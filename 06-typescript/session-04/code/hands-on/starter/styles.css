@@ -1,0 +1,7 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
+main { max-width: 44rem; margin: 0 auto; padding: 1.5rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.5rem; text-align: start; border-bottom: 1px solid #8884; }
+button, input { font: inherit; min-height: 2.75rem; }
+button { padding: 0 0.9rem; border: 2px solid currentcolor; border-radius: 999px; background: none; cursor: pointer; }
+.total { font-size: 1.25rem; font-weight: 700; }
