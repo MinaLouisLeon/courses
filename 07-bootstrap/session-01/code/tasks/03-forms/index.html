@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 03: style the registration form</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5" style="max-width: 44rem;">
+      <h1 class="h3 mb-4">Create your account</h1>
+      <form id="register" novalidate>
+        <label for="full-name">Full name</label>
+        <input type="text" id="full-name" name="fullName" autocomplete="name" required />
+
+        <label for="mobile">Mobile</label>
+        <span>+20</span>
+        <input type="tel" id="mobile" name="mobile" pattern="1[0125][0-9]{8}" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" minlength="8" autocomplete="new-password" required />
+        <small>At least 8 characters.</small>
+
+        <label for="governorate">Governorate</label>
+        <select id="governorate" name="governorate" required>
+          <option value="">Choose…</option>
+          <option>Alexandria</option>
+          <option>Cairo</option>
+          <option>Gharbia</option>
+          <option>Giza</option>
+        </select>
+
+        <input type="checkbox" id="offers" name="offers" />
+        <label for="offers">Send me offers by SMS</label>
+
+        <input type="checkbox" id="terms" name="terms" required />
+        <label for="terms">I accept the terms</label>
+
+        <button type="submit">Create account</button>
+      </form>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      // Given: shows Bootstrap's validation messages when the form is submitted (works once the form has .needs-validation)
+      for (const form of document.querySelectorAll(".needs-validation")) {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault(); // this practice form doesn't send anything
+          form.classList.add("was-validated");
+        });
+      }
+    </script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

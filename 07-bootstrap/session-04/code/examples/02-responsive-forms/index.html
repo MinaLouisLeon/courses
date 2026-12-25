@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive forms</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">Responsive forms</h1>
+      <p class="small">Current breakpoint:
+      <span class="badge text-bg-dark d-sm-none">xs (under 576px)</span>
+      <span class="badge text-bg-dark d-none d-sm-inline d-md-none">sm (576px+)</span>
+      <span class="badge text-bg-dark d-none d-md-inline d-lg-none">md (768px+)</span>
+      <span class="badge text-bg-dark d-none d-lg-inline d-xl-none">lg (992px+)</span>
+      <span class="badge text-bg-dark d-none d-xl-inline d-xxl-none">xl (1200px+)</span>
+      <span class="badge text-bg-dark d-none d-xxl-inline">xxl (1400px+)</span>
+    </p>
+
+      <div class="row gx-4 gy-5">
+        <div class="col-lg-7">
+          <h2 class="h5">1. A form grid: one column on phones, more from md</h2>
+          <form class="row g-3 needs-validation" novalidate aria-label="Delivery details">
+            <div class="col-md-6">
+              <label for="first" class="form-label">First name</label>
+              <input id="first" class="form-control" type="text" autocomplete="given-name" required />
+              <div class="invalid-feedback">Enter your first name.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="last" class="form-label">Last name</label>
+              <input id="last" class="form-control" type="text" autocomplete="family-name" required />
+              <div class="invalid-feedback">Enter your last name.</div>
+            </div>
+            <div class="col-md-7">
+              <label for="email" class="form-label">Email</label>
+              <input id="email" class="form-control" type="email" autocomplete="email" required />
+              <div class="invalid-feedback">Enter an email address like name@example.com.</div>
+            </div>
+            <div class="col-md-5">
+              <label for="phone" class="form-label">Mobile</label>
+              <div class="input-group has-validation">
+                <span class="input-group-text">+20</span>
+                <input id="phone" class="form-control" type="text" autocomplete="tel-national" inputmode="tel" pattern="1[0-9]{9}" required aria-describedby="phone-help" />
+                <div class="invalid-feedback">10 digits, starting with 1.</div>
+              </div>
+              <div id="phone-help" class="form-text">For the courier, e.g. 1012345678.</div>
+            </div>
+            <div class="col-12">
+              <label for="street" class="form-label">Street and building</label>
+              <input id="street" class="form-control" type="text" autocomplete="address-line1" required />
+              <div class="invalid-feedback">Enter the street and building.</div>
+            </div>
+            <div class="col-md-5">
+              <label for="city" class="form-label">City</label>
+              <input id="city" class="form-control" type="text" autocomplete="address-level2" required />
+              <div class="invalid-feedback">Enter the city.</div>
+            </div>
+            <div class="col-sm-7 col-md-4">
+              <label for="gov" class="form-label">Governorate</label>
+              <select id="gov" class="form-select" autocomplete="address-level1" required>
+                <option value="">Choose…</option>
+              <option>Alexandria</option>
+              <option>Aswan</option>
+              <option>Cairo</option>
+              <option>Gharbia</option>
+              <option>Giza</option>
+              </select>
+              <div class="invalid-feedback">Choose a governorate.</div>
+            </div>
+            <div class="col-sm-5 col-md-3">
+              <label for="postcode" class="form-label">Postcode</label>
+              <input id="postcode" class="form-control" type="text" inputmode="numeric" autocomplete="postal-code" />
+            </div>
+            <fieldset class="col-12">
+              <legend class="form-label fs-6">Payment</legend>
+              <!-- Stacked on phones, side by side from sm: flex utilities instead of .form-check-inline -->
+              <div class="d-flex flex-column flex-sm-row gap-2 gap-sm-4">
+                <div class="form-check"><input class="form-check-input" type="radio" name="pay" id="pay-cod" checked /><label class="form-check-label" for="pay-cod">Cash on delivery</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="pay" id="pay-card" /><label class="form-check-label" for="pay-card">Card</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="pay" id="pay-wallet" /><label class="form-check-label" for="pay-wallet">Mobile wallet</label></div>
+              </div>
+            </fieldset>
+            <!-- Full-width buttons on phones (easy to tap), normal buttons at the end from md -->
+            <div class="col-12 d-grid gap-2 d-md-flex justify-content-md-end">
+              <a href="#" class="btn btn-outline-secondary">Back to cart</a>
+              <button class="btn btn-primary" type="submit">Place order</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-lg-5">
+          <h2 class="h5">2. Horizontal labels from sm</h2>
+          <form aria-label="Account details">
+            <div class="row mb-3">
+              <label for="h-email" class="col-sm-3 col-form-label">Email</label>
+              <div class="col-sm-9"><input id="h-email" class="form-control" type="email" autocomplete="email" /></div>
+            </div>
+            <div class="row mb-3">
+              <label for="h-pass" class="col-sm-3 col-form-label">Password</label>
+              <div class="col-sm-9"><input id="h-pass" class="form-control" type="password" autocomplete="current-password" /></div>
+            </div>
+            <div class="row">
+              <div class="col-sm-9 offset-sm-3"><button class="btn btn-primary" type="submit">Sign in</button></div>
+            </div>
+          </form>
+
+          <h2 class="h5 mt-5">3. Inline from md: row-cols-md-auto</h2>
+          <form class="row row-cols-md-auto g-2 align-items-center" aria-label="Newsletter">
+            <div class="col-12">
+              <label for="news" class="visually-hidden">Email for the newsletter</label>
+              <input id="news" class="form-control" type="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="col-12 d-grid"><button class="btn btn-dark" type="submit">Subscribe</button></div>
+          </form>
+
+          <h2 class="h5 mt-5">4. Floating labels and sizes</h2>
+          <form aria-label="Search">
+            <div class="form-floating mb-2">
+              <input id="f-search" class="form-control" type="search" placeholder="Search" />
+              <label for="f-search">Search products</label>
+            </div>
+            <select class="form-select form-select-lg mb-2" aria-label="Sort products">
+              <option>Featured</option><option>Price: low to high</option>
+            </select>
+            <button class="btn btn-outline-secondary" type="submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      // Bootstrap's validation pattern: show the styles only after the first submit
+      for (const form of document.querySelectorAll(".needs-validation")) {
+        form.addEventListener("submit", (event) => {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            form.querySelector("input:invalid, select:invalid, textarea:invalid")?.focus();
+          } else {
+            event.preventDefault();
+            alertBox(form);
+          }
+          form.classList.add("was-validated");
+        });
+      }
+      function alertBox(form) {
+        const p = document.createElement("p");
+        p.className = "alert alert-success mt-3 col-12";
+        p.setAttribute("role", "status");
+        p.textContent = "Order placed (demo).";
+        form.append(p);
+      }
+    </script>
+  </body>
+</html>

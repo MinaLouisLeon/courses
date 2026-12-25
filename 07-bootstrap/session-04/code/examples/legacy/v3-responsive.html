@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootstrap 3 responsive classes, and their replacements</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">Bootstrap 3 responsive classes → Bootstrap 5</h1>
+      <p>Old code you'll meet in inherited projects. The old classes don't exist in Bootstrap 5, so this page shows them as code next to the working replacement.</p>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <caption>Bootstrap 3 and 4 responsive classes and what replaced them</caption>
+          <thead><tr><th scope="col">Bootstrap 3 / 4</th><th scope="col">Bootstrap 5</th><th scope="col">Live example (Bootstrap 5)</th></tr></thead>
+          <tbody>
+            <tr><td><code>col-xs-12 col-md-6</code></td><td><code>col-12 col-md-6</code></td><td><div class="row g-1"><div class="col-12 col-md-6"><div class="border p-1">col-12 col-md-6</div></div><div class="col-12 col-md-6"><div class="border p-1">col-12 col-md-6</div></div></div></td></tr>
+            <tr><td><code>hidden-xs</code></td><td><code>d-none d-sm-block</code></td><td><span class="d-none d-sm-inline badge text-bg-dark">hidden below 576px</span></td></tr>
+            <tr><td><code>visible-xs</code> / <code>visible-md-block</code></td><td><code>d-sm-none</code> / <code>d-none d-md-block d-lg-none</code></td><td><span class="d-sm-none badge text-bg-dark">visible below 576px only</span><span class="d-none d-md-inline d-lg-none badge text-bg-dark">md only</span></td></tr>
+            <tr><td><code>img-responsive</code></td><td><code>img-fluid</code></td><td><img src="../../images/mouse-400.jpg" class="img-fluid" style="max-width: 120px" alt="Glide M2 wireless mouse" width="400" height="300" /></td></tr>
+            <tr><td><code>embed-responsive embed-responsive-16by9</code> + <code>embed-responsive-item</code></td><td><code>ratio ratio-16x9</code> (no class on the iframe)</td><td><div class="ratio ratio-16x9 border" style="max-width: 200px"><iframe src="../03-images-embeds/map.html" title="Delivery zones"></iframe></div></td></tr>
+            <tr><td><code>col-xs-offset-2</code>, <code>col-md-push-3</code> / <code>pull</code></td><td><code>offset-2</code>, <code>order-md-*</code></td><td><div class="row g-1"><div class="col-6 order-2 order-md-1"><div class="border p-1">A</div></div><div class="col-6 order-1 order-md-2"><div class="border p-1">B</div></div></div></td></tr>
+            <tr><td><code>pull-right</code> / <code>float-right</code></td><td><code>float-end</code> (or flex with <code>ms-auto</code>)</td><td><div class="d-flex"><span class="ms-auto badge text-bg-secondary">ms-auto</span></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

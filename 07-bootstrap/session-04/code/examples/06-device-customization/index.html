@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customising Bootstrap for devices and viewports</title>
+    <script>
+      // Colour mode before the page draws (no flash): the saved choice, or the system setting
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem("theme"); } catch { /* storage blocked */ }
+        const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.bsTheme = saved === "light" || saved === "dark" ? saved : system;
+      })();
+    </script>
+    <link rel="stylesheet" href="css/custom.css" />
+  </head>
+  <body>
+    <nav class="navbar border-bottom" aria-label="Main">
+      <div class="container">
+        <span class="navbar-brand fw-bold">ShopLite</span>
+        <div class="btn-group" role="group" aria-label="Colour mode">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-theme="light">Light</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-theme="dark">Dark</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-theme="auto">Auto</button>
+        </div>
+      </div>
+    </nav>
+    <main class="container py-4">
+      <h1>Customising for devices</h1>
+      <p class="lead">Compiled from <code>scss/custom.scss</code>. Resize the window, switch the colour mode, and try printing.</p>
+
+      <h2 class="h4 mt-4">A new breakpoint: xxxl (1800px)</h2>
+      <p>Four tiles per row from 1800px (<code>col-xxxl-3</code>), two from md. The container also grows to 1680px.
+        Each tile uses a <strong>container query</strong>: it switches to a side-by-side layout when <em>its column</em> is at least 420px wide.</p>
+      <div class="row g-3">
+    <div class="col-12 col-md-6 col-xxxl-3 product-tile-wrap">
+      <div class="product-tile border rounded-3 p-2">
+        <img src="../../images/mouse-400.jpg" class="img-fluid rounded h-auto" alt="Glide M2 wireless mouse" width="400" height="300" loading="lazy" />
+        <div><h3 class="h6 mb-1">Glide M2 wireless mouse</h3><p class="small mb-0 fw-bold">350 EGP</p></div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xxxl-3 product-tile-wrap">
+      <div class="product-tile border rounded-3 p-2">
+        <img src="../../images/keyboard-400.jpg" class="img-fluid rounded h-auto" alt="KX-80 mechanical keyboard" width="400" height="300" loading="lazy" />
+        <div><h3 class="h6 mb-1">KX-80 mechanical keyboard</h3><p class="small mb-0 fw-bold">1,450 EGP</p></div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xxxl-3 product-tile-wrap">
+      <div class="product-tile border rounded-3 p-2">
+        <img src="../../images/hub-400.jpg" class="img-fluid rounded h-auto" alt="7-in-1 USB-C hub" width="400" height="300" loading="lazy" />
+        <div><h3 class="h6 mb-1">7-in-1 USB-C hub</h3><p class="small mb-0 fw-bold">900 EGP</p></div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xxxl-3 product-tile-wrap">
+      <div class="product-tile border rounded-3 p-2">
+        <img src="../../images/lamp-400.jpg" class="img-fluid rounded h-auto" alt="Arc LED desk lamp" width="400" height="300" loading="lazy" />
+        <div><h3 class="h6 mb-1">Arc LED desk lamp</h3><p class="small mb-0 fw-bold">650 EGP</p></div>
+      </div>
+    </div>
+      </div>
+
+      <h2 class="h4 mt-5">Responsive widths from the utility API</h2>
+      <div class="w-100 w-md-75 w-lg-50 p-2 border rounded-3 mb-2"><code>w-100 w-md-75 w-lg-50</code></div>
+      <a href="#" class="btn btn-primary w-100 w-md-auto">Checkout: full width on phones (w-100 w-md-auto)</a>
+
+      <div class="row g-4 mt-4">
+        <div class="col-lg-8"><p>Cart items would go here. <span class="d-none d-xxxl-inline">(Visible from xxxl only: d-xxxl-inline.)</span></p></div>
+        <div class="col-lg-4"><aside class="cart-summary" aria-label="Order summary">Order summary: sticky from lg, more padding from md to xl (breakpoint mixins).</aside></div>
+      </div>
+    </main>
+    <script>
+      for (const button of document.querySelectorAll("[data-theme]")) {
+        button.addEventListener("click", () => {
+          const choice = button.dataset.theme;
+          try { choice === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", choice); } catch { /* ignore */ }
+          const system = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          document.documentElement.dataset.bsTheme = choice === "auto" ? system : choice;
+        });
+      }
+    </script>
+  </body>
+</html>

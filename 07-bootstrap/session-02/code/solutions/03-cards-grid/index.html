@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 03: a product grid of cards</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">All products</h1>
+      <div id="grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        <div class="col">
+          <article class="product card h-100" data-id="mouse">
+            <img src="../../images/mouse-400.jpg" class="card-img-top" alt="Glide M2 wireless mouse" width="400" height="300" />
+            <div class="card-body">
+              <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Glide M2 wireless mouse</a></h2>
+              <p class="card-text small text-body-secondary">Silent clicks, 18-month battery, works on glass.</p>
+            </div>
+            <div class="card-footer bg-transparent">
+              <p class="price mb-0 fw-bold">350 EGP</p>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="product card h-100" data-id="keyboard">
+            <img src="../../images/keyboard-400.jpg" class="card-img-top" alt="KX-80 mechanical keyboard" width="400" height="300" />
+            <span class="badge text-bg-danger position-absolute top-0 start-0 m-2">Sale</span>
+            <div class="card-body">
+              <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">KX-80 mechanical keyboard</a></h2>
+              <p class="card-text small text-body-secondary">Quiet switches, aluminium frame, USB-C.</p>
+            </div>
+            <div class="card-footer bg-transparent">
+              <p class="price mb-0 fw-bold">1,450 EGP <del class="small text-body-secondary fw-normal">1,600 EGP</del></p>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="product card h-100" data-id="hub">
+            <img src="../../images/hub-400.jpg" class="card-img-top" alt="7-in-1 USB-C hub" width="400" height="300" />
+            <div class="card-body">
+              <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">7-in-1 USB-C hub</a></h2>
+              <p class="card-text small text-body-secondary">HDMI 4K, 3 × USB-A, SD card, 100 W charging.</p>
+            </div>
+            <div class="card-footer bg-transparent">
+              <p class="price mb-0 fw-bold">900 EGP</p>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="product card h-100" data-id="lamp">
+            <img src="../../images/lamp-400.jpg" class="card-img-top" alt="Arc LED desk lamp" width="400" height="300" />
+            <span class="badge text-bg-danger position-absolute top-0 start-0 m-2">Sale</span>
+            <div class="card-body">
+              <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Arc LED desk lamp</a></h2>
+              <p class="card-text small text-body-secondary">Warm to cool light, USB charging port.</p>
+            </div>
+            <div class="card-footer bg-transparent">
+              <p class="price mb-0 fw-bold">650 EGP <del class="small text-body-secondary fw-normal">750 EGP</del></p>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="product card h-100" data-id="headphones">
+            <img src="../../images/headphones-400.jpg" class="card-img-top" alt="Calm H5 noise-cancelling headphones" width="400" height="300" />
+            <div class="card-body">
+              <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Calm H5 noise-cancelling headphones</a></h2>
+              <p class="card-text small text-body-secondary">Active noise cancelling, 40-hour battery.</p>
+            </div>
+            <div class="card-footer bg-transparent">
+              <p class="price mb-0 fw-bold">2,300 EGP</p>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="product card h-100" data-id="backpack">
+            <img src="../../images/backpack-400.jpg" class="card-img-top" alt="Commuter laptop backpack" width="400" height="300" />
+            <div class="card-body">
+              <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Commuter laptop backpack</a></h2>
+              <p class="card-text small text-body-secondary">Fits 15.6-inch laptops, water-resistant.</p>
+            </div>
+            <div class="card-footer bg-transparent">
+              <p class="price mb-0 fw-bold">1,100 EGP</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

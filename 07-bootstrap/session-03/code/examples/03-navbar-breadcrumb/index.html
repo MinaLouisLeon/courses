@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Navbars and breadcrumbs</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#"><i class="bi bi-bag-heart-fill text-warning me-1" aria-hidden="true"></i>ShopLite</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle active" type="button" data-bs-toggle="dropdown" aria-expanded="false">Products</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Keyboards and mice</a></li>
+                <li><a class="dropdown-item" href="#">Accessories</a></li>
+                <li><a class="dropdown-item" href="#">Audio</a></li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item" href="#">All products</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          </ul>
+          <form class="d-flex mb-2 mb-lg-0 me-lg-3" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search products" aria-label="Search products" />
+            <button class="btn btn-outline-light" type="submit">Search</button>
+          </form>
+          <a href="#" class="btn btn-warning position-relative"><i class="bi bi-cart" aria-hidden="true"></i> Cart
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">2<span class="visually-hidden"> items</span></span></a>
+        </div>
+      </div>
+    </nav>
+    <main class="container py-4">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">Home</a></li>
+          <li class="breadcrumb-item"><a href="#">Accessories</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Arc LED desk lamp</li>
+        </ol>
+      </nav>
+      <h1 class="h3">Navbars and breadcrumbs</h1>
+      <p>Make the window narrower than 992px: the links fold into the menu button (<code>navbar-expand-lg</code>).</p>
+      <!-- A breadcrumb with a different divider, set with a CSS variable -->
+      <nav aria-label="Order breadcrumb" style="--bs-breadcrumb-divider: '›';">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">Account</a></li>
+          <li class="breadcrumb-item"><a href="#">Orders</a></li>
+          <li class="breadcrumb-item active" aria-current="page">SL-1042</li>
+        </ol>
+      </nav>
+
+      <h2 class="h5 mt-5">A light navbar that's always collapsed, with an offcanvas menu</h2>
+      <nav class="navbar bg-body-tertiary border rounded" aria-label="Account">
+        <div class="container-fluid">
+          <span class="navbar-brand">My account</span>
+          <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#account-menu" aria-controls="account-menu" aria-label="Open the account menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="offcanvas offcanvas-end" tabindex="-1" id="account-menu" aria-labelledby="account-menu-title">
+            <div class="offcanvas-header">
+              <h2 class="offcanvas-title h5" id="account-menu-title">My account</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+              <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Orders</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Addresses</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Sign out</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

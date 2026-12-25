@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 03: a ShopLite theme with CSS variables</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+    <style>
+      :root,
+      [data-bs-theme="light"] {
+        --bs-primary: #ff6b3d;
+        --bs-primary-rgb: 255, 107, 61;
+        --bs-link-color: #c2410c;
+        --bs-link-color-rgb: 194, 65, 12;
+        --bs-link-hover-color: #9a3412;
+        --bs-link-hover-color-rgb: 154, 52, 18;
+        --bs-border-radius: 0.75rem;
+      }
+      .btn-primary {
+        --bs-btn-color: #14162b;
+        --bs-btn-bg: #ff6b3d;
+        --bs-btn-border-color: #ff6b3d;
+        --bs-btn-hover-color: #14162b;
+        --bs-btn-hover-bg: #ff8c66;
+        --bs-btn-hover-border-color: #ff8c66;
+        --bs-btn-active-color: #14162b;
+        --bs-btn-active-bg: #e45a2e;
+        --bs-btn-active-border-color: #e45a2e;
+        --bs-btn-focus-shadow-rgb: 255, 107, 61;
+      }
+      .btn-outline-primary {
+        --bs-btn-color: #c2410c;
+        --bs-btn-border-color: #ff6b3d;
+        --bs-btn-hover-color: #14162b;
+        --bs-btn-hover-bg: #ff6b3d;
+        --bs-btn-hover-border-color: #ff6b3d;
+        --bs-btn-active-color: #14162b;
+        --bs-btn-active-bg: #e45a2e;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">ShopLite theme</h1>
+      <p>Restyle this page with CSS variables in the &lt;style&gt; block above. Don't change the HTML.</p>
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        <button type="button" id="primary" class="btn btn-primary">Add to cart</button>
+        <button type="button" id="outline" class="btn btn-outline-primary">Save</button>
+        <a href="#" id="link">See delivery prices</a>
+      </div>
+      <div class="card" id="card" style="max-width: 22rem;">
+        <div class="card-body">
+          <h2 class="card-title h5">Arc LED desk lamp</h2>
+          <p class="card-text">650 EGP</p>
+        </div>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

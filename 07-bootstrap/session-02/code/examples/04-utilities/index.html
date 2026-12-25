@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Utilities</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">Utilities</h1>
+      <div class="row g-4">
+        <section class="col-md-6" aria-labelledby="spacing">
+          <h2 id="spacing" class="h5">Spacing: {property}{sides}-{size}</h2>
+          <p class="small text-body-secondary">m = margin, p = padding · t b s e x y = top, bottom, start, end, left+right, top+bottom · 0–5 and auto</p>
+          <div class="bg-primary-subtle p-0 mb-2">p-0</div>
+          <div class="bg-primary-subtle p-2 mb-2">p-2 (0.5rem)</div>
+          <div class="bg-primary-subtle px-4 py-3 mb-2">px-4 py-3</div>
+          <div class="bg-primary-subtle p-5">p-5 (3rem)</div>
+          <div class="d-flex mt-3"><span class="bg-warning-subtle p-2">left</span><span class="bg-warning-subtle p-2 ms-auto">ms-auto pushes me right</span></div>
+        </section>
+        <section class="col-md-6" aria-labelledby="colour">
+          <h2 id="colour" class="h5">Colour, background, border, shadow</h2>
+          <p class="text-primary mb-1">.text-primary</p>
+          <p class="text-danger-emphasis bg-danger-subtle p-2 rounded mb-2">.text-danger-emphasis on .bg-danger-subtle</p>
+          <p class="text-bg-dark p-2 mb-2">.text-bg-dark: background with a readable text colour</p>
+          <div class="border border-2 border-success rounded-3 p-2 mb-2">.border .border-2 .border-success .rounded-3</div>
+          <div class="shadow-sm p-2 mb-2">.shadow-sm</div>
+          <div class="shadow p-2 mb-2">.shadow</div>
+          <div class="bg-success bg-opacity-25 p-2">.bg-success .bg-opacity-25</div>
+        </section>
+        <section class="col-md-6" aria-labelledby="display">
+          <h2 id="display" class="h5">Display, sizing, position</h2>
+          <p><span class="d-inline d-md-none badge text-bg-secondary">Visible below md</span><span class="d-none d-md-inline badge text-bg-primary">Visible from md</span></p>
+          <div class="w-50 bg-info-subtle p-2 mb-2">.w-50</div>
+          <div class="w-100 bg-info-subtle p-2 mb-2">.w-100</div>
+          <div class="position-relative bg-body-tertiary border" style="height: 6rem;">
+            <span class="position-absolute top-0 start-0 badge text-bg-dark">top-0 start-0</span>
+            <span class="position-absolute bottom-0 end-0 badge text-bg-dark">bottom-0 end-0</span>
+            <span class="position-absolute top-50 start-50 translate-middle badge text-bg-primary">centred</span>
+          </div>
+        </section>
+        <section class="col-md-6" aria-labelledby="misc">
+          <h2 id="misc" class="h5">Images, overflow, links, focus</h2>
+          <img src="../../images/backpack-800.jpg" class="object-fit-cover rounded w-100 mb-2" style="height: 8rem;" alt="Commuter laptop backpack" width="800" height="600" />
+          <div class="overflow-auto border p-2 mb-2" style="max-height: 4rem;">.overflow-auto: a long return policy that scrolls inside its box when it's taller than four lines of text, line after line after line.</div>
+          <p class="mb-1"><a href="#" class="link-secondary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover">A quieter link</a></p>
+          <p><a href="#" class="d-inline-flex focus-ring py-1 px-2 text-decoration-none border rounded-2">Tab to me: .focus-ring</a></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout · ShopLite</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-4">
+      <h1 class="h3">Checkout</h1>
+      <form id="checkout" class="" novalidate aria-label="Delivery details">
+        <div id="f-first" class="">
+          <label for="first" class="form-label">First name</label>
+          <input id="first" class="form-control" type="text" required />
+        </div>
+        <div id="f-last" class="">
+          <label for="last" class="form-label">Last name</label>
+          <input id="last" class="form-control" type="text" required />
+        </div>
+        <div id="f-email" class="">
+          <label for="email" class="form-label">Email</label>
+          <input id="email" class="form-control" type="email" required />
+        </div>
+        <div id="f-phone" class="">
+          <label for="phone" class="form-label">Mobile</label>
+          <input id="phone" class="form-control" type="text" required />
+        </div>
+        <div id="f-street" class="">
+          <label for="street" class="form-label">Street and building</label>
+          <input id="street" class="form-control" type="text" required />
+        </div>
+        <div id="f-city" class="">
+          <label for="city" class="form-label">City</label>
+          <input id="city" class="form-control" type="text" required />
+        </div>
+        <div id="f-gov" class="">
+          <label for="gov" class="form-label">Governorate</label>
+          <select id="gov" class="form-select" required>
+            <option value="">Choose…</option>
+            <option>Alexandria</option><option>Cairo</option><option>Giza</option><option>Gharbia</option>
+          </select>
+        </div>
+        <div id="f-post" class="">
+          <label for="postcode" class="form-label">Postcode</label>
+          <input id="postcode" class="form-control" type="text" />
+        </div>
+        <div id="actions" class="">
+          <a href="#" id="back" class="btn btn-outline-secondary">Back to cart</a>
+          <button type="submit" id="place" class="btn btn-primary">Place order</button>
+        </div>
+      </form>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

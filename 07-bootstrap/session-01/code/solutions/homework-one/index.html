@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact us · ShopLite</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <header class="bg-dark py-3">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <a href="#" class="text-white fw-bold text-decoration-none fs-4">ShopLite</a>
+        <nav aria-label="Main">
+          <a href="#" class="link-light me-3">Products</a> <a href="#" class="link-light me-3">About</a>
+          <a href="#" class="link-light me-3 fw-semibold" aria-current="page">Contact</a> <a href="#" class="link-light">Cart</a>
+        </nav>
+      </div>
+    </header>
+    <main class="container py-5">
+      <h1 class="display-6">Contact us</h1>
+      <p class="lead mb-5">Questions about an order, delivery or returns? We answer within one working day.</p>
+      <div class="row gx-4 gy-5">
+        <section class="col-lg-5 order-lg-2" aria-labelledby="ways">
+          <h2 id="ways" class="h4">Other ways to reach us</h2>
+          <ul class="list-unstyled">
+            <li>Phone: 0100 123 4567 (Saturday to Thursday)</li>
+            <li>Email: help@shoplite.example</li>
+            <li>WhatsApp: 0100 123 4567</li>
+          </ul>
+          <img src="../../images/hero-800.jpg" class="img-fluid rounded my-3" alt="" width="800" height="320" />
+          <h2 class="h4">Opening times</h2>
+          <table class="table table-sm">
+            <tbody>
+              <tr><th scope="row">Saturday–Wednesday</th><td>10:00–20:00</td></tr>
+              <tr><th scope="row">Thursday</th><td>10:00–16:00</td></tr>
+              <tr><th scope="row">Friday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <div class="col-lg-7 order-lg-1">
+        <form id="contact" class="row g-3 needs-validation" novalidate>
+          <div class="col-md-6">
+            <label for="c-name" class="form-label">Name</label>
+            <input id="c-name" name="name" type="text" class="form-control" autocomplete="name" required />
+            <div class="invalid-feedback">Enter your name.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="c-email" class="form-label">Email</label>
+            <input id="c-email" name="email" type="email" class="form-control" autocomplete="email" required />
+            <div class="invalid-feedback">Enter a valid email address.</div>
+          </div>
+          <div class="col-md-6">
+            <label for="c-order" class="form-label">Order number (optional)</label>
+            <div class="input-group">
+              <span class="input-group-text">SL-</span>
+              <input id="c-order" name="order" type="text" class="form-control" inputmode="numeric" pattern="[0-9]{4}" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label for="c-topic" class="form-label">Topic</label>
+            <select id="c-topic" name="topic" class="form-select" required>
+              <option value="">Choose…</option>
+              <option>An order</option>
+              <option>Delivery</option>
+              <option>Returns</option>
+              <option>Something else</option>
+            </select>
+            <div class="invalid-feedback">Choose a topic.</div>
+          </div>
+          <div class="col-12">
+            <label for="c-message" class="form-label">Message</label>
+            <textarea id="c-message" name="message" rows="5" class="form-control" required></textarea>
+            <div class="invalid-feedback">Write your message.</div>
+          </div>
+          <div class="col-12">
+            <div class="form-check">
+              <input type="checkbox" id="c-copy" name="copy" class="form-check-input" />
+              <label for="c-copy" class="form-check-label">Email me a copy</label>
+            </div>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-lg">Send</button>
+          </div>
+        </form>
+        </div>
+      </div>
+    </main>
+    <footer class="border-top py-4">
+      <div class="container"><p class="mb-0 text-body-secondary">© 2026 ShopLite</p></div>
+    </footer>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      // Given: shows Bootstrap's validation messages when the form is submitted
+      for (const form of document.querySelectorAll(".needs-validation")) {
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          form.classList.add("was-validated");
+        });
+      }
+    </script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

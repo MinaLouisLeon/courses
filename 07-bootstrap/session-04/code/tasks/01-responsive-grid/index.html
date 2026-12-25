@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>All products · ShopLite</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-4">
+      <h1 class="h3">All products</h1>
+      <div id="promo" class="alert alert-info">Free delivery on orders from 1,000 EGP this week.</div>
+      <div id="layout" class="">
+        <aside id="filters" class="" aria-labelledby="filters-title">
+          <h2 id="filters-title" class="h5">Filters</h2>
+          <fieldset class="mb-3">
+            <legend class="fs-6">Category</legend>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="c-km" /><label class="form-check-label" for="c-km">Keyboards and mice</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="c-acc" /><label class="form-check-label" for="c-acc">Accessories</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="c-audio" /><label class="form-check-label" for="c-audio">Audio</label></div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="c-bags" /><label class="form-check-label" for="c-bags">Bags</label></div>
+          </fieldset>
+          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="in-stock" /><label class="form-check-label" for="in-stock">In stock only</label></div>
+        </aside>
+        <section id="results" class="" aria-label="Products">
+          <div id="toolbar" class="mb-3">
+            <p class="mb-0 text-body-secondary">6 products</p>
+            <div><label for="sort" class="visually-hidden">Sort by</label>
+              <select id="sort" class="form-select"><option>Featured</option><option>Price: low to high</option><option>Price: high to low</option></select></div>
+          </div>
+          <div id="grid" class="">
+          <div class="product">
+            <div class="card h-100">
+              <img src="../../images/mouse-400.jpg" class="card-img-top h-auto" alt="Glide M2 wireless mouse" width="400" height="300" loading="lazy" />
+              <div class="card-body">
+                <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Glide M2 wireless mouse</a></h3>
+                <p class="card-text small text-body-secondary">Silent clicks, 18-month battery, works on glass.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <span class="fw-bold">350 EGP</span>
+                <span class="badge text-bg-success">In stock</span>
+              </div>
+            </div>
+          </div>
+          <div class="product">
+            <div class="card h-100">
+              <img src="../../images/keyboard-400.jpg" class="card-img-top h-auto" alt="KX-80 mechanical keyboard" width="400" height="300" loading="lazy" />
+              <div class="card-body">
+                <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">KX-80 mechanical keyboard</a></h3>
+                <p class="card-text small text-body-secondary">Quiet switches, aluminium frame, USB-C.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <span class="fw-bold">1,450 EGP <del class="text-body-secondary small">1,600 EGP</del></span>
+                <span class="badge text-bg-success">In stock</span>
+              </div>
+            </div>
+          </div>
+          <div class="product">
+            <div class="card h-100">
+              <img src="../../images/hub-400.jpg" class="card-img-top h-auto" alt="7-in-1 USB-C hub" width="400" height="300" loading="lazy" />
+              <div class="card-body">
+                <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">7-in-1 USB-C hub</a></h3>
+                <p class="card-text small text-body-secondary">HDMI 4K, 3 × USB-A, SD card, 100 W charging.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <span class="fw-bold">900 EGP</span>
+                <span class="badge text-bg-success">In stock</span>
+              </div>
+            </div>
+          </div>
+          <div class="product">
+            <div class="card h-100">
+              <img src="../../images/lamp-400.jpg" class="card-img-top h-auto" alt="Arc LED desk lamp" width="400" height="300" loading="lazy" />
+              <div class="card-body">
+                <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Arc LED desk lamp</a></h3>
+                <p class="card-text small text-body-secondary">Warm to cool light, USB charging port.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <span class="fw-bold">650 EGP <del class="text-body-secondary small">750 EGP</del></span>
+                <span class="badge text-bg-warning">Only 8 left</span>
+              </div>
+            </div>
+          </div>
+          <div class="product">
+            <div class="card h-100">
+              <img src="../../images/headphones-400.jpg" class="card-img-top h-auto" alt="Calm H5 noise-cancelling headphones" width="400" height="300" loading="lazy" />
+              <div class="card-body">
+                <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Calm H5 noise-cancelling headphones</a></h3>
+                <p class="card-text small text-body-secondary">Active noise cancelling, 40-hour battery.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <span class="fw-bold">2,300 EGP</span>
+                <span class="badge text-bg-secondary">Sold out</span>
+              </div>
+            </div>
+          </div>
+          <div class="product">
+            <div class="card h-100">
+              <img src="../../images/backpack-400.jpg" class="card-img-top h-auto" alt="Commuter laptop backpack" width="400" height="300" loading="lazy" />
+              <div class="card-body">
+                <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Commuter laptop backpack</a></h3>
+                <p class="card-text small text-body-secondary">Fits 15.6-inch laptops, water-resistant.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <span class="fw-bold">1,100 EGP</span>
+                <span class="badge text-bg-success">In stock</span>
+              </div>
+            </div>
+          </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

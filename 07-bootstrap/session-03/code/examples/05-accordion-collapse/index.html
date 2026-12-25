@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accordion and collapse</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5" style="max-width: 48rem;">
+      <h1 class="h3 mb-4">Accordion and collapse</h1>
+      <h2 class="h5">An accordion: one panel open at a time (data-bs-parent)</h2>
+    <div class="accordion mb-5" id="faq">
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-0" aria-expanded="true" aria-controls="faq-0">How long does delivery take?</button>
+        </h3>
+        <div id="faq-0" class="accordion-collapse collapse show" data-bs-parent="#faq">
+          <div class="accordion-body">1–2 days in Cairo, Giza and Alexandria; 3–5 days in other governorates.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-1" aria-expanded="false" aria-controls="faq-1">Can I pay cash on delivery?</button>
+        </h3>
+        <div id="faq-1" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body">Yes, for orders up to 5,000 EGP.</div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-2" aria-expanded="false" aria-controls="faq-2">How do I return a product?</button>
+        </h3>
+        <div id="faq-2" class="accordion-collapse collapse" data-bs-parent="#faq">
+          <div class="accordion-body">Within 14 days, in the original packaging. We collect it for free.</div>
+        </div>
+      </div>
+    </div>
+      <h2 class="h5">A flush accordion where panels stay open (no data-bs-parent)</h2>
+      <div class="accordion accordion-flush border rounded mb-5" id="specs">
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spec-1" aria-expanded="false" aria-controls="spec-1">Specifications</button></h3>
+          <div id="spec-1" class="accordion-collapse collapse"><div class="accordion-body">8 W · 1.5 m USB-C cable · aluminium arm</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#spec-2" aria-expanded="false" aria-controls="spec-2">In the box</button></h3>
+          <div id="spec-2" class="accordion-collapse collapse"><div class="accordion-body">The lamp, a USB-C cable, a quick-start card.</div></div>
+        </div>
+      </div>
+      <h2 class="h5">A plain collapse</h2>
+      <p>
+        <button class="btn btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#coupon-box" aria-expanded="false" aria-controls="coupon-box">Have a coupon?</button>
+      </p>
+      <div class="collapse" id="coupon-box">
+        <div class="input-group" style="max-width: 24rem;">
+          <input type="text" class="form-control" aria-label="Coupon code" placeholder="WELCOME10" />
+          <button class="btn btn-primary" type="button">Apply</button>
+        </div>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

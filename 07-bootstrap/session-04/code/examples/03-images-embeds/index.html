@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive images and embeds</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">Responsive images and embeds</h1>
+
+      <div class="row gx-4 gy-5">
+        <div class="col-md-6">
+          <h2 class="h5">1. .img-fluid: never wider than its container</h2>
+          <p class="small text-body-secondary"><code>max-width: 100%; height: auto</code>. Always keep <code>width</code> and <code>height</code>: the browser reserves the space before the image loads.</p>
+          <img src="../../images/lamp-800.jpg" class="img-fluid rounded-3" alt="Arc LED desk lamp" width="800" height="600" />
+        </div>
+
+        <div class="col-md-6">
+          <h2 class="h5">2. srcset and sizes: the right file for the screen</h2>
+          <p class="small text-body-secondary">The browser picks the 400px or 800px file from the <em>displayed</em> width and the screen's pixel density, and WebP when it supports it.</p>
+          <picture>
+            <source type="image/webp" srcset="../../images/hub-400.webp 400w, ../../images/hub-800.webp 800w" sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
+            <img src="../../images/hub-800.jpg" srcset="../../images/hub-400.jpg 400w, ../../images/hub-800.jpg 800w" sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" class="img-fluid rounded-3" alt="7-in-1 USB-C hub" width="800" height="600" loading="lazy" />
+          </picture>
+        </div>
+      </div>
+
+      <h2 class="h5 mt-5">3. Art direction: a different crop on wide screens</h2>
+      <p class="small text-body-secondary"><code>&lt;source media="(min-width: 768px)"&gt;</code> switches to the wide banner from md. The image is decorative, so <code>alt=""</code>.</p>
+      <picture>
+        <source media="(min-width: 768px)" type="image/webp" srcset="../../images/hero-1600.webp" />
+        <source media="(min-width: 768px)" srcset="../../images/hero-1600.jpg" />
+        <source type="image/webp" srcset="../../images/hero-800.webp" />
+        <img src="../../images/hero-800.jpg" class="img-fluid w-100 rounded-3" alt="" width="800" height="320" />
+      </picture>
+
+      <h2 class="h5 mt-5">4. Thumbnails, figures and object-fit</h2>
+      <div class="row g-3 align-items-start">
+        <div class="col-6 col-md-3">
+          <img src="../../images/mouse-400.jpg" class="img-thumbnail" alt="Glide M2 wireless mouse" width="400" height="300" loading="lazy" />
+        </div>
+        <div class="col-6 col-md-3">
+          <figure class="figure mb-0">
+            <img src="../../images/keyboard-400.jpg" class="figure-img img-fluid rounded" alt="KX-80 mechanical keyboard" width="400" height="300" loading="lazy" />
+            <figcaption class="figure-caption">The KX-80, top view.</figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <p class="small text-body-secondary mb-2"><code>.object-fit-cover</code> fills a fixed-height box and crops the rest (here 180px high).</p>
+          <img src="../../images/backpack-800.jpg" class="w-100 object-fit-cover rounded-3" style="height: 180px" alt="Commuter laptop backpack" width="800" height="600" loading="lazy" />
+        </div>
+      </div>
+
+      <h2 class="h5 mt-5">5. Embeds with .ratio</h2>
+      <p class="small text-body-secondary">The wrapper keeps the aspect ratio at every width; the iframe fills it. Give every iframe a <code>title</code>.</p>
+      <div class="row g-4">
+        <div class="col-md-8">
+          <div class="ratio ratio-16x9 border rounded-3 overflow-hidden">
+            <iframe src="map.html" title="Map of ShopLite's delivery zones" loading="lazy"></iframe>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="ratio ratio-1x1 border rounded-3 overflow-hidden">
+            <iframe src="map.html" title="Delivery zones, square" loading="lazy"></iframe>
+          </div>
+          <div class="ratio mt-3 border rounded-3 overflow-hidden" style="--bs-aspect-ratio: 50%;">
+            <iframe src="map.html" title="Delivery zones, 2:1" loading="lazy"></iframe>
+          </div>
+          <p class="small text-body-secondary mt-2">Classes: <code>ratio-1x1</code>, <code>ratio-4x3</code>, <code>ratio-16x9</code>, <code>ratio-21x9</code>; or your own with <code>--bs-aspect-ratio</code>.</p>
+        </div>
+      </div>
+      <p class="small text-body-secondary mt-3">A video from YouTube works the same way: <code>&lt;div class="ratio ratio-16x9"&gt;&lt;iframe src="https://www.youtube-nocookie.com/embed/…" title="…" allowfullscreen&gt;&lt;/iframe&gt;&lt;/div&gt;</code>. This example uses a local page so it works offline.</p>
+    </main>
+  </body>
+</html>

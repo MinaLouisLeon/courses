@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modals</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">Modals</h1>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#delivery">Delivery information</button>
+        <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#confirm">Empty cart</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#terms">Terms (scrollable)</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#address">Add an address (form)</button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#gallery">Photos (xxl, full screen on phones)</button>
+      </div>
+      <p class="mt-4" id="log" role="status"></p>
+    </main>
+
+    <!-- 1. A basic modal: tabindex="-1", aria-labelledby pointing at the title -->
+    <div class="modal fade" id="delivery" tabindex="-1" aria-labelledby="delivery-title">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="delivery-title">Delivery</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>Cairo, Giza and Alexandria: 60 EGP, 1–2 days. Other governorates: 85 EGP, 3–5 days.</p>
+            <p class="mb-0">Free delivery on orders from 1,000 EGP.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Got it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. A confirmation: a static backdrop means clicking outside doesn't close it -->
+    <div class="modal fade" id="confirm" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="confirm-title">
+      <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body text-center p-4">
+            <i class="bi bi-trash3 fs-1 text-danger" aria-hidden="true"></i>
+            <h2 class="h5 mt-2" id="confirm-title">Empty your cart?</h2>
+            <p class="text-body-secondary">This removes all 3 items.</p>
+            <div class="d-grid gap-2">
+              <button type="button" class="btn btn-danger" id="empty" data-bs-dismiss="modal">Empty cart</button>
+              <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep my items</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Long content: the body scrolls, the header and footer stay -->
+    <div class="modal fade" id="terms" tabindex="-1" aria-labelledby="terms-title">
+      <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="terms-title">Terms of sale</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <h3 class="h6">1. Section 1</h3>
+            <p>Orders are confirmed by SMS. Prices include VAT. Returns are accepted within 14 days in the original packaging, unless the product was opened and is a hygiene item.</p>
+            <h3 class="h6">2. Section 2</h3>
+            <p>Orders are confirmed by SMS. Prices include VAT. Returns are accepted within 14 days in the original packaging, unless the product was opened and is a hygiene item.</p>
+            <h3 class="h6">3. Section 3</h3>
+            <p>Orders are confirmed by SMS. Prices include VAT. Returns are accepted within 14 days in the original packaging, unless the product was opened and is a hygiene item.</p>
+            <h3 class="h6">4. Section 4</h3>
+            <p>Orders are confirmed by SMS. Prices include VAT. Returns are accepted within 14 days in the original packaging, unless the product was opened and is a hygiene item.</p>
+            <h3 class="h6">5. Section 5</h3>
+            <p>Orders are confirmed by SMS. Prices include VAT. Returns are accepted within 14 days in the original packaging, unless the product was opened and is a hygiene item.</p>
+            <h3 class="h6">6. Section 6</h3>
+            <p>Orders are confirmed by SMS. Prices include VAT. Returns are accepted within 14 days in the original packaging, unless the product was opened and is a hygiene item.</p>
+            <h3 class="h6">7. Section 7</h3>
+            <p>Orders are confirmed by SMS. Prices include VAT. Returns are accepted within 14 days in the original packaging, unless the product was opened and is a hygiene item.</p>
+            <h3 class="h6">8. Section 8</h3>
+            <p>Orders are confirmed by SMS. Prices include VAT. Returns are accepted within 14 days in the original packaging, unless the product was opened and is a hygiene item.</p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. A form in a modal: the submit button is outside the form, linked with form="…" -->
+    <div class="modal fade" id="address" tabindex="-1" aria-labelledby="address-title">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="address-title">New address</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form id="address-form" class="row g-3">
+              <div class="col-12"><label for="street" class="form-label">Street and building</label><input id="street" class="form-control" type="text" required /></div>
+              <div class="col-md-6"><label for="city" class="form-label">City</label><input id="city" class="form-control" type="text" required /></div>
+              <div class="col-md-6"><label for="gov" class="form-label">Governorate</label><select id="gov" class="form-select"><option>Cairo</option><option>Gharbia</option></select></div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-link" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" form="address-form">Save address</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Sizes: modal-sm, modal-lg, modal-xl, and modal-xxl (new in 5.3.9); full screen below md -->
+    <div class="modal fade" id="gallery" tabindex="-1" aria-labelledby="gallery-title">
+      <div class="modal-dialog modal-xxl modal-fullscreen-md-down">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="gallery-title">Desk essentials: photos</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6"><img src="../../images/lamp-800.jpg" class="img-fluid rounded" alt="Arc LED desk lamp" width="800" height="600" /></div>
+              <div class="col-md-6"><img src="../../images/backpack-800.jpg" class="img-fluid rounded" alt="Commuter laptop backpack" width="800" height="600" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      // Modals fire events you can listen to: show, shown, hide, hidden
+      const log = document.getElementById("log");
+      document.getElementById("address").addEventListener("shown.bs.modal", () => document.getElementById("street").focus());
+      document.getElementById("address-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        bootstrap.Modal.getInstance(document.getElementById("address")).hide();
+        log.textContent = "Address saved.";
+      });
+      document.getElementById("empty").addEventListener("click", () => (log.textContent = "Cart emptied."));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carousel</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">Carousel</h1>
+      <!-- No data-bs-ride: it doesn't move until the user asks (auto-rotating slides are hard to read and to stop) -->
+      <!-- data-bs-theme="dark": dark arrows and indicators on light photos (5.3 replaces .carousel-dark) -->
+      <section id="featured" class="carousel slide rounded overflow-hidden" data-bs-theme="dark" aria-roledescription="carousel" aria-label="Featured products">
+        <div class="carousel-indicators">
+        <button type="button" data-bs-target="#featured" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: Arc LED desk lamp"></button>
+        <button type="button" data-bs-target="#featured" data-bs-slide-to="1" aria-label="Slide 2: Calm H5 headphones"></button>
+        <button type="button" data-bs-target="#featured" data-bs-slide-to="2" aria-label="Slide 3: KX-80 keyboard"></button>
+        </div>
+        <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="../../images/lamp-800.jpg" class="d-block w-100 object-fit-cover" style="max-height: 28rem;" alt="Arc LED desk lamp" width="800" height="600" />
+          <div class="carousel-caption text-start text-bg-dark bg-opacity-75 rounded-3 px-3 start-0 end-0 mx-3 mx-md-5">
+            <h2 class="h4">Arc LED desk lamp</h2>
+            <p>Warm to cool light.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="../../images/headphones-800.jpg" class="d-block w-100 object-fit-cover" style="max-height: 28rem;" alt="Calm H5 headphones" width="800" height="600" />
+          <div class="carousel-caption text-start text-bg-dark bg-opacity-75 rounded-3 px-3 start-0 end-0 mx-3 mx-md-5">
+            <h2 class="h4">Calm H5 headphones</h2>
+            <p>40 hours of battery.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="../../images/keyboard-800.jpg" class="d-block w-100 object-fit-cover" style="max-height: 28rem;" alt="KX-80 keyboard" width="800" height="600" />
+          <div class="carousel-caption text-start text-bg-dark bg-opacity-75 rounded-3 px-3 start-0 end-0 mx-3 mx-md-5">
+            <h2 class="h4">KX-80 keyboard</h2>
+            <p>Quiet switches, aluminium frame.</p>
+          </div>
+        </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#featured" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#featured" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </section>
+
+      <h2 class="h5 mt-5">A product gallery: thumbnails go to a slide</h2>
+      <div class="row g-3">
+        <div class="col-md-8">
+          <section id="gallery" class="carousel slide carousel-fade" aria-roledescription="carousel" aria-label="Product photos">
+            <div class="carousel-inner rounded">
+              <div class="carousel-item active"><img src="../../images/lamp-800.jpg" class="d-block w-100 h-auto" alt="Arc LED desk lamp" width="800" height="600" /></div>
+              <div class="carousel-item"><img src="../../images/hub-800.jpg" class="d-block w-100 h-auto" alt="7-in-1 USB-C hub" width="800" height="600" /></div>
+              <div class="carousel-item"><img src="../../images/mouse-800.jpg" class="d-block w-100 h-auto" alt="Glide M2 wireless mouse" width="800" height="600" /></div>
+            </div>
+          </section>
+        </div>
+        <div class="col-md-4">
+          <div class="row row-cols-3 row-cols-md-1 g-2">
+            <div class="col"><button type="button" class="btn p-0 border-0" data-bs-target="#gallery" data-bs-slide-to="0" aria-label="Photo 1"><img src="../../images/lamp-400.jpg" class="img-fluid rounded" alt="" width="400" height="300" /></button></div>
+            <div class="col"><button type="button" class="btn p-0 border-0" data-bs-target="#gallery" data-bs-slide-to="1" aria-label="Photo 2"><img src="../../images/hub-400.jpg" class="img-fluid rounded" alt="" width="400" height="300" /></button></div>
+            <div class="col"><button type="button" class="btn p-0 border-0" data-bs-target="#gallery" data-bs-slide-to="2" aria-label="Photo 3"><img src="../../images/mouse-400.jpg" class="img-fluid rounded" alt="" width="400" height="300" /></button></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

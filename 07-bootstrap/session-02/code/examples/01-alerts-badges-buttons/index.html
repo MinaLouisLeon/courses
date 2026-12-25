@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alerts, badges and buttons</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">Alerts, badges and buttons</h1>
+
+      <h2 class="h5">Alerts</h2>
+      <!-- role="alert" makes screen readers announce it; use it for important, timely messages only -->
+      <div class="alert alert-success" role="alert">Your order <strong>SL-1042</strong> has been placed.</div>
+      <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+        <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+        <div>Only 3 left in stock.</div>
+      </div>
+      <div class="alert alert-info">
+        <h3 class="alert-heading h6">Free delivery</h3>
+        <p class="mb-0">Add 350 EGP more for free delivery. <a href="#" class="alert-link">See products</a></p>
+      </div>
+      <!-- A dismissible alert: the close button uses Bootstrap's JavaScript (data-bs-dismiss) -->
+      <div class="alert alert-primary alert-dismissible fade show" role="alert">
+        New: cash on delivery up to 5,000 EGP.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <h2 class="h5 mt-4">Badges</h2>
+      <p>
+        <span class="badge text-bg-danger">Sale</span>
+        <span class="badge text-bg-success">In stock</span>
+        <span class="badge text-bg-secondary">Sold out</span>
+        <span class="badge rounded-pill text-bg-warning">−10%</span>
+        <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle">New</span>
+      </p>
+      <h3 class="h6">Headings scale their badges <span class="badge text-bg-dark">2026</span></h3>
+      <button type="button" class="btn btn-outline-dark position-relative">
+        <i class="bi bi-cart" aria-hidden="true"></i> Cart
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">3<span class="visually-hidden"> items</span></span>
+      </button>
+
+      <h2 class="h5 mt-4">Buttons</h2>
+      <p class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-primary">Primary</button>
+        <button type="button" class="btn btn-secondary">Secondary</button>
+        <button type="button" class="btn btn-success">Success</button>
+        <button type="button" class="btn btn-danger">Danger</button>
+        <button type="button" class="btn btn-warning">Warning</button>
+        <button type="button" class="btn btn-info">Info</button>
+        <button type="button" class="btn btn-light">Light</button>
+        <button type="button" class="btn btn-dark">Dark</button>
+        <button type="button" class="btn btn-link">Link</button>
+      </p>
+      <p class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-outline-primary">Outline</button>
+        <button type="button" class="btn btn-primary btn-lg">Large</button>
+        <button type="button" class="btn btn-primary btn-sm">Small</button>
+        <button type="button" class="btn btn-primary" disabled>Disabled</button>
+        <a href="#" class="btn btn-outline-secondary">A link that looks like a button</a>
+        <button type="button" class="btn btn-outline-primary" data-bs-toggle="button" aria-pressed="false">Toggle me</button>
+      </p>
+      <div class="d-grid gap-2 d-md-block mb-3">
+        <button type="button" class="btn btn-primary">Full width on phones</button>
+        <button type="button" class="btn btn-outline-primary">Inline from md</button>
+      </div>
+
+      <h3 class="h6">Button groups and toolbars</h3>
+      <div class="btn-group" role="group" aria-label="Quantity">
+        <button type="button" class="btn btn-outline-secondary" aria-label="One less"><i class="bi bi-dash" aria-hidden="true"></i></button>
+        <span class="btn btn-outline-secondary disabled" aria-live="polite">2</span>
+        <button type="button" class="btn btn-outline-secondary" aria-label="One more"><i class="bi bi-plus" aria-hidden="true"></i></button>
+      </div>
+      <!-- Radio buttons styled as a button group: .btn-check hides the input, the label is the button -->
+      <div class="btn-group ms-2" role="group" aria-label="View">
+        <input type="radio" class="btn-check" name="view" id="view-grid" checked />
+        <label class="btn btn-outline-primary" for="view-grid"><i class="bi bi-grid" aria-hidden="true"></i> Grid</label>
+        <input type="radio" class="btn-check" name="view" id="view-list" />
+        <label class="btn btn-outline-primary" for="view-list"><i class="bi bi-list" aria-hidden="true"></i> List</label>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

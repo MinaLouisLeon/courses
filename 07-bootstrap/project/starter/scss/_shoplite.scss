@@ -1,0 +1,15 @@
+// What Bootstrap doesn't provide, and nothing else. Use Bootstrap's mixins and variables through the namespace:
+//   @include bs.media-breakpoint-up(lg) { … }      box-shadow: bs.$box-shadow;
+@use "bootstrap/scss/bootstrap" as bs;
+
+// Icons from the inline SVG sprite: sit on the text baseline and scale with the font size
+.bi {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+// TODO: the logo on the dark navbar (milestone 2 used filter: brightness(0) invert(1))
+// TODO: the product card's hover and focus effect (respect prefers-reduced-motion)
+// TODO: forced-colors and print styles you still need

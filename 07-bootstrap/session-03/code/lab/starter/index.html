@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KX-80 mechanical keyboard · ShopLite</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <!-- Lab: ShopLite's product page with advanced components. The content is here; README.md lists the steps. -->
+    <header id="site-header">
+      <a href="#">ShopLite</a>
+      <a href="#">Home</a> <a href="#" id="nav-products">Products</a> <a href="#">About</a>
+      <button type="button" id="cart-button">Cart (2)</button>
+    </header>
+    <main class="container py-4">
+      <p id="crumbs"><a href="#">Home</a> / <a href="#">Keyboards and mice</a> / KX-80 mechanical keyboard</p>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div id="photos">
+            <img src="../../images/keyboard-800.jpg" alt="KX-80 mechanical keyboard" width="800" height="600" />
+            <img src="../../images/mouse-800.jpg" alt="Glide M2 wireless mouse, often bought with the KX-80" width="800" height="600" />
+            <img src="../../images/hub-800.jpg" alt="7-in-1 USB-C hub, often bought with the KX-80" width="800" height="600" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <h1 class="h2">KX-80 mechanical keyboard</h1>
+          <p class="fs-3 fw-bold">1,450 EGP <del class="fs-6 text-body-secondary">1,600 EGP</del></p>
+          <p>Quiet switches, aluminium frame, USB-C. Arabic and English keys.</p>
+          <p>Delivery from 60 EGP <button type="button" id="delivery-info" class="btn btn-link p-0" aria-label="About delivery"><i class="bi bi-info-circle" aria-hidden="true"></i></button></p>
+          <button type="button" class="btn btn-primary btn-lg" id="add">Add to cart</button>
+          <button type="button" class="btn btn-link" id="open-size">Will it fit my desk?</button>
+          <div id="details" class="mt-4">
+            <h2>Specifications</h2>
+            <div>87 keys · 1.1 kg · 1.8 m USB-C cable</div>
+            <h2>Delivery and returns</h2>
+            <div>1–2 days in Cairo, Giza and Alexandria; 3–5 days elsewhere. 14-day returns.</div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="size-modal">
+      <h2 id="size-title">Size guide</h2>
+      <p>The KX-80 is 36 cm wide and 13 cm deep: it fits any desk 60 cm wide or more with room for a mouse.</p>
+    </div>
+    <div id="mini-cart">
+      <h2 id="mini-cart-title">Your cart</h2>
+      <ul>
+        <li>Arc LED desk lamp · 650 EGP</li>
+        <li>Glide M2 wireless mouse · 350 EGP</li>
+      </ul>
+      <a href="#">Checkout</a>
+    </div>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      // Create the tooltips here (step 5 in README.md)
+
+    </script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

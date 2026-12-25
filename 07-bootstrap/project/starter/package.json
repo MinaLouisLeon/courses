@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "build:css": "sass scss/main.scss css/styles.css --load-path=node_modules --quiet-deps --no-source-map --style=compressed",
+    "watch:css": "sass --watch scss/main.scss css/styles.css --load-path=node_modules --quiet-deps",
+    "vendor": "node scripts/copy-vendor.mjs",
+    "postinstall": "node scripts/copy-vendor.mjs"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9"
+  }
+}

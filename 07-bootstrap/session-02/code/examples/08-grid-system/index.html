@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The grid system</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">The grid system</h1>
+
+      <h2 class="h5">Row columns: how many per row</h2>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3 mb-4">
+        <div class="col"><div class="p-2 border bg-body-tertiary text-center small">item 1</div></div><div class="col"><div class="p-2 border bg-body-tertiary text-center small">item 2</div></div><div class="col"><div class="p-2 border bg-body-tertiary text-center small">item 3</div></div><div class="col"><div class="p-2 border bg-body-tertiary text-center small">item 4</div></div><div class="col"><div class="p-2 border bg-body-tertiary text-center small">item 5</div></div><div class="col"><div class="p-2 border bg-body-tertiary text-center small">item 6</div></div>
+      </div>
+
+      <h2 class="h5">Auto-layout: .col-auto fits its content, .col takes the rest</h2>
+      <div class="row g-2 align-items-center mb-4">
+        <div class="col-auto"><div class="p-2 border bg-body-tertiary text-center small">Sort:</div></div>
+        <div class="col"><div class="p-2 border bg-body-tertiary text-center small">.col (the rest)</div></div>
+        <div class="col-auto"><div class="p-2 border bg-body-tertiary text-center small"><i class="bi bi-grid" aria-hidden="true"></i></div></div>
+      </div>
+
+      <h2 class="h5">Offsets and ordering</h2>
+      <div class="row g-3 mb-2">
+        <div class="col-md-4 offset-md-4"><div class="p-2 border bg-body-tertiary text-center small">.col-md-4 .offset-md-4</div></div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-md-4 order-md-3"><div class="p-2 border bg-body-tertiary text-center small">1st in HTML, .order-md-3</div></div>
+        <div class="col-md-4 order-md-1"><div class="p-2 border bg-body-tertiary text-center small">2nd in HTML, .order-md-1</div></div>
+        <div class="col-md-4 order-md-2"><div class="p-2 border bg-body-tertiary text-center small">3rd in HTML, .order-md-2</div></div>
+      </div>
+
+      <h2 class="h5">Nesting: a row inside a column</h2>
+      <div class="row g-3 mb-4">
+        <div class="col-md-8">
+          <div class="p-2 border">
+            .col-md-8
+            <div class="row g-2 mt-1">
+              <div class="col-6"><div class="p-2 border bg-body-tertiary text-center small">.col-6</div></div>
+              <div class="col-6"><div class="p-2 border bg-body-tertiary text-center small">.col-6</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4"><div class="p-2 border bg-body-tertiary text-center small">.col-md-4</div></div>
+      </div>
+
+      <h2 class="h5">Alignment</h2>
+      <div class="row g-2 justify-content-between mb-2 border">
+        <div class="col-3"><div class="p-2 border bg-body-tertiary text-center small">justify-content-between</div></div>
+        <div class="col-3"><div class="p-2 border bg-body-tertiary text-center small">…</div></div>
+      </div>
+      <div class="row g-2 justify-content-center align-items-end border mb-4" style="min-height: 7rem;">
+        <div class="col-3"><div class="p-2 border bg-body-tertiary text-center small">justify-content-center</div></div>
+        <div class="col-3 align-self-start"><div class="p-2 border bg-body-tertiary text-center small">.align-self-start</div></div>
+        <div class="col-3"><div class="p-2 border bg-body-tertiary text-center small">align-items-end</div></div>
+      </div>
+
+      <h2 class="h5">Gutters</h2>
+      <!-- gx-5 is wider than the container's padding: overflow-hidden on a wrapper stops phones scrolling sideways -->
+      <div class="overflow-hidden mb-2">
+        <div class="row gx-5 gy-2">
+          <div class="col-6"><div class="p-2 border bg-body-tertiary text-center small">gx-5 gy-2</div></div><div class="col-6"><div class="p-2 border bg-body-tertiary text-center small">gx-5 gy-2</div></div>
+          <div class="col-6"><div class="p-2 border bg-body-tertiary text-center small">gx-5 gy-2</div></div><div class="col-6"><div class="p-2 border bg-body-tertiary text-center small">gx-5 gy-2</div></div>
+        </div>
+      </div>
+      <div class="row g-0">
+        <div class="col-6"><div class="p-2 border bg-body-tertiary text-center small">g-0: no gutters</div></div><div class="col-6"><div class="p-2 border bg-body-tertiary text-center small">g-0</div></div>
+      </div>
+    </main>
+  </body>
+</html>

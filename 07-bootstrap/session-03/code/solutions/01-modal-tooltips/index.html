@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 01: a modal, a tooltip and a popover</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <div class="row g-4">
+        <div class="col-md-5"><img src="../../images/lamp-800.jpg" class="img-fluid rounded" alt="Arc LED desk lamp" width="800" height="600" /></div>
+        <div class="col-md-7">
+          <h1 class="h2">Arc LED desk lamp</h1>
+          <p class="fs-3 fw-bold">650 EGP</p>
+          <p>
+            Delivery from 60 EGP
+            <button type="button" id="delivery-tip" class="btn btn-link p-0" aria-label="About delivery" data-bs-toggle="tooltip" data-bs-title="Free on orders from 1,000 EGP"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+          </p>
+          <button type="button" id="cod-pop" class="btn btn-outline-secondary btn-sm" data-bs-toggle="popover" data-bs-title="Cash on delivery" data-bs-content="Available for orders up to 5,000 EGP.">Cash on delivery?</button>
+          <button type="button" id="open-returns" class="btn btn-link btn-sm" data-bs-toggle="modal" data-bs-target="#returns">Returns policy</button>
+        </div>
+      </div>
+    </main>
+
+    <div id="returns" class="modal fade" tabindex="-1" aria-labelledby="returns-title">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 id="returns-title" class="modal-title fs-5">Returns policy</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="mb-0">Return any product within 14 days, in its original packaging. We collect it for free.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" id="close-returns" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      for (const el of document.querySelectorAll('[data-bs-toggle="tooltip"]')) bootstrap.Tooltip.getOrCreateInstance(el);
+      for (const el of document.querySelectorAll('[data-bs-toggle="popover"]')) bootstrap.Popover.getOrCreateInstance(el);
+    </script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

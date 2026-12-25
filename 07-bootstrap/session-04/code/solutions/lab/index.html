@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products · ShopLite</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body class="pb-5 pb-md-0">
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 p-2 bg-body z-3" href="#main">Skip to main content</a>
+    <nav id="site-nav" class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">ShopLite</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="main-nav" class="collapse navbar-collapse">
+          <ul id="nav-links" class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          </ul>
+          <a href="#" class="btn btn-warning"><i class="bi bi-cart" aria-hidden="true"></i> Cart (2)</a>
+        </div>
+      </div>
+    </nav>
+
+    <header id="hero" class="container mt-3">
+      <picture>
+        <source media="(min-width: 768px)" srcset="../../images/hero-1600.webp" type="image/webp" />
+        <source media="(min-width: 768px)" srcset="../../images/hero-1600.jpg" />
+        <img id="hero-img" src="../../images/hero-800.jpg" class="img-fluid w-100 rounded-3" alt="" width="800" height="320" />
+      </picture>
+      <div id="hero-text" class="text-center text-md-start py-3">
+        <h1 class="h2">Gear for work and study</h1>
+        <p class="lead mb-0">Delivered in 1–2 days in Cairo, Giza and Alexandria.</p>
+      </div>
+    </header>
+
+    <main id="main" class="container pb-5" tabindex="-1">
+      <div class="row g-4">
+        <div class="col-lg-3">
+          <div id="filters" class="offcanvas-lg offcanvas-start" tabindex="-1" aria-labelledby="filters-title">
+            <div class="offcanvas-header">
+              <h2 id="filters-title" class="offcanvas-title h5">Filters</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filters" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body flex-column">
+              <fieldset class="mb-3">
+                <legend class="fs-6">Category</legend>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="c-km" /><label class="form-check-label" for="c-km">Keyboards and mice</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="c-acc" /><label class="form-check-label" for="c-acc">Accessories</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="c-audio" /><label class="form-check-label" for="c-audio">Audio</label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="c-bags" /><label class="form-check-label" for="c-bags">Bags</label></div>
+              </fieldset>
+              <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="in-stock" /><label class="form-check-label" for="in-stock">In stock only</label></div>
+            </div>
+          </div>
+        </div>
+        <section id="results" class="col-lg-9" aria-label="Products">
+          <div id="toolbar" class="d-flex flex-column flex-sm-row align-items-sm-center gap-2 mb-3">
+            <button id="filters-button" type="button" class="btn btn-outline-secondary d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#filters" aria-controls="filters"><i class="bi bi-funnel" aria-hidden="true"></i> Filters</button>
+            <p class="mb-0 text-body-secondary me-sm-auto">6 products</p>
+            <div><label for="sort" class="visually-hidden">Sort by</label>
+              <select id="sort" class="form-select"><option>Featured</option><option>Price: low to high</option></select></div>
+          </div>
+          <div id="grid" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
+            <div class="product col">
+              <div class="card h-100">
+                <img src="../../images/mouse-400.jpg" class="card-img-top h-auto" alt="Glide M2 wireless mouse" width="400" height="300" loading="lazy" />
+                <div class="card-body">
+                  <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Glide M2 wireless mouse</a></h3>
+                  <p class="card-text small text-body-secondary">Silent clicks, 18-month battery, works on glass.</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">350 EGP</span>
+                  <span class="badge text-bg-success">In stock</span>
+                </div>
+              </div>
+            </div>
+            <div class="product col">
+              <div class="card h-100">
+                <img src="../../images/keyboard-400.jpg" class="card-img-top h-auto" alt="KX-80 mechanical keyboard" width="400" height="300" loading="lazy" />
+                <div class="card-body">
+                  <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">KX-80 mechanical keyboard</a></h3>
+                  <p class="card-text small text-body-secondary">Quiet switches, aluminium frame, USB-C.</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">1,450 EGP <del class="text-body-secondary small">1,600 EGP</del></span>
+                  <span class="badge text-bg-success">In stock</span>
+                </div>
+              </div>
+            </div>
+            <div class="product col">
+              <div class="card h-100">
+                <img src="../../images/hub-400.jpg" class="card-img-top h-auto" alt="7-in-1 USB-C hub" width="400" height="300" loading="lazy" />
+                <div class="card-body">
+                  <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">7-in-1 USB-C hub</a></h3>
+                  <p class="card-text small text-body-secondary">HDMI 4K, 3 × USB-A, SD card, 100 W charging.</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">900 EGP</span>
+                  <span class="badge text-bg-success">In stock</span>
+                </div>
+              </div>
+            </div>
+            <div class="product col">
+              <div class="card h-100">
+                <img src="../../images/lamp-400.jpg" class="card-img-top h-auto" alt="Arc LED desk lamp" width="400" height="300" loading="lazy" />
+                <div class="card-body">
+                  <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Arc LED desk lamp</a></h3>
+                  <p class="card-text small text-body-secondary">Warm to cool light, USB charging port.</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">650 EGP <del class="text-body-secondary small">750 EGP</del></span>
+                  <span class="badge text-bg-warning">Only 8 left</span>
+                </div>
+              </div>
+            </div>
+            <div class="product col">
+              <div class="card h-100">
+                <img src="../../images/headphones-400.jpg" class="card-img-top h-auto" alt="Calm H5 noise-cancelling headphones" width="400" height="300" loading="lazy" />
+                <div class="card-body">
+                  <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Calm H5 noise-cancelling headphones</a></h3>
+                  <p class="card-text small text-body-secondary">Active noise cancelling, 40-hour battery.</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">2,300 EGP</span>
+                  <span class="badge text-bg-secondary">Sold out</span>
+                </div>
+              </div>
+            </div>
+            <div class="product col">
+              <div class="card h-100">
+                <img src="../../images/backpack-400.jpg" class="card-img-top h-auto" alt="Commuter laptop backpack" width="400" height="300" loading="lazy" />
+                <div class="card-body">
+                  <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Commuter laptop backpack</a></h3>
+                  <p class="card-text small text-body-secondary">Fits 15.6-inch laptops, water-resistant.</p>
+                </div>
+                <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                  <span class="fw-bold">1,100 EGP</span>
+                  <span class="badge text-bg-success">In stock</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <h2 class="h5 mt-5">Delivery zones</h2>
+          <div id="map" class="ratio ratio-21x9 border rounded-3 overflow-hidden">
+            <iframe src="../../examples/03-images-embeds/map.html" title="Map of ShopLite's delivery zones" loading="lazy"></iframe>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bg-body-tertiary border-top py-4">
+      <div class="container">
+        <div id="footer-cols" class="row row-cols-1 row-cols-md-3 g-4">
+          <div><h2 class="h6">ShopLite</h2><p class="small mb-0">Gear for work and study, from Alexandria.</p></div>
+          <div><h2 class="h6">Help</h2><ul class="list-unstyled small mb-0"><li><a href="#">Delivery</a></li><li><a href="#">Returns</a></li><li><a href="#">Contact</a></li></ul></div>
+          <div>
+            <h2 class="h6">Newsletter</h2>
+            <form id="newsletter" class="row row-cols-md-auto g-2 align-items-center" aria-label="Newsletter">
+              <div class="col-12"><label for="news-email" class="visually-hidden">Email</label><input id="news-email" class="form-control" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+              <div class="col-12"><button class="btn btn-dark" type="submit">Subscribe</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="cart-bar" class="fixed-bottom d-md-none bg-body border-top p-2 d-flex align-items-center gap-2">
+      <span class="small">2 items · <strong>1,800 EGP</strong></span>
+      <a href="#" class="btn btn-primary btn-sm ms-auto">Checkout</a>
+    </div>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

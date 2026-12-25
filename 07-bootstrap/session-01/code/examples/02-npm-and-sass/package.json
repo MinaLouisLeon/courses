@@ -1,0 +1,16 @@
+{
+  "name": "bootstrap-npm-example",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:css": "sass --load-path=node_modules --quiet-deps --style=compressed scss/custom.scss css/custom.css",
+    "watch:css": "sass --load-path=node_modules --quiet-deps --watch scss/custom.scss css/custom.css"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

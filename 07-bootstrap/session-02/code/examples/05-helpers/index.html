@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Helpers</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <header class="sticky-top bg-body border-bottom py-2">
+      <div class="container hstack gap-3">
+        <strong>ShopLite</strong>
+        <div class="vr"></div>
+        <span class="text-body-secondary small">.sticky-top · .hstack · .vr</span>
+        <a href="#" class="icon-link ms-auto">Cart <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </header>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">Helpers</h1>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <h2 class="h5">Ratio: responsive video and maps</h2>
+          <div class="ratio ratio-16x9 bg-body-secondary rounded">
+            <video controls preload="none" poster="../../images/hero-800.jpg" aria-label="ShopLite product tour (no video file in this example)"></video>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <h2 class="h5">Stretched link: the whole card is clickable</h2>
+          <div class="card position-relative">
+            <div class="card-body">
+              <h3 class="card-title h6">Commuter laptop backpack</h3>
+              <p class="card-text">Fits 15.6-inch laptops.</p>
+              <a href="#" class="stretched-link">View the backpack</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <h2 class="h5">Stacks</h2>
+          <div class="vstack gap-2 col-md-8">
+            <button type="button" class="btn btn-primary">Checkout</button>
+            <button type="button" class="btn btn-outline-secondary">Continue shopping</button>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <h2 class="h5">Text truncation and visually hidden</h2>
+          <p class="text-truncate border p-2">Calm H5 noise-cancelling headphones with a 40-hour battery and a folding case</p>
+          <button type="button" class="btn btn-outline-danger"><i class="bi bi-trash" aria-hidden="true"></i><span class="visually-hidden">Remove the lamp from your cart</span></button>
+          <a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>
+        </div>
+        <div class="col-12">
+          <h2 class="h5">Clearfix and floats</h2>
+          <div class="clearfix border p-2">
+            <img src="../../images/mouse-400.jpg" class="float-start me-3 rounded" width="80" height="80" alt="" />
+            <p class="mb-0">Text wraps around a floated image; .clearfix makes the box contain it. (Use floats only for this kind of wrap, not for layout.)</p>
+          </div>
+        </div>
+      </div>
+      <div id="main-content" style="height: 60vh;"></div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

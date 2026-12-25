@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Without this line phones show a zoomed-out desktop page, and Bootstrap's breakpoints never apply -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootstrap from a CDN</title>
+    <!-- Bootstrap's CSS from the jsDelivr CDN. integrity is a hash of the file (Subresource Integrity): the browser
+         refuses the file if the CDN ever serves something different. Copy both attributes from getbootstrap.com. -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1>Hello, Bootstrap</h1>
+      <p class="lead">This page loads Bootstrap 5.3.9 from a CDN, so it needs an internet connection.</p>
+      <button type="button" class="btn btn-primary" data-bs-toggle="collapse" data-bs-target="#more">Show more</button>
+      <div class="collapse mt-3" id="more">
+        <div class="card card-body">The button opened this with Bootstrap's JavaScript, with no code of our own.</div>
+      </div>
+    </main>
+    <!-- The bundle includes Popper (used by dropdowns, tooltips and popovers). Load it at the end of <body>. -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  </body>
+</html>

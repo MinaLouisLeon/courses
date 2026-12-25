@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 02: an order summary with utilities only</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5" style="max-width: 32rem;">
+      <h1 class="h3">Order summary</h1>
+      <!-- Style this box with utilities only: no new CSS. See README.md. -->
+      <section id="summary" aria-labelledby="summary-title">
+        <h2 id="summary-title">2 items</h2>
+        <div id="line-1">
+          <img src="../../images/lamp-400.jpg" alt="" width="400" height="300" />
+          <div id="line-1-text">
+            <p>Arc LED desk lamp</p>
+            <p>Qty 1</p>
+          </div>
+          <p>650 EGP</p>
+        </div>
+        <div id="line-2">
+          <img src="../../images/mouse-400.jpg" alt="" width="400" height="300" />
+          <div id="line-2-text">
+            <p>Glide M2 wireless mouse</p>
+            <p>Qty 1</p>
+          </div>
+          <p>350 EGP</p>
+        </div>
+        <hr />
+        <div id="delivery"><span>Delivery</span><span>Free</span></div>
+        <div id="total"><span>Total</span><span>1,000 EGP</span></div>
+        <button type="button" id="checkout">Checkout</button>
+        <p id="secure">Secure checkout</p>
+      </section>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

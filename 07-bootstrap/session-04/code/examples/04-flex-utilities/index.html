@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flexbox utilities</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+<style>
+  /* Only for the demos: make columns visible */
+  .demo > [class*="col"] > div, .demo-box { background: rgba(var(--bs-primary-rgb), 0.08); border: 1px solid rgba(var(--bs-primary-rgb), 0.35); border-radius: 0.375rem; padding: 0.5rem; }
+</style>
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">Flexbox utilities</h1>
+      <p class="small">Current breakpoint:
+      <span class="badge text-bg-dark d-sm-none">xs (under 576px)</span>
+      <span class="badge text-bg-dark d-none d-sm-inline d-md-none">sm (576px+)</span>
+      <span class="badge text-bg-dark d-none d-md-inline d-lg-none">md (768px+)</span>
+      <span class="badge text-bg-dark d-none d-lg-inline d-xl-none">lg (992px+)</span>
+      <span class="badge text-bg-dark d-none d-xl-inline d-xxl-none">xl (1200px+)</span>
+      <span class="badge text-bg-dark d-none d-xxl-inline">xxl (1400px+)</span>
+    </p>
+
+      <h2 class="h5 mt-4">1. Direction that changes with the screen</h2>
+      <p class="small text-body-secondary"><code>d-flex flex-column flex-md-row</code>: stacked on phones, side by side from md.</p>
+      <div class="d-flex flex-column flex-md-row gap-3 align-items-md-center p-3 border rounded-3">
+        <img src="../../images/keyboard-400.jpg" class="rounded flex-shrink-0 h-auto" alt="KX-80 mechanical keyboard" width="160" height="120" />
+        <div class="flex-grow-1">
+          <h3 class="h6 mb-1">KX-80 mechanical keyboard</h3>
+          <p class="small text-body-secondary mb-0">Hot-swappable switches, aluminium case, USB-C.</p>
+        </div>
+        <div class="d-flex gap-2 align-items-center">
+          <span class="fw-bold text-nowrap">1,450 EGP</span>
+          <button type="button" class="btn btn-primary text-nowrap">Add to cart</button>
+        </div>
+      </div>
+
+      <h2 class="h5 mt-5">2. justify-content: along the main axis</h2>
+      <p class="small mb-1"><code>justify-content-start</code></p>
+      <div class="d-flex justify-content-start gap-2 mb-3 p-2 border rounded"><span class="demo-box">A</span><span class="demo-box">B</span><span class="demo-box">C</span></div>
+      <p class="small mb-1"><code>justify-content-center</code></p>
+      <div class="d-flex justify-content-center gap-2 mb-3 p-2 border rounded"><span class="demo-box">A</span><span class="demo-box">B</span><span class="demo-box">C</span></div>
+      <p class="small mb-1"><code>justify-content-end</code></p>
+      <div class="d-flex justify-content-end gap-2 mb-3 p-2 border rounded"><span class="demo-box">A</span><span class="demo-box">B</span><span class="demo-box">C</span></div>
+      <p class="small mb-1"><code>justify-content-between</code></p>
+      <div class="d-flex justify-content-between gap-2 mb-3 p-2 border rounded"><span class="demo-box">A</span><span class="demo-box">B</span><span class="demo-box">C</span></div>
+      <p class="small mb-1"><code>justify-content-around</code></p>
+      <div class="d-flex justify-content-around gap-2 mb-3 p-2 border rounded"><span class="demo-box">A</span><span class="demo-box">B</span><span class="demo-box">C</span></div>
+      <p class="small mb-1"><code>justify-content-evenly</code></p>
+      <div class="d-flex justify-content-evenly gap-2 mb-3 p-2 border rounded"><span class="demo-box">A</span><span class="demo-box">B</span><span class="demo-box">C</span></div>
+
+      <h2 class="h5 mt-4">3. align-items and align-self: across it</h2>
+      <div class="d-flex align-items-center gap-2 p-2 border rounded mb-2" style="height: 110px">
+        <span class="demo-box">center</span><span class="demo-box py-4">taller</span><span class="demo-box align-self-start">align-self-start</span><span class="demo-box align-self-end">align-self-end</span>
+      </div>
+
+      <h2 class="h5 mt-4">4. Grow, shrink and auto margins</h2>
+      <p class="small text-body-secondary">The search box grows (<code>flex-grow-1</code>); <code>ms-auto</code> pushes the cart to the end.</p>
+      <div class="d-flex flex-wrap align-items-center gap-2 p-2 border rounded">
+        <strong>ShopLite</strong>
+        <form class="d-flex flex-grow-1 gap-2" role="search" style="min-width: 12rem">
+          <input class="form-control" type="search" aria-label="Search products" placeholder="Search" />
+          <button class="btn btn-outline-secondary" type="submit" aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+        </form>
+        <a href="#" class="btn btn-outline-dark ms-auto"><i class="bi bi-cart" aria-hidden="true"></i> Cart</a>
+      </div>
+
+      <h2 class="h5 mt-5">5. Wrapping and gap</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="badge rounded-pill text-bg-light border">USB-C</span><span class="badge rounded-pill text-bg-light border">Wireless</span><span class="badge rounded-pill text-bg-light border">Bluetooth 5.3</span><span class="badge rounded-pill text-bg-light border">Backlit</span><span class="badge rounded-pill text-bg-light border">Aluminium</span><span class="badge rounded-pill text-bg-light border">Hot-swap</span><span class="badge rounded-pill text-bg-light border">Silent</span><span class="badge rounded-pill text-bg-light border">2-year warranty</span>
+      </div>
+
+      <h2 class="h5 mt-5">6. Order</h2>
+      <div class="d-flex gap-2"><span class="demo-box order-3">First in HTML (order-3)</span><span class="demo-box order-1">Second (order-1)</span><span class="demo-box order-2">Third (order-2)</span></div>
+      <p class="small text-body-secondary mt-2">Visual order only: keyboard and screen-reader order still follow the HTML, so use it sparingly.</p>
+
+      <h2 class="h5 mt-5">7. Stacks: hstack and vstack</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="hstack gap-2 p-2 border rounded">
+            <span>Qty</span>
+            <div class="vr"></div>
+            <button type="button" class="btn btn-sm btn-outline-secondary" aria-label="One fewer">−</button>
+            <span>2</span>
+            <button type="button" class="btn btn-sm btn-outline-secondary" aria-label="One more">+</button>
+            <button type="button" class="btn btn-sm btn-link text-danger ms-auto">Remove</button>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="vstack gap-2 col-sm-8 mx-auto">
+            <button type="button" class="btn btn-primary">Checkout</button>
+            <button type="button" class="btn btn-outline-secondary">Continue shopping</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
