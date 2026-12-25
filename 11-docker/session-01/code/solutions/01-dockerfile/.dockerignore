@@ -1,0 +1,9 @@
+# Only what the image needs reaches the builder (check 4)
+node_modules
+.env
+.env.*
+.git
+test
+Dockerfile
+.dockerignore
+README.md

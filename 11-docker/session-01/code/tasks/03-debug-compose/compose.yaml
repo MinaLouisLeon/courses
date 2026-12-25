@@ -1,0 +1,39 @@
+# Task 03: this compose file has five bugs. Find and fix them, then:
+#   node scripts/check.mjs tasks/03-debug-compose
+name: task03
+
+services:
+  db:
+    image: mongo:9.0
+    volumes:
+      - notes-data:/data
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 10
+    networks: [backend]
+
+  api:
+    build: ../_shared/notes-api
+    environment:
+      MONGO_URI: mongodb://localhost:27017/notes
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend]
+
+  web:
+    build: ../_shared/notes-web
+    ports:
+      - "80:8183"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [frontend]
+
+networks:
+  frontend: {}
+  backend: {}
+
+volumes:
+  notes-data: {}

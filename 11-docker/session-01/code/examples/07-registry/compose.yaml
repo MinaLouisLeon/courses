@@ -1,0 +1,13 @@
+# A private registry on your own machine: the same "distribution" software Docker Hub and GHCR are built on.
+name: registry
+
+services:
+  registry:
+    image: registry:3
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - registry-data:/var/lib/registry # pushed images live here
+
+volumes:
+  registry-data: {}

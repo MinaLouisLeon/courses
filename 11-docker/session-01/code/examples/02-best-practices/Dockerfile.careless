@@ -1,0 +1,8 @@
+# ✘ Works, but: a moving tag, every file copied (secrets and node_modules included), dependencies reinstalled on
+#   every code change, dev tools in the image, running as root, and a shell form CMD that doesn't get SIGTERM.
+FROM node:latest
+COPY . /app
+WORKDIR /app
+RUN npm install
+EXPOSE 3000
+CMD npm start

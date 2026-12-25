@@ -1,0 +1,53 @@
+# Two services, one command: docker compose up -d --wait
+name: visits
+
+services:
+  db:
+    image: mongo:9.0
+    volumes:
+      - db-data:/data/db # the data outlives the container
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ./api
+      target: runtime
+    environment:
+      MONGODB_URI: mongodb://db:27017/visits # "db" is the service name: Compose's DNS resolves it
+      PORT: "3000"
+    ports:
+      - "3005:3000" # host:container
+    depends_on:
+      db:
+        condition: service_healthy # wait until MongoDB answers, not just until it starts
+    restart: unless-stopped
+    # docker compose up --watch: edit api/src and the container restarts with the change
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./api/src
+          target: /app/src
+        - action: rebuild
+          path: ./api/package.json
+
+  # Only with --profile test: runs the API's tests against the running stack, then exits
+  tests:
+    profiles: [test]
+    build:
+      context: ./api
+      target: dev
+    command: ["node", "--test"]
+    environment:
+      API_URL: http://api:3000
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  db-data:

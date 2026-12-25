@@ -1,0 +1,47 @@
+# Task 02, solution: the notes app as one Compose project.
+#
+#   host ──8182──▶ web ──frontend──▶ api ──backend (internal)──▶ db
+name: task02
+
+services:
+  db:
+    image: mongo:9.0
+    volumes:
+      - notes-data:/data/db # requirement 3: the data lives in a named volume
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks: [backend]
+    restart: unless-stopped
+
+  api:
+    build: ../../tasks/_shared/notes-api
+    environment:
+      MONGODB_URI: mongodb://db:27017/notes # the service name, on the backend network
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [frontend, backend] # the only service on both
+    restart: unless-stopped
+    # no ports: other containers reach it; the host doesn't (requirement 4)
+
+  web:
+    build: ../../tasks/_shared/notes-web
+    ports:
+      - "8182:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [frontend] # can reach api, can't even resolve db (requirement 5)
+    restart: unless-stopped
+
+networks:
+  frontend: {}
+  backend:
+    internal: true
+
+volumes:
+  notes-data: {}
