@@ -1,0 +1,9 @@
+{
+  "name": "03-functions-practice",
+  "private": true,
+  "type": "module",
+  "description": "Function practice",
+  "scripts": {
+    "test": "node --test"
+  }
+}

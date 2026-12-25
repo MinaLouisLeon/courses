@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 02: build a list</title>
+    <link rel="stylesheet" href="../../examples/demo.css" />
+    <script defer src="script.js"></script>
+    <script defer src="check-lib.js"></script>
+    <script defer src="check.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Product list</h1>
+      <p id="summary">Loading…</p>
+      <ul id="list" class="card"></ul>
+      <template id="row">
+        <li><span class="name"></span> · <span class="price"></span> <span class="badge"></span></li>
+      </template>
+      <p><button type="button" id="cheap">Show under 1,000 EGP</button> <button type="button" id="all">Show all</button></p>
+    </main>
+  </body>
+</html>

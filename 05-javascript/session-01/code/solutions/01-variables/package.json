@@ -1,0 +1,9 @@
+{
+  "name": "01-variables",
+  "private": true,
+  "type": "module",
+  "description": "Variables and types",
+  "scripts": {
+    "test": "node --test"
+  }
+}

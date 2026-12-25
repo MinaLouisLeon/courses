@@ -1,0 +1,9 @@
+{
+  "name": "03-json",
+  "private": true,
+  "type": "module",
+  "description": "Save and load the cart",
+  "scripts": {
+    "test": "node --test"
+  }
+}

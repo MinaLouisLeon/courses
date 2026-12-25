@@ -1,0 +1,9 @@
+{
+  "name": "homework-one-solution",
+  "private": true,
+  "type": "module",
+  "description": "Homework one solution",
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "02-phone",
+  "private": true,
+  "type": "module",
+  "description": "Fix the phone number field",
+  "scripts": {
+    "test": "node --test"
+  }
+}

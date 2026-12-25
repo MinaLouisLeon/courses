@@ -1,0 +1,101 @@
+[
+  {
+    "id": "mouse",
+    "name": "Glide M2 wireless mouse",
+    "category": "Keyboards and mice",
+    "price": 350,
+    "was": null,
+    "stock": 42,
+    "short": "Silent clicks, 18-month battery, works on glass.",
+    "description": "A light, quiet wireless mouse for work and study. The USB-C receiver stores inside the mouse, and one AA battery lasts about 18 months.",
+    "specs": {
+      "Connection": "2.4 GHz USB-C receiver, Bluetooth 5.2",
+      "Battery": "1 × AA, about 18 months",
+      "Weight": "68 g",
+      "Buttons": "6 (2 programmable)",
+      "Warranty": "1 year"
+    }
+  },
+  {
+    "id": "keyboard",
+    "name": "KX-80 mechanical keyboard",
+    "category": "Keyboards and mice",
+    "price": 1450,
+    "was": 1600,
+    "stock": 15,
+    "short": "Quiet switches, aluminium frame, USB-C.",
+    "description": "A compact 80% mechanical keyboard with quiet tactile switches, an aluminium frame and an Arabic/English keycap layout.",
+    "specs": {
+      "Layout": "80% (tenkeyless), Arabic/English",
+      "Switches": "Quiet tactile, hot-swappable",
+      "Connection": "USB-C cable, Bluetooth 5.1",
+      "Backlight": "White, 5 levels",
+      "Warranty": "2 years"
+    }
+  },
+  {
+    "id": "hub",
+    "name": "7-in-1 USB-C hub",
+    "category": "Accessories",
+    "price": 900,
+    "was": null,
+    "stock": 30,
+    "short": "HDMI 4K, 3 × USB-A, SD card, 100 W charging.",
+    "description": "Add the ports your laptop is missing: a 4K HDMI screen, three USB-A devices, SD and microSD cards, and 100 W pass-through charging.",
+    "specs": {
+      "Ports": "HDMI 4K@60 Hz, 3 × USB-A 3.0, SD, microSD, USB-C PD",
+      "Charging": "Up to 100 W pass-through",
+      "Cable": "15 cm, braided",
+      "Warranty": "1 year"
+    }
+  },
+  {
+    "id": "lamp",
+    "name": "Arc LED desk lamp",
+    "category": "Accessories",
+    "price": 650,
+    "was": 750,
+    "stock": 8,
+    "short": "Warm to cool light, USB charging port.",
+    "description": "A flicker-free desk lamp with five colour temperatures, a touch dimmer and a USB port to charge your phone.",
+    "specs": {
+      "Light": "2700–6500 K, 5 levels",
+      "Power": "12 W",
+      "Extras": "USB-A charging port, 60-minute timer",
+      "Warranty": "1 year"
+    }
+  },
+  {
+    "id": "headphones",
+    "name": "Calm H5 noise-cancelling headphones",
+    "category": "Audio",
+    "price": 2300,
+    "was": null,
+    "stock": 0,
+    "short": "Active noise cancelling, 40-hour battery.",
+    "description": "Over-ear headphones with active noise cancelling for busy offices and long trips, a 40-hour battery and fast charging.",
+    "specs": {
+      "Battery": "40 hours (ANC on: 30 hours)",
+      "Charging": "USB-C, 10 minutes = 5 hours",
+      "Connection": "Bluetooth 5.3, 3.5 mm cable",
+      "Weight": "250 g",
+      "Warranty": "1 year"
+    }
+  },
+  {
+    "id": "backpack",
+    "name": "Commuter laptop backpack",
+    "category": "Bags",
+    "price": 1100,
+    "was": null,
+    "stock": 22,
+    "short": "Fits 15.6-inch laptops, water-resistant.",
+    "description": "A slim, water-resistant backpack with a padded laptop pocket, a hidden pocket for your phone and wallet, and a trolley strap.",
+    "specs": {
+      "Laptop": "Up to 15.6 inches",
+      "Capacity": "22 litres",
+      "Material": "Water-resistant recycled polyester",
+      "Warranty": "2 years"
+    }
+  }
+]

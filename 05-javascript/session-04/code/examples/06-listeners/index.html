@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Example 06: listeners, bubbling and delegation</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Listeners, bubbling and delegation</h1>
+      <div id="outer" class="card">outer
+        <div id="inner" class="card">inner <button type="button" id="btn">Click me</button></div>
+      </div>
+      <ul id="swatches" class="card">
+        <li><button type="button" data-colour="black">Black</button></li>
+        <li><button type="button" data-colour="white">White</button></li>
+        <li><button type="button" data-colour="grey">Grey</button></li>
+      </ul>
+      <p><button type="button" id="add-swatch">Add a colour</button> <button type="button" id="once">Works once</button>
+        <button type="button" id="stop">Stop listening</button></p>
+      <pre class="log" id="log"></pre>
+    </main>
+  </body>
+</html>

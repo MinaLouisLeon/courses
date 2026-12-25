@@ -1,0 +1,9 @@
+{
+  "name": "homework-three",
+  "private": true,
+  "type": "module",
+  "description": "Homework three: order report",
+  "scripts": {
+    "test": "node --test"
+  }
+}

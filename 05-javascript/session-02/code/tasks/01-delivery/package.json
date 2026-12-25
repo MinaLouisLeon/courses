@@ -1,0 +1,9 @@
+{
+  "name": "01-delivery",
+  "private": true,
+  "type": "module",
+  "description": "Delivery rules",
+  "scripts": {
+    "test": "node --test"
+  }
+}
