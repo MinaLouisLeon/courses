@@ -1,0 +1,40 @@
+# Development on top of compose.yaml:
+#   docker compose -f compose.yaml -f compose.dev.yaml up --build --watch
+# The shop on http://localhost:5173 (Vite, instant updates), the API on http://localhost:4000/api/docs,
+# and every save synced into the containers.
+services:
+  api:
+    environment:
+      NODE_ENV: development
+    ports:
+      - "4000:4000"
+    networks: [frontend, backend, outside]
+    develop:
+      watch:
+        - action: sync+restart # copy the changed file in, restart node
+          path: ./api/src
+          target: /app/api/src
+        - action: rebuild # a new dependency means a new image
+          path: ./api/package.json
+
+  web:
+    build:
+      target: dev
+    ports: !override
+      - "5173:5173"
+    depends_on: !override
+      api:
+        condition: service_started
+    healthcheck:
+      disable: true
+    develop:
+      watch:
+        - action: sync # Vite sees the change and updates the browser
+          path: ./src
+          target: /app/src
+        - action: rebuild
+          path: ./package.json
+
+  # Port 4000 must reach the host: the backend network is internal, so the API also joins a normal one
+networks:
+  outside: {}

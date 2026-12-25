@@ -1,0 +1,84 @@
+# Try the API from VS Code (REST Client extension) or JetBrains: npm run seed, npm run dev, then "Send Request".
+# Or open http://localhost:4000/api/docs for the same calls in Swagger UI.
+@api = http://localhost:4000/api
+
+### Register (gives a token)
+POST {{api}}/auth/register
+Content-Type: application/json
+
+{ "name": "Nour", "email": "nour@example.com", "password": "pyramids-2026" }
+
+### Sign in: copy the token into @token below
+# @name login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "nour@example.com", "password": "pyramids-2026" }
+
+###
+@token = {{login.response.body.token}}
+
+### Who am I?
+GET {{api}}/auth/me
+Authorization: Bearer {{token}}
+
+### Products (public)
+GET {{api}}/products?category=Audio&sort=price
+
+### Place an order
+POST {{api}}/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "lines": [{ "id": "lamp", "qty": 1 }, { "id": "hub", "qty": 2 }],
+  "customer": { "fullName": "Nour Hassan", "email": "nour@example.com", "mobile": "01012345678" },
+  "address": { "governorate": "Alexandria", "city": "Smouha", "street": "14 Victor Emmanuel St." },
+  "payment": "card"
+}
+
+### My orders
+GET {{api}}/orders/mine
+Authorization: Bearer {{token}}
+
+### Admin: sign in as the seeded admin
+# @name adminLogin
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@shoplite.test", "password": "shoplite-admin" }
+
+### Admin: every order, newest first
+GET {{api}}/orders?page=1
+Authorization: Bearer {{adminLogin.response.body.token}}
+
+### Admin: mark an order shipped
+PATCH {{api}}/orders/SL-1001/status
+Authorization: Bearer {{adminLogin.response.body.token}}
+Content-Type: application/json
+
+{ "status": "shipped" }
+
+### Coupons (capstone): look one up, as checkout does (any letter case; 404 unknown, 410 expired or used up)
+GET {{api}}/coupons/welcome10
+
+### Coupons: every coupon with its uses (admin)
+GET {{api}}/coupons
+Authorization: Bearer {{token}}
+
+### Coupons: create one (admin). A date means until the end of that day
+POST {{api}}/coupons
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "code": "SPRING15", "kind": "percent", "value": 15, "minSubtotal": 500, "maxUses": 100, "expiresAt": "2027-04-30" }
+
+### Coupons: switch one off (admin)
+PATCH {{api}}/coupons/SPRING15
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "active": false }
+
+### Health (what the platform checks)
+GET {{api}}/health

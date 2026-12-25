@@ -1,0 +1,31 @@
+# Render Blueprint for ShopLite: the API (api/) and the React shop (the static build of this folder).
+# On render.com: New → Blueprint → this repository. Fill in the values marked sync: false when asked.
+services:
+  - type: web
+    name: shoplite-api
+    runtime: node
+    rootDir: api
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start # node src/server.ts: Node runs the TypeScript directly
+    healthCheckPath: /api/health
+    envVars:
+      - { key: NODE_VERSION, value: "26" }
+      - { key: NODE_ENV, value: production }
+      - { key: TRUST_PROXY, value: "1" }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: MONGODB_URI, sync: false } # your Atlas connection string
+      - { key: CORS_ORIGINS, sync: false } # the shop's address, e.g. https://shoplite-web.onrender.com
+      - { key: ADMIN_EMAIL, sync: false }
+      - { key: ADMIN_PASSWORD, sync: false }
+
+  - type: web
+    name: shoplite-web
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - { key: NODE_VERSION, value: "26" }
+      - { key: VITE_API_URL, sync: false } # the API's address + /api, e.g. https://shoplite-api.onrender.com/api
+    routes:
+      - { type: rewrite, source: /*, destination: /index.html } # React Router: every path is the app

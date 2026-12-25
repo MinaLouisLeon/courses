@@ -1,0 +1,100 @@
+# ShopLite's whole stack: MongoDB, the API and the web front end.
+#
+#   cp api/.env.example api/.env   (once, if you don't have api/.env from milestone 7; it holds JWT_SECRET)
+#   docker compose up -d --build --wait
+#   docker compose run --rm seed   (once: the products and the admin account)
+#   open http://localhost:8080
+#
+#   browser ──8080──▶ web (nginx) ──frontend──▶ api ──backend (internal)──▶ mongo
+name: shoplite
+
+services:
+  mongo:
+    image: mongo:9.0
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    networks: [backend]
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+      target: runtime
+    image: shoplite/api:local
+    # The secrets (JWT_SECRET, ADMIN_PASSWORD) come from api/.env, never from this file or the image.
+    # environment: then replaces the values that are different inside Docker.
+    env_file: &api-env-file
+      - path: api/.env
+        required: true
+    environment: &api-env
+      NODE_ENV: production
+      PORT: "4000"
+      MONGODB_URI: mongodb://mongo:27017/shoplite # "mongo" is the service name, not localhost
+      TRUST_PROXY: "1" # nginx is one proxy in front of the API
+      CORS_ORIGINS: http://localhost:${WEB_PORT:-8080}
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks: [frontend, backend]
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      target: runtime
+      args:
+        VITE_API_URL: /api
+    image: shoplite/web:local
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [frontend]
+    restart: unless-stopped
+
+  # docker compose run --rm seed: products and the admin account (safe to run again: products are replaced,
+  # the admin is created only once)
+  seed:
+    profiles: [tools]
+    image: shoplite/api:local
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+      target: runtime
+    command: ["node", "src/seed.ts"]
+    env_file: *api-env-file
+    environment: *api-env
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks: [backend]
+
+  # docker compose --profile test run --rm api-test: the API's tests against a real MongoDB in the stack
+  api-test:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+      target: test
+    environment:
+      TEST_MONGODB_URI: mongodb://mongo:27017
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks: [backend]
+
+networks:
+  frontend: {}
+  backend:
+    internal: true # the database and the API's way to it are unreachable from outside
+
+volumes:
+  mongo-data: {}

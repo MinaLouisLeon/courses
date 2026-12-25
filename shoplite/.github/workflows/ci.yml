@@ -1,0 +1,117 @@
+# ShopLite's continuous integration (milestone 9): every push and pull request checks the shop, the API, the spec
+# and the traceability from acceptance criteria to tests. In your own ShopLite repository this file lives at
+# .github/workflows/ci.yml. (In the course's repository ShopLite is a subfolder: set SHOPLITE to its path.)
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SHOPLITE: . # where package.json and api/ are
+
+jobs:
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SHOPLITE }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # the whole history, to read the pull request's commits
+      - run: node scripts/check-commits.mjs "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+
+  shop:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SHOPLITE }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: ${{ env.SHOPLITE }}/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run docs:check # the requirements are complete and testable
+      - run: npm run coverage # Vitest, with the thresholds in vite.config.ts
+      - run: npm run test:jest # the same tests in Jest
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: shop-coverage
+          path: ${{ env.SHOPLITE }}/coverage/
+
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SHOPLITE }}/api
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: ${{ env.SHOPLITE }}/api/package-lock.json
+      - uses: actions/cache@v4 # the MongoDB binary the in-memory server downloads
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run coverage # thresholds in api/vitest.config.ts
+      - run: npm run test:jest
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: api-coverage
+          path: ${{ env.SHOPLITE }}/api/coverage/
+
+  trace:
+    needs: [shop, api]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SHOPLITE }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}
+      - run: npm ci && npm ci --prefix api
+      - run: npm run trace # every acceptance criterion has a passing test
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: traceability
+          path: ${{ env.SHOPLITE }}/reports/
+
+  images:
+    needs: [shop, api]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.SHOPLITE }}
+    steps:
+      - uses: actions/checkout@v6
+      - run: cp api/.env.example api/.env # compose.yaml reads the API's settings from api/.env (not in the repository)
+      - run: docker compose build # milestone 8's images still build

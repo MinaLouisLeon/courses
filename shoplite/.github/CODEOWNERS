@@ -1,0 +1,6 @@
+# Who reviews what: GitHub requests a review from these people automatically when a pull request touches the paths.
+# Replace the placeholders with real GitHub usernames or teams (for example @shoplite/api-team) in your copy.
+*                       @OWNER
+/api/                   @OWNER
+/docs/requirements/     @OWNER
+/.github/               @OWNER
