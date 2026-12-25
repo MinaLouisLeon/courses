@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Three ways to add CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .internal {
+        color: #1fae9e;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+
+    <h1>Three ways to add CSS</h1>
+
+    <!-- 1. Inline: a style attribute on one element. Avoid it: it can't be reused and it beats almost everything. -->
+    <p style="color: #c2410c; font-weight: 700;">1. Inline style: only this paragraph is orange.</p>
+
+    <!-- 2. Internal: a <style> block in the <head> (see above). Good for a one-page demo. -->
+    <p class="internal">2. Internal stylesheet: styled by the &lt;style&gt; block in the head.</p>
+
+    <!-- 3. External: a .css file linked with <link>. The normal way: one file styles every page, and it's cached. -->
+    <p class="external">3. External stylesheet: styled by styles.css.</p>
+
+    <h2>Anatomy of a rule</h2>
+    <pre><code>selector {
+  property: value;   /* a declaration */
+}</code></pre>
+  </body>
+</html>

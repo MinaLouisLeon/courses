@@ -1,0 +1,49 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  width: min(100% - 2rem, 48rem);
+  margin: 1rem auto 3rem;
+}
+
+.photo,
+.banner,
+.video,
+.map {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.small {
+  width: min(60vw, 20rem);
+  border-radius: 12px;
+}
+
+/* height: auto (in BASE) keeps the ratio from the width/height attributes */
+.video {
+  height: auto;
+  background: #14162b;
+}
+
+/* Iframes have no natural ratio: give them one */
+.map {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+}

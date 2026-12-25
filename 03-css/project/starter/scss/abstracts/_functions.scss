@@ -1,0 +1,10 @@
+// Functions (Session 4: Sass). Write these two, then use them everywhere.
+@use "sass:map";
+@use "sass:math";
+@use "tokens" as *;
+
+// rem(24px) → 1.5rem
+// TODO: @function rem($px) { ... }  (hint: math.div)
+
+// space("md") → 1rem, and an error for a key that isn't in $space
+// TODO: @function space($key) { ... }  (hint: map.has-key, map.get, @error)

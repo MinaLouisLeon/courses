@@ -1,0 +1,57 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  width: min(100% - 2rem, 60rem);   /* = 100% minus the side margin, but at most 60rem */
+  margin-inline: auto;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  color: #c2410c;
+  font-weight: 700;
+}
+
+/* clamp(minimum, preferred, maximum)
+   The preferred value mixes rem and vw, so text still grows when the user zooms. */
+h1 {
+  font-size: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+}
+
+.box {
+  padding: clamp(1rem, 4vw, 3rem);
+  background: #ffe6dc;
+  border-radius: 12px;
+}
+
+.narrow {
+  width: min(100%, 40rem);
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #ecfdf9;
+  border-radius: 12px;
+}

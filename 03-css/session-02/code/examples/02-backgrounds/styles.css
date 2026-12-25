@@ -1,0 +1,87 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 820px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+.hero {
+  min-height: 280px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #fff;
+  border-radius: 12px;
+
+  /* Multiple backgrounds: the first one is on top. The gradient darkens the photo so the text is readable. */
+  background:
+    linear-gradient(rgb(20 22 43 / 70%), rgb(20 22 43 / 40%)),
+    url("hero.jpg") center / cover no-repeat;
+  background-color: #14162b;    /* shown while the image loads, or if it fails */
+}
+
+.hero h3 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.box {
+  height: 160px;
+  border-radius: 10px;
+  border: 1px solid #dcdfea;
+  display: grid;
+  place-content: end center;
+  padding-bottom: 0.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.cover { background-image: url("hero.jpg"); background-size: cover; }
+.contain { background-image: url("hero.jpg"); background-size: contain; background-color: #f2f3f8; }
+.fixed-size { background-image: url("hero.jpg"); background-size: 200px auto; background-color: #f2f3f8; }
+
+.linear { background-image: linear-gradient(135deg, #ff6b3d, #ffd166); }
+.radial { background-image: radial-gradient(circle at 30% 30%, #ffd166, #ff6b3d 60%, #14162b); }
+.conic { background-image: conic-gradient(from 90deg, #ff6b3d, #1fae9e, #4338ca, #ff6b3d); }
+
+.pattern {
+  background-color: #fff;
+  background-image: radial-gradient(#ff6b3d 2px, transparent 2px);
+  background-size: 20px 20px;
+  background-repeat: repeat;
+  color: #14162b;
+  text-shadow: none;
+}
+
+.on-image {
+  background: url("hero.jpg") center / cover;
+}
+
+.opacity,
+.alpha {
+  padding: 1rem;
+  margin: 1rem;
+  border-radius: 8px;
+  color: #14162b;
+  text-shadow: none;
+}
+
+.opacity {
+  background: #fff;
+  opacity: 0.6;                 /* the whole element, text included */
+}
+
+.alpha {
+  background: rgb(255 255 255 / 60%);   /* only the background colour */
+}

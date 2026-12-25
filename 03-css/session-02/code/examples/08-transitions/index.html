@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transitions</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>Transitions</h1>
+    <p>Hover (or focus) each button. A transition animates the change between two states.</p>
+
+    <h2>1. Without and with a transition</h2>
+    <p><button type="button" class="btn no-transition">No transition</button>
+       <button type="button" class="btn with-transition">With a transition</button></p>
+
+    <h2>2. Timing functions</h2>
+    <div class="track"><div class="ball linear">linear</div></div>
+    <div class="track"><div class="ball ease">ease</div></div>
+    <div class="track"><div class="ball ease-in-out">ease-in-out</div></div>
+    <div class="track"><div class="ball bounce">cubic-bezier</div></div>
+    <p><small>Hover the grey tracks.</small></p>
+
+    <h2>3. Several properties, different durations</h2>
+    <a href="#top" class="card-link">Hover me: lift, shadow and border change</a>
+
+    <h2>4. Opening a panel smoothly</h2>
+    <details class="faq">
+      <summary>Can I return a product?</summary>
+      <div class="faq-body"><p>Yes. You have 14 days to return any product in its original box, for free.</p></div>
+    </details>
+  </body>
+</html>

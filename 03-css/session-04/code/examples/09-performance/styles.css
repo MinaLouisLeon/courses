@@ -1,0 +1,100 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  width: min(100% - 2rem, 60rem);
+  margin: 1.5rem auto 3rem;
+}
+
+/* 1. Prefer transform/translate and opacity for animation:
+      "left" makes the browser recalculate layout on every frame; "translate" only moves pixels. */
+.lanes {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.lane {
+  position: relative;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: #f2f3f8;
+  overflow: hidden;
+}
+
+.mover {
+  position: absolute;
+  top: 0.25rem;
+  left: 0;
+  padding: 0.25rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.slow {
+  background: #fecaca;
+  animation: move-left 3s ease-in-out infinite alternate;
+}
+
+.fast {
+  background: #bbf7d0;
+  animation: move-translate 3s ease-in-out infinite alternate;
+}
+
+@keyframes move-left {
+  to { left: calc(100% - 16rem); }
+}
+
+@keyframes move-translate {
+  to { translate: calc(min(60rem, 100vw - 2rem) - 16rem) 0; }
+}
+
+/* 2. content-visibility: auto skips layout and painting for off-screen content.
+      contain-intrinsic-size gives an estimated height so the scrollbar doesn't jump. */
+.review {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 7rem;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 10px;
+  background: #f2f3f8;
+}
+
+.review h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* 3. contain tells the browser that changes inside this box don't affect the rest of the page. */
+.reviews {
+  contain: layout;
+}
+
+/* 4. will-change: a hint for an animation that is about to start. Use it sparingly, and remove it afterwards:
+      every element with will-change uses extra memory. */
+.lane:hover .mover {
+  will-change: translate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slow,
+  .fast {
+    animation: none;
+  }
+}

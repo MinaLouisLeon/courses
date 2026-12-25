@@ -1,0 +1,36 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.8;
+}
+
+a[href^="https://"]::after { content: " ↗"; }               /* ^= starts with */
+a[href$=".pdf"]::after { content: " (PDF)"; }               /* $= ends with */
+a[href^="mailto:"]::before { content: "✉ "; }
+a[href^="tel:"]::before { content: "☎ "; }
+a[target="_blank"] { font-style: italic; }                   /* = exact value */
+a[href*="shoplite"] { color: #c2410c; }                      /* *= contains */
+
+.form {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 320px;
+}
+
+input[type="text"],
+input[type="email"] {
+  padding: 0.4rem;
+  font: inherit;
+  border: 1px solid #aeb3cc;
+  border-radius: 6px;
+}
+
+input[required] { border-left: 4px solid #ff6b3d; }         /* [attr] = has the attribute */
+button[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+[lang|="ar"] { font-size: 1.25rem; }                         /* |= "ar" or "ar-EG" */
+[dir="rtl"] { text-align: right; }
+[class~="tip"] { background: #ecfdf9; padding: 0.5rem; }     /* ~= a word in a space-separated list */
+a[href$=".PDF" i] { font-weight: 700; }                      /* i = case-insensitive */

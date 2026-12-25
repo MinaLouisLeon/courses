@@ -1,0 +1,268 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid #1fae9e;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  background: #ff6b3d;
+  color: #14162b;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* 1. Header */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.5rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid #dcdfea;
+}
+
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.nav a,
+.cart {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.nav a[aria-current="page"] {
+  box-shadow: inset 0 -3px 0 #ff6b3d;
+}
+
+.cart {
+  margin-inline-start: auto;
+  font-weight: 700;
+}
+
+/* 2. Page */
+.page {
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 3vw, 2.5rem);
+}
+
+.breadcrumb ol {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-inline-end: 0.25rem;
+  color: #5d6279;
+}
+
+.breadcrumb a {
+  color: #4a4e69;
+}
+
+/* 3. Product: one column on phones */
+.product {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2rem);
+  grid-template-areas:
+    "gallery"
+    "details"
+    "specs";
+}
+
+.gallery { grid-area: gallery; }
+.details { grid-area: details; }
+.specs { grid-area: specs; }
+
+.main-photo {
+  width: 100%;
+  border-radius: 14px;
+  background: #f2f3f8;
+}
+
+/* 7. Fluid heading */
+h1 {
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.5rem);
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+  text-wrap: balance;
+}
+
+.price ins {
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #c2410c;
+}
+
+.price del {
+  color: #5d6279;
+}
+
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.buy input,
+.buy button {
+  min-height: 44px;
+  font: inherit;
+  border-radius: 8px;
+}
+
+.buy input {
+  width: 5rem;
+  padding: 0 0.5rem;
+  border: 1px solid #aeb3cc;
+}
+
+.buy button {
+  flex: 1 1 12rem;
+  border: 0;
+  background: #14162b;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.perks {
+  padding-inline-start: 1.2rem;
+  color: #4a4e69;
+}
+
+.specs table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.specs th,
+.specs td {
+  text-align: start;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid #dcdfea;
+  vertical-align: top;
+}
+
+.specs th {
+  width: 35%;
+  color: #4a4e69;
+}
+
+/* 6. Related products */
+.related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+}
+
+.related-list a {
+  display: grid;
+  gap: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.related-list img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.related-list .p {
+  font-weight: 700;
+  color: #c2410c;
+}
+
+.site-footer {
+  padding: 1.5rem;
+  text-align: center;
+  border-top: 1px solid #dcdfea;
+  color: #4a4e69;
+}
+
+/* 4. Tablet: photo and details side by side */
+@media (width >= 40rem) {
+  .product {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "gallery details"
+      "specs   specs";
+    align-items: start;
+  }
+}
+
+/* 5. Desktop: related products in a sidebar */
+@media (width >= 60rem) {
+  .page {
+    display: grid;
+    grid-template-columns: 1fr 18rem;
+    grid-template-areas:
+      "crumbs  crumbs"
+      "product related";
+    gap: 2rem;
+  }
+
+  .breadcrumb { grid-area: crumbs; }
+  .product { grid-area: product; }
+  .related { grid-area: related; }
+
+  .related-list {
+    grid-template-columns: 1fr;
+  }
+}

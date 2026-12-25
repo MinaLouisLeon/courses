@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flexbox</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>Flexbox</h1>
+    <p>Flexbox arranges items in <strong>one direction</strong>: a row or a column. Grid is for two directions.</p>
+
+    <h2>justify-content (along the row)</h2>
+    <p><code>flex-start</code></p><div class="flex"><div class="item">One</div><div class="item">Two</div><div class="item">Three</div></div>
+    <p><code>center</code></p><div class="flex center"><div class="item">One</div><div class="item">Two</div><div class="item">Three</div></div>
+    <p><code>space-between</code></p><div class="flex between"><div class="item">One</div><div class="item">Two</div><div class="item">Three</div></div>
+
+    <h2>align-items (across the row)</h2>
+    <div class="flex tall"><div class="item">Short</div><div class="item big">Tall item<br />with two lines</div><div class="item">Short</div></div>
+
+    <h2>Wrapping</h2>
+    <div class="flex wrap">
+      <div class="item">Keyboards</div><div class="item">Mice</div><div class="item">Headphones</div>
+      <div class="item">Lamps</div><div class="item">Backpacks</div><div class="item">USB hubs</div><div class="item">Cables</div>
+    </div>
+
+    <h2>Growing: <code>flex: 1</code></h2>
+    <form class="search" action="#" role="search">
+      <label for="q" class="visually-hidden">Search</label>
+      <input id="q" type="search" placeholder="Search products" />
+      <button type="submit">Search</button>
+    </form>
+
+    <h2>Column + margin-top: auto</h2>
+    <div class="cards">
+      <article class="card"><h3>Mouse</h3><p>Short text.</p><a href="#top">View</a></article>
+      <article class="card"><h3>Keyboard</h3><p>Much longer description text that takes several lines, so this card is taller.</p><a href="#top">View</a></article>
+    </div>
+  </body>
+</html>

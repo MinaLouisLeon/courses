@@ -1,0 +1,40 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.page {
+  max-width: 960px;        /* fluid: at most 960px, narrower when the screen is */
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.cols > * {
+  flex: 1 1 240px;         /* grow, shrink, start at 240px: wraps when there isn't room */
+}
+
+section {
+  background: #f2f3f8;
+  padding: 1rem;
+  border-radius: 8px;
+}

@@ -1,0 +1,99 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.hero {
+  min-height: 100vh;                  /* fallback for older browsers */
+  min-height: 100dvh;                 /* dynamic viewport height: the visible area on phones */
+  display: grid;
+  place-content: center;
+  padding: 2rem;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #14162b, #3730a3);
+}
+
+main {
+  width: min(100% - 2rem, 48rem);
+  margin: 2rem auto 6rem;
+}
+
+/* Guess the input type from the primary pointer */
+.input-note::after {
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .input-note::after { content: " You have a mouse or trackpad."; }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .input-note::after { content: " You're using a touch screen."; }
+
+  .action {
+    min-height: 48px;
+    padding-inline: 1.5rem;
+  }
+}
+
+.action {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+}
+
+/* A bottom bar that keeps clear of the iPhone home indicator.
+   env(safe-area-inset-bottom) needs viewport-fit=cover in the viewport meta tag. */
+.bottom-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: #14162b;
+}
+
+.bottom-bar a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.25rem 0.75rem;
+}
+
+/* Print: save ink, show link addresses */
+@media print {
+  .hero,
+  .bottom-bar,
+  .action {
+    display: none;
+  }
+
+  body {
+    color: #000;
+    background: #fff;
+    font-size: 12pt;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.9em;
+  }
+}

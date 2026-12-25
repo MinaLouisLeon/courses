@@ -1,0 +1,6 @@
+@use "sass:math";
+
+// A function returns a value. Convert px to rem: rem(24px) → 1.5rem
+@function rem($px, $base: 16px) {
+  @return math.div($px, $base) * 1rem;
+}

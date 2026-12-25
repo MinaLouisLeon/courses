@@ -1,0 +1,62 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  width: min(100% - 2rem, 60rem);
+  margin: 1.5rem auto 3rem;
+}
+
+/* Columns of a minimum width: as many as fit */
+.article {
+  columns: 16rem;                 /* = column-width: 16rem; the column count follows */
+  column-gap: 2.5rem;
+  column-rule: 1px solid #dcdfea;
+}
+
+.article p {
+  margin-top: 0;
+}
+
+.span-all {
+  column-span: all;               /* a heading across all the columns */
+  margin-top: 0;
+}
+
+/* A masonry-like card list: cards keep their own height */
+.faq {
+  columns: 3 14rem;               /* at most 3 columns, each at least 14rem */
+  column-gap: 1rem;
+}
+
+.qa {
+  break-inside: avoid;            /* don't split a card between two columns */
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #f2f3f8;
+}
+
+.qa h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.qa p {
+  margin: 0;
+}

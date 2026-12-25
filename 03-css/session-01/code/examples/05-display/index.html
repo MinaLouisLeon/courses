@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Display and visibility</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>Display and visibility</h1>
+
+    <h2>Block and inline</h2>
+    <div class="demo">
+      <div class="block">div: block</div>
+      <p class="block">p: block</p>
+      <span class="inline">span: inline</span>
+      <a class="inline" href="#top">a: inline</a>
+      <strong class="inline">strong: inline</strong>
+    </div>
+    <p>Block boxes start on a new line and take the full width. Inline boxes sit in the line of text; width and height
+      don't apply to them.</p>
+
+    <h2>inline-block</h2>
+    <p>Badges: <span class="badge">New</span> <span class="badge">-10%</span> sit in the text like inline elements
+      but accept width, height and vertical padding like blocks.</p>
+
+    <h2>Hiding things: four ways</h2>
+    <ul class="hide-demo">
+      <li><span>A</span><span class="gone">B</span><span>C</span> <code>display: none</code>: removed, no space, hidden from screen readers</li>
+      <li><span>A</span><span class="invisible">B</span><span>C</span> <code>visibility: hidden</code>: invisible, keeps its space, hidden from screen readers</li>
+      <li><span>A</span><span class="transparent">B</span><span>C</span> <code>opacity: 0</code>: invisible, keeps its space, still read and clickable</li>
+      <li><span>A</span><span class="visually-hidden">B</span><span>C</span> <code>.visually-hidden</code>: invisible, no space, still read by screen readers</li>
+    </ul>
+    <p>The HTML <code>hidden</code> attribute works like <code>display: none</code>:</p>
+    <p hidden>You can't see me.</p>
+  </body>
+</html>

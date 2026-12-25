@@ -1,0 +1,153 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: #ff6b3d;
+  color: #14162b;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #14162b;
+}
+
+.logo {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.nav a {
+  display: block;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  color: #e8e9f2;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.nav a[aria-current="page"] {
+  color: #fff;
+  box-shadow: inset 0 -3px 0 #ff6b3d;
+}
+
+/* The toggle exists only for small screens, and only when JavaScript is running */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #5d6279;
+  border-radius: 8px;
+}
+
+.bars,
+.bars::before,
+.bars::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentcolor;
+}
+
+.bars {
+  position: relative;
+}
+
+.bars::before,
+.bars::after {
+  content: "";
+  position: absolute;
+}
+
+.bars::before { top: -6px; }
+.bars::after { top: 6px; }
+
+@media (width < 40rem) {
+  .js .menu-toggle {
+    display: flex;
+  }
+
+  .js #main-nav {
+    flex-basis: 100%;
+  }
+
+  /* Closed: hidden for everyone (display: none). Open: shown as a column. */
+  .js .menu-toggle[aria-expanded="false"] + #main-nav {
+    display: none;
+  }
+
+  .nav {
+    flex-direction: column;
+  }
+}
+
+main {
+  width: min(100% - 2rem, 48rem);
+  margin: 1rem auto;
+}
+
+/* WCAG reflow: no sideways scrolling of the page at 320px. Wide tables scroll inside their own box instead. */
+.specs {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  max-width: 100%;
+}
+
+.specs th,
+.specs td {
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+  white-space: nowrap;
+  border-bottom: 1px solid #dcdfea;
+}

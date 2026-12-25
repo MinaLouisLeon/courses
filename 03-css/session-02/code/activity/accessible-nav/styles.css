@@ -1,0 +1,27 @@
+/* Accessible navigation activity. The HTML and JavaScript are done: write the CSS.
+   Work through the checklist in README.md. */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #14162b;
+}
+
+main {
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* 1. Header and navigation layout (Flexbox) */
+
+/* 2. Links and the menu button: same look, big targets (at least 44px high) */
+
+/* 3. Hover, :focus-visible and aria-current styles (contrast 3:1 for focus rings) */
+
+/* 4. The submenu: positioned under its button, above the page */
+
+/* 5. Rotate the chevron when the button has aria-expanded="true" */
+
+/* 6. The skip link */
+
+/* 7. Reduced motion and forced colours */

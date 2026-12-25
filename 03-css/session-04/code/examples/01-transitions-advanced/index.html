@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advanced transitions</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <main>
+      <h1>Advanced transitions</h1>
+
+      <h2>1. Staggered: each card waits a little longer</h2>
+      <p><button type="button" class="toggle-grid">Show / hide the products</button></p>
+      <ul class="stagger">
+        <li style="--i: 0;"><img src="images/mouse.jpg" alt="" width="400" height="300" /><span>Glide M2 wireless mouse</span></li>
+        <li style="--i: 1;"><img src="images/keyboard.jpg" alt="" width="400" height="300" /><span>KX-80 mechanical keyboard</span></li>
+        <li style="--i: 2;"><img src="images/hub.jpg" alt="" width="400" height="300" /><span>7-in-1 USB-C hub</span></li>
+        <li style="--i: 3;"><img src="images/lamp.jpg" alt="" width="400" height="300" /><span>Arc LED desk lamp</span></li>
+        <li style="--i: 4;"><img src="images/headphones.jpg" alt="" width="400" height="300" /><span>Calm H5 headphones</span></li>
+        <li style="--i: 5;"><img src="images/backpack.jpg" alt="" width="400" height="300" /><span>Commuter laptop backpack</span></li>
+      </ul>
+
+      <h2>2. Entry transitions: @starting-style</h2>
+      <p>The note below fades and slides in the moment it's added to the page. Before <code>@starting-style</code> this needed JavaScript.</p>
+      <p><button type="button" class="add-note">Add a note</button></p>
+      <div class="notes"></div>
+
+      <h2>3. Animating a dialog open and closed</h2>
+      <p><button type="button" class="open-dialog">Open the dialog</button></p>
+      <dialog class="dialog" aria-labelledby="dialog-title">
+        <h3 id="dialog-title">Added to your cart</h3>
+        <p>KX-80 mechanical keyboard, 1,450 EGP.</p>
+        <form method="dialog"><button type="submit">Continue shopping</button></form>
+      </dialog>
+    </main>
+    <script>
+      document.querySelector(".toggle-grid").addEventListener("click", () => document.querySelector(".stagger").classList.toggle("is-hidden"));
+      document.querySelector(".add-note").addEventListener("click", () => {
+        const note = document.createElement("p");
+        note.className = "note";
+        note.textContent = "Saved to your wishlist.";
+        document.querySelector(".notes").append(note);
+      });
+      document.querySelector(".open-dialog").addEventListener("click", () => document.querySelector(".dialog").showModal());
+    </script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+}
+
+.demo {
+  background: #f2f3f8;
+  padding: 0.5rem;
+  border-radius: 8px;
+}
+
+.block,
+.inline {
+  outline: 2px dashed #ff6b3d;
+  margin: 0.25rem 0;
+}
+
+.inline {
+  outline-color: #1fae9e;
+  width: 300px;              /* ignored: inline boxes have no width */
+}
+
+.badge {
+  display: inline-block;
+  min-width: 3rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #14162b;
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.hide-demo span {
+  display: inline-block;
+  width: 2rem;
+  text-align: center;
+  background: #ffe6dc;
+  margin-right: 2px;
+}
+
+.gone {
+  display: none;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.transparent {
+  opacity: 0;
+}
+
+/* Hidden on screen, still announced by screen readers (for icon-only buttons, skip links, extra labels) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

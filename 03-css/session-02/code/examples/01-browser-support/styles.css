@@ -1,0 +1,53 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 820px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+.fallback {
+  padding: 1rem;
+  border-radius: 8px;
+  background: #ffd3c2;                                     /* every browser */
+  background: color-mix(in oklch, #ff6b3d 35%, white);     /* newer browsers; older ones ignore this line */
+}
+
+.supports-demo {
+  color: #5d6279;
+}
+
+@supports selector(:has(img)) {
+  .supports-demo {
+    color: #0f766e;
+    font-weight: 600;
+  }
+
+  .card:has(img) {
+    outline: 3px solid #1fae9e;
+  }
+}
+
+@supports not (display: grid) {
+  .cards {
+    display: block;     /* a very old browser: just stack the cards */
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid #dcdfea;
+  border-radius: 8px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

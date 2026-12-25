@@ -1,0 +1,151 @@
+:root {
+  --ink: #14162b;
+  --paper: #fff;
+  --accent: #ff6b3d;
+  --focus: #ffd166;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+}
+
+main {
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* 1. Layout */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 1.5rem;
+  background: var(--ink);
+}
+
+.logo {
+  color: var(--paper);
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* 2. Links and button share one look, with 44px targets */
+.nav a,
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #e8e9f2;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 3. States */
+.nav a:hover,
+.menu-button:hover {
+  background: rgb(255 255 255 / 12%);
+  color: var(--paper);
+}
+
+.nav a[aria-current="page"] {
+  color: var(--paper);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* 4. The submenu */
+.has-menu {
+  position: relative;
+}
+
+.submenu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  z-index: 20;
+  min-width: 14rem;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid #dcdfea;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgb(20 22 43 / 18%);
+}
+
+.submenu a {
+  color: var(--ink);
+}
+
+.submenu a:hover {
+  background: #fff1ea;
+  color: var(--ink);
+}
+
+.submenu a:focus-visible {
+  outline-color: #0f766e;
+}
+
+/* 5. Chevron follows the ARIA state */
+.chevron {
+  transition: rotate 0.2s ease;
+}
+
+.menu-button[aria-expanded="true"] .chevron {
+  rotate: 180deg;
+}
+
+/* 6. Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 30;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--ink);
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* 7. Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .submenu {
+    border: 2px solid CanvasText;
+  }
+
+  .nav a[aria-current="page"] {
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The cascade</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>The cascade</h1>
+    <p>Several rules can target the same element. The cascade decides which declaration wins. Inspect each box in
+      DevTools: the losing declarations are crossed out.</p>
+
+    <section aria-labelledby="h-order">
+      <h2 id="h-order">1. Source order: the last rule wins</h2>
+      <p class="order">I'm teal: two rules with the same specificity, the later one wins.</p>
+    </section>
+
+    <section aria-labelledby="h-spec">
+      <h2 id="h-spec">2. Specificity: the more specific selector wins</h2>
+      <p id="special" class="note">I'm orange: the id selector beats the class and the type selector, even though they come later.</p>
+    </section>
+
+    <section aria-labelledby="h-inherit">
+      <h2 id="h-inherit">3. Inheritance</h2>
+      <div class="card">
+        <p>This text inherits the card's colour and font. <a href="#h-inherit">Links don't</a>: the browser styles them itself.</p>
+        <button type="button">Buttons don't inherit fonts either</button>
+        <button type="button" class="fixed">This one does: <code>font: inherit</code></button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-important">
+      <h2 id="h-important">4. !important</h2>
+      <p class="warn" id="loud">Red, because of !important. It beats specificity: use it almost never.</p>
+    </section>
+
+    <section aria-labelledby="h-layer">
+      <h2 id="h-layer">5. Cascade layers</h2>
+      <p class="layered">I'm purple: rules in a later layer win, whatever their specificity.</p>
+    </section>
+  </body>
+</html>

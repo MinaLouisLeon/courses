@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Backgrounds and opacity</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>Background images and opacity</h1>
+
+    <h2>1. A hero banner: image + dark overlay + text</h2>
+    <section class="hero">
+      <h3>Desk upgrades, delivered</h3>
+      <p>Free delivery on orders over 500 EGP.</p>
+    </section>
+
+    <h2>2. background-size</h2>
+    <div class="sizes">
+      <div class="box cover">cover</div>
+      <div class="box contain">contain</div>
+      <div class="box fixed-size">200px auto</div>
+    </div>
+
+    <h2>3. Gradients</h2>
+    <div class="sizes">
+      <div class="box linear">linear</div>
+      <div class="box radial">radial</div>
+      <div class="box conic">conic</div>
+    </div>
+
+    <h2>4. A repeating pattern</h2>
+    <div class="box pattern">repeat</div>
+
+    <h2>5. opacity vs a transparent colour</h2>
+    <div class="sizes">
+      <div class="box on-image"><p class="opacity">opacity: 0.6: the text fades too</p></div>
+      <div class="box on-image"><p class="alpha">rgb(… / 60%): only the background fades</p></div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "prefix-demo",
+  "private": true,
+  "scripts": {
+    "build": "postcss src/styles.css -u autoprefixer --no-map -o dist/styles.css"
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.1"
+  }
+}

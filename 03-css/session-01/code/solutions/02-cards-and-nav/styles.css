@@ -1,0 +1,116 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #14162b;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 1. Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #14162b;
+}
+
+.logo {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+/* 2. Navigation */
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  color: #dcdfea;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.nav a[aria-current="page"] {
+  color: #fff;
+  background: #ff6b3d33;
+  box-shadow: inset 0 -3px 0 #ff6b3d;
+}
+
+a:focus-visible {
+  outline: 3px solid #ff6b3d;
+  outline-offset: 2px;
+}
+
+/* 3. Cart */
+.cart {
+  margin-left: auto;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* 4. Product grid */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.products {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+/* 5. Cards (stretch: a flex column, so the prices line up) */
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #dcdfea;
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.card img {
+  border-radius: 8px;
+}
+
+.card h2 {
+  font-size: 1.05rem;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.card h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card h2 a:hover {
+  text-decoration: underline;
+}
+
+.price {
+  margin: auto 0 0;
+  font-weight: 700;
+  color: #c2410c;
+}

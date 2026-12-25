@@ -1,0 +1,13 @@
+/* Write standard CSS only. Autoprefixer adds the vendor prefixes your target browsers still need. */
+.no-select {
+  user-select: none;
+}
+
+.masked {
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+
+.text-fill {
+  background-clip: text;
+  color: transparent;
+}

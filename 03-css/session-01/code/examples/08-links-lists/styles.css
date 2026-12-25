@@ -1,0 +1,81 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 760px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  line-height: 1.6;
+}
+
+/* Link states, in the order "LoVe HAte": :link, :visited, :hover, :active */
+a:link {
+  color: #c2410c;
+}
+
+a:visited {
+  color: #9a3412;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+a:active {
+  color: #14162b;
+}
+
+/* :focus-visible shows a ring for keyboard users, not after a mouse click. Never remove focus styles. */
+a:focus-visible {
+  outline: 3px solid #1fae9e;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+kbd {
+  border: 1px solid #aeb3cc;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  font-size: 0.9em;
+}
+
+.ticks {
+  list-style: none;
+  padding-left: 0;
+}
+
+.ticks li::before {
+  content: "✓ ";
+  color: #1fae9e;
+  font-weight: 700;
+}
+
+.steps {
+  list-style-type: decimal-leading-zero;
+}
+
+.steps li::marker {
+  color: #ff6b3d;
+  font-weight: 700;
+}
+
+/* Reset the list, then lay it out as a menu */
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.menu a {
+  display: block;            /* the whole padded area is clickable */
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background: #f2f3f8;
+  color: #14162b;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: #ffe6dc;
+}

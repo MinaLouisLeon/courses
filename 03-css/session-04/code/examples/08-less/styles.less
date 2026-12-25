@@ -1,0 +1,63 @@
+// Less: the same ideas as Sass, with @ for variables.
+@ink: #14162b;
+@accent: #ff6b3d;
+@success: #1fae9e;
+@radius: 10px;
+@space: 1rem;
+@md: ~"(width >= 48rem)";
+
+// A mixin is just a class you call; parameters have defaults.
+.focus-ring(@color: @accent) {
+  &:focus-visible {
+    outline: 3px solid @color;
+    outline-offset: 2px;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: @ink;
+}
+
+main {
+  width: ~"min(100% - 2rem, 60rem)";   // ~"…" passes CSS through untouched (see README)
+  margin: (@space * 1.5) auto;          // maths in parentheses
+}
+
+.btn {
+  padding: (@space / 2) @space;
+  border: 0;
+  border-radius: @radius;
+  font: inherit;
+  font-weight: 600;
+  background: @accent;
+  color: @ink;
+  cursor: pointer;
+  .focus-ring(@success);
+
+  &:hover {
+    background: darken(@accent, 8%);   // a built-in colour function
+  }
+
+  &--success {
+    background: @success;
+    color: #fff;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: @space;
+
+  @media @{md} {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.card {
+  padding: @space;
+  border-radius: @radius;
+  background: #f2f3f8;
+}

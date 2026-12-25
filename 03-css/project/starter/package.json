@@ -1,0 +1,17 @@
+{
+  "name": "shoplite",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ShopLite milestone 2: merge these scripts into your milestone 1 package.json",
+  "scripts": {
+    "start": "node server.js",
+    "build:css": "sass scss/main.scss css/styles.css --no-source-map --style=compressed",
+    "watch:css": "sass --watch scss/main.scss css/styles.css",
+    "validate": "html-validate \"*.html\""
+  },
+  "devDependencies": {
+    "html-validate": "^11.21.1",
+    "sass": "^1.89.0"
+  }
+}

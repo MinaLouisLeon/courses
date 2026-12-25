@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pseudo-classes and pseudo-elements</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>Pseudo-classes and pseudo-elements</h1>
+
+    <h2>Pseudo-classes: a state</h2>
+    <form class="form" action="#">
+      <label for="name">Name (required)</label>
+      <input id="name" type="text" required placeholder="Your full name" />
+      <label for="code">Coupon</label>
+      <input id="code" type="text" disabled value="Not available" />
+      <label class="check"><input type="checkbox" /> Gift wrap</label>
+      <button type="submit">Send</button>
+    </form>
+
+    <h2>Pseudo-elements: a part of an element</h2>
+    <article class="story">
+      <p>ShopLite started in a small room in Alexandria in 2024. Every product was tested on the founders' own desks before
+        it went on sale, and that is still true today. Select some of this text to see the custom highlight colour.</p>
+    </article>
+
+    <h2>Decorations with ::before and ::after</h2>
+    <h3 class="fancy">Featured products</h3>
+    <p><span class="new">Keyboards</span> <span class="required-mark">Delivery address</span></p>
+
+    <h2>A tooltip with no extra elements</h2>
+    <p><button type="button" class="tip" data-tip="Free over 500 EGP" aria-describedby="tip-text">Delivery</button>
+      <span id="tip-text" class="visually-hidden">Free over 500 EGP</span></p>
+  </body>
+</html>

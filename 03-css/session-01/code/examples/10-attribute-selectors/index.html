@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Attribute selectors</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>Attribute selectors</h1>
+    <ul class="links">
+      <li><a href="https://www.openstreetmap.org/">An external site (starts with https)</a></li>
+      <li><a href="price-list.pdf">A PDF price list (ends with .pdf)</a></li>
+      <li><a href="mailto:hello@shoplite.example">An email link (starts with mailto:)</a></li>
+      <li>A phone link (starts with tel:): <a href="tel:+20312345678">+20&nbsp;3&nbsp;1234&nbsp;5678</a></li>
+      <li><a href="products.html" target="_blank">Opens in a new tab (has a target)</a></li>
+    </ul>
+
+    <form class="form" action="#">
+      <label for="a-name">Name</label>
+      <input id="a-name" type="text" required />
+      <label for="a-email">Email</label>
+      <input id="a-email" type="email" />
+      <label><input id="a-agree" type="checkbox" /> I agree</label>
+      <button type="submit" disabled>Disabled button</button>
+    </form>
+
+    <p lang="ar" dir="rtl" class="greeting">مرحبًا بك في ShopLite</p>
+    <p class="note tip">A note with two classes: <code>[class~="tip"]</code> matches the word "tip".</p>
+  </body>
+</html>

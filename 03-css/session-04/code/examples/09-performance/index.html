@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSS performance</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <main>
+      <h1>CSS performance</h1>
+      <p>Open DevTools → <strong>Performance</strong> or <strong>Lighthouse</strong> on this page. Every rule here is
+        explained in the comments of <code>styles.css</code>.</p>
+
+      <h2>1. Animate cheap properties</h2>
+      <div class="lanes">
+        <div class="lane"><div class="mover slow">left (layout every frame)</div></div>
+        <div class="lane"><div class="mover fast">translate (compositor only)</div></div>
+      </div>
+
+      <h2>2. content-visibility: skip rendering what's off screen</h2>
+      <p>The 60 reviews below are only rendered when they're near the screen.</p>
+      <section class="reviews" aria-label="Reviews">
+        <article class="review"><h3>Review 1</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 2</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 3</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 4</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 5</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 6</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 7</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 8</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 9</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 10</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 11</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 12</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 13</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 14</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 15</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 16</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 17</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 18</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 19</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 20</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 21</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 22</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 23</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 24</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 25</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 26</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 27</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 28</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 29</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 30</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 31</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 32</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 33</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 34</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 35</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 36</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 37</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 38</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 39</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 40</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 41</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 42</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 43</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 44</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 45</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 46</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 47</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 48</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 49</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 50</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 51</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 52</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 53</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 54</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 55</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 56</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 57</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 58</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 59</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+        <article class="review"><h3>Review 60</h3><p>Great keyboard, quiet switches and solid build. Delivery took two days to Alexandria. Would buy again.</p></article>
+      </section>
+    </main>
+  </body>
+</html>

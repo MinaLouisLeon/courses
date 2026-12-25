@@ -1,0 +1,12 @@
+{
+  "name": "sass-example",
+  "private": true,
+  "scripts": {
+    "build": "sass src/main.scss dist/main.css --no-source-map",
+    "watch": "sass --watch src/main.scss dist/main.css",
+    "build:min": "sass src/main.scss dist/main.min.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.89.0"
+  }
+}

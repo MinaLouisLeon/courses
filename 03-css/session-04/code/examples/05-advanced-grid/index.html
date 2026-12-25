@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Advanced Grid</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <main>
+      <h1>Advanced layout with Grid</h1>
+
+      <h2>1. subgrid: prices line up across cards</h2>
+      <section class="sub-grid">
+        <article class="sub-card">
+          <img src="images/mouse.jpg" alt="" width="400" height="300" />
+          <h3>Glide M2 wireless mouse</h3>
+          <p>A much longer description that wraps onto several lines, so this card's text block is taller than its neighbours.</p>
+          <p class="price">350 EGP</p>
+        </article>
+        <article class="sub-card">
+          <img src="images/keyboard.jpg" alt="" width="400" height="300" />
+          <h3>KX-80 mechanical keyboard</h3>
+          <p>A short description.</p>
+          <p class="price">1,450 EGP</p>
+        </article>
+        <article class="sub-card">
+          <img src="images/hub.jpg" alt="" width="400" height="300" />
+          <h3>7-in-1 USB-C hub</h3>
+          <p>A much longer description that wraps onto several lines, so this card's text block is taller than its neighbours.</p>
+          <p class="price">900 EGP</p>
+        </article>
+      </section>
+
+      <h2>2. Overlapping items: text on an image, no positioning</h2>
+      <figure class="overlap">
+        <img src="images/hero.jpg" alt="" width="800" height="320" />
+        <figcaption>Desk upgrades, delivered</figcaption>
+      </figure>
+
+      <h2>3. A magazine layout with named lines and dense packing</h2>
+      <section class="magazine">
+        <article class="feature">Feature story</article>
+        <article>Story</article>
+        <article class="tall">Tall story</article>
+        <article>Story</article>
+        <article class="wide">Wide story</article>
+        <article>Story</article>
+        <article>Story</article>
+      </section>
+
+      <h2>4. Full-bleed sections inside a centred page</h2>
+      <section class="bleed-layout">
+        <p>Normal content stays in the centred column.</p>
+        <div class="full-bleed">This band reaches the edges of the window.</div>
+        <p>Back in the centred column.</p>
+      </section>
+    </main>
+  </body>
+</html>

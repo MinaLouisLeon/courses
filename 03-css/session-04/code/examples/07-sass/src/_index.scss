@@ -1,0 +1,4 @@
+// @forward re-exports partials, so other files need only one @use.
+@forward "tokens";
+@forward "mixins";
+@forward "functions";

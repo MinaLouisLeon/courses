@@ -1,0 +1,138 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Small screens: one column, in source order ---------- */
+.layout {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  grid-template-areas:
+    "header"
+    "content"
+    "filters"
+    "promo"
+    "footer";
+}
+
+.filters { grid-area: filters; }
+.content { grid-area: content; }
+.promo { grid-area: promo; }
+.site-footer { grid-area: footer; }
+
+.filters,
+.promo,
+.site-footer {
+  background: #f2f3f8;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+/* Flexbox navigation that wraps when there isn't room */
+.site-header {
+  grid-area: header;
+  background: #f2f3f8;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.nav a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav a[aria-current="page"] {
+  background: #14162b;
+  color: #fff;
+}
+
+/* Cards: as many columns as fit, no media query needed */
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid #dcdfea;
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin: 0.5rem 0 0;
+}
+
+.card p {
+  margin: 0;
+  font-weight: 700;
+  color: #c2410c;
+}
+
+/* ---------- Medium screens: filters beside the content ---------- */
+@media (width >= 48rem) {
+  .layout {
+    grid-template-columns: 14rem 1fr;
+    grid-template-areas:
+      "header  header"
+      "filters content"
+      "promo   content"
+      "footer  footer";
+  }
+}
+
+/* ---------- Large screens: three columns ---------- */
+@media (width >= 75rem) {
+  .layout {
+    grid-template-columns: 14rem 1fr 16rem;
+    grid-template-areas:
+      "header  header  header"
+      "filters content promo"
+      "footer  footer  footer";
+    max-width: 90rem;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,61 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #14162b;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.wrap {
+  width: min(100% - 2rem, 72rem);
+  margin: 1rem auto;
+}
+
+.cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid #dcdfea;
+  border-radius: 12px;
+  padding: 0.75rem;
+}
+
+.card h2 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+.price {
+  margin: 0;
+  font-weight: 700;
+  color: #c2410c;
+}
+
+.btn {
+  margin-top: auto;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: #14162b;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+}

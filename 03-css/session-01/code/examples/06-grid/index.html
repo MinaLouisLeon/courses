@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CSS Grid</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <h1>CSS Grid</h1>
+
+    <h2>1. Three equal columns</h2>
+    <div class="grid three">
+        <div class="cell">1</div>
+        <div class="cell">2</div>
+        <div class="cell">3</div>
+        <div class="cell">4</div>
+        <div class="cell">5</div>
+        <div class="cell">6</div>
+    </div>
+
+    <h2>2. Fixed sidebar + flexible content</h2>
+    <div class="grid sidebar">
+      <div class="cell">250px</div>
+      <div class="cell">1fr (the rest)</div>
+    </div>
+
+    <h2>3. As many columns as fit</h2>
+    <p>Resize the window: <code>repeat(auto-fill, minmax(160px, 1fr))</code>, no media query needed.</p>
+    <div class="grid auto">
+        <div class="cell">1</div>
+        <div class="cell">2</div>
+        <div class="cell">3</div>
+        <div class="cell">4</div>
+        <div class="cell">5</div>
+        <div class="cell">6</div>
+    </div>
+
+    <h2>4. Spanning</h2>
+    <div class="grid three">
+      <div class="cell wide">spans 2 columns</div>
+      <div class="cell">3</div>
+      <div class="cell tall">spans 2 rows</div>
+      <div class="cell">5</div>
+      <div class="cell">6</div>
+    </div>
+
+    <h2>5. Named areas: a page layout</h2>
+    <div class="page">
+      <header class="cell">header</header>
+      <nav class="cell" aria-label="Example">nav</nav>
+      <main class="cell">main</main>
+      <aside class="cell">aside</aside>
+      <footer class="cell">footer</footer>
+    </div>
+  </body>
+</html>

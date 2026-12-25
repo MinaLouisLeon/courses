@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive layouts</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <div class="layout">
+      <header class="site-header">
+        <a href="#top" class="logo">ShopLite</a>
+        <nav aria-label="Main">
+          <ul class="nav">
+            <li><a href="#top" aria-current="page">Home</a></li><li><a href="#top">Products</a></li>
+            <li><a href="#top">Deals</a></li><li><a href="#top">About</a></li><li><a href="#top">Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+      <aside class="filters" aria-labelledby="filters-title">
+        <h2 id="filters-title">Filters</h2>
+        <ul><li>Keyboards and mice</li><li>Audio</li><li>Accessories</li><li>Bags</li></ul>
+      </aside>
+      <main class="content">
+        <h1>All products</h1>
+        <ul class="cards">
+          <li class="card"><img src="images/mouse.jpg" alt="" width="400" height="300" /><h3>Glide M2 wireless mouse</h3><p>350 EGP</p></li>
+          <li class="card"><img src="images/keyboard.jpg" alt="" width="400" height="300" /><h3>KX-80 mechanical keyboard</h3><p>1,450 EGP</p></li>
+          <li class="card"><img src="images/hub.jpg" alt="" width="400" height="300" /><h3>7-in-1 USB-C hub</h3><p>900 EGP</p></li>
+          <li class="card"><img src="images/lamp.jpg" alt="" width="400" height="300" /><h3>Arc LED desk lamp</h3><p>650 EGP</p></li>
+          <li class="card"><img src="images/headphones.jpg" alt="" width="400" height="300" /><h3>Calm H5 headphones</h3><p>2,300 EGP</p></li>
+          <li class="card"><img src="images/backpack.jpg" alt="" width="400" height="300" /><h3>Commuter laptop backpack</h3><p>1,100 EGP</p></li>
+        </ul>
+      </main>
+      <aside class="promo" aria-labelledby="promo-title"><h2 id="promo-title">Free delivery</h2><p>On every order over 500 EGP.</p></aside>
+      <footer class="site-footer"><p>© 2026 ShopLite</p></footer>
+    </div>
+  </body>
+</html>

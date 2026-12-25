@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KX-80 mechanical keyboard | ShopLite</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <a href="#top" class="logo"><img src="images/logo.svg" alt="ShopLite home" width="140" height="33" /></a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#top" aria-current="page">Products</a></li>
+          <li><a href="#top">About</a></li>
+          <li><a href="#top">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#top" class="cart">Cart (2)</a>
+    </header>
+
+    <div class="page">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol><li><a href="#top">Home</a></li><li><a href="#top">Products</a></li><li><a href="#top" aria-current="page">KX-80 keyboard</a></li></ol>
+      </nav>
+
+      <main id="main" class="product">
+        <div class="gallery">
+          <img src="images/keyboard-800.jpg" srcset="images/keyboard-400.jpg 400w, images/keyboard-800.jpg 800w"
+               sizes="(width >= 60rem) 36rem, (width >= 40rem) 50vw, 100vw"
+               alt="KX-80 mechanical keyboard" width="800" height="600" class="main-photo" />
+        </div>
+        <div class="details">
+          <h1>KX-80 mechanical keyboard</h1>
+          <p class="price"><ins>1,450 EGP</ins> <del>1,600 EGP</del></p>
+          <p>A compact 80% mechanical keyboard with quiet tactile switches, an aluminium frame and an Arabic/English keycap layout.</p>
+          <form class="buy" action="#">
+            <label for="qty">Quantity</label>
+            <input id="qty" type="number" min="1" max="5" value="1" />
+            <button type="submit">Add to cart</button>
+          </form>
+          <ul class="perks">
+            <li>Free delivery over 500 EGP</li>
+            <li>14-day returns</li>
+            <li>2-year warranty</li>
+          </ul>
+        </div>
+        <section class="specs" aria-labelledby="specs-title">
+          <h2 id="specs-title">Specifications</h2>
+          <table>
+            <caption class="visually-hidden">KX-80 specifications</caption>
+            <tbody>
+              <tr><th scope="row">Layout</th><td>80% (tenkeyless), Arabic/English</td></tr>
+              <tr><th scope="row">Switches</th><td>Quiet tactile, hot-swappable</td></tr>
+              <tr><th scope="row">Connection</th><td>USB-C cable, Bluetooth 5.1</td></tr>
+              <tr><th scope="row">Warranty</th><td>2 years</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+
+      <aside class="related" aria-labelledby="related-title">
+        <h2 id="related-title">You may also like</h2>
+        <ul class="related-list">
+          <li><a href="#top"><img src="images/mouse.jpg" alt="" width="400" height="300" /><span>Glide M2 mouse</span><span class="p">350 EGP</span></a></li>
+          <li><a href="#top"><img src="images/lamp.jpg" alt="" width="400" height="300" /><span>Arc LED lamp</span><span class="p">650 EGP</span></a></li>
+          <li><a href="#top"><img src="images/hub.jpg" alt="" width="400" height="300" /><span>USB-C hub</span><span class="p">900 EGP</span></a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <p>© 2026 ShopLite · <a href="#top">Delivery</a> · <a href="#top">Returns</a> · <a href="#top">Contact</a></p>
+    </footer>
+  </body>
+</html>

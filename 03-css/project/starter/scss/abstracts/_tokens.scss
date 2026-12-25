@@ -1,0 +1,59 @@
+// Design tokens. Sass maps here; base/_properties.scss turns them into CSS custom properties.
+$light: (
+  "paper": #fff,
+  "surface": #f6f7fb,
+  "surface-2": #eceef5,
+  "border": #dcdfea,
+  "text": #14162b,
+  "muted": #4a4e69,
+  "accent": #ff6b3d,
+  "accent-text": #c2410c,
+  "on-accent": #14162b,
+  "teal": #1fae9e,
+  "teal-text": #0f766e,
+  "danger": #b91c1c,
+  "focus": #0f766e,
+  "header": #14162b,
+  "on-header": #fff,
+);
+
+$dark: (
+  "paper": #0f1124,
+  "surface": #181b33,
+  "surface-2": #22264a,
+  "border": #353a62,
+  "text": #e8e9f2,
+  "muted": #b4b8d0,
+  "accent-text": #ff9a76,
+  "teal-text": #5eead4,
+  "danger": #fca5a5,
+  "focus": #5eead4,
+  "header": #0a0c1a,
+);
+
+$space: (
+  "2xs": 0.25rem,
+  "xs": 0.5rem,
+  "sm": 0.75rem,
+  "md": 1rem,
+  "lg": 1.5rem,
+  "xl": 2.5rem,
+  "2xl": 4rem,
+);
+
+$radius: (
+  "sm": 6px,
+  "md": 10px,
+  "lg": 16px,
+  "pill": 999px,
+);
+
+$breakpoints: (
+  "sm": 40rem,
+  "md": 56rem,
+  "lg": 72rem,
+);
+
+$font-body: system-ui, -apple-system, "Segoe UI", roboto, "Noto Sans Arabic", sans-serif;
+$font-heading: $font-body;
+$container: 72rem;

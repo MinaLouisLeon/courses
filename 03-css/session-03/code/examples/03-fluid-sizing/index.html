@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fluid sizing</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <main>
+      <p class="eyebrow">clamp(), min(), max()</p>
+      <h1>Headings that grow smoothly with the screen</h1>
+      <p class="lead">No breakpoints: the heading's size moves between a minimum and a maximum as the window grows.</p>
+      <section class="box"><p>This box's padding grows too: <code>padding: clamp(1rem, 4vw, 3rem)</code>.</p></section>
+      <section class="narrow"><p>Width: <code>min(100%, 40rem)</code>: full width on phones, at most 40rem on big screens.</p></section>
+    </main>
+  </body>
+</html>

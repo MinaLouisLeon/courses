@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Navigation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <a href="index.html" class="logo"><img src="logo.svg" alt="ShopLite home" width="140" height="33" /></a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#cart" class="cart">Cart <span class="count">2</span></a>
+    </header>
+    <main id="main">
+      <h1>Navigation with Flexbox</h1>
+      <p>The header is a flex row: logo on the left, links in the middle, cart on the right. The current page is marked
+        with <code>aria-current="page"</code>, and CSS styles that attribute. Press <kbd>Tab</kbd> from the top of the
+        page: the skip link appears first.</p>
+    </main>
+  </body>
+</html>
