@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 02: a navbar, a breadcrumb and an accordion</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <nav id="site-nav" class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark" aria-label="Main">
+      <div class="container">
+        <a id="brand" class="navbar-brand fw-bold" href="#">ShopLite</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-nav">
+          <ul id="nav-links" class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#" id="link-products">Products</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main class="container py-4">
+      <nav id="crumbs" aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">Home</a></li>
+          <li class="breadcrumb-item"><a href="#">Audio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Calm H5 headphones</li>
+        </ol>
+      </nav>
+      <h1 class="h2 mt-3">Calm H5 noise-cancelling headphones</h1>
+      <p class="lead">Active noise cancelling, 40-hour battery.</p>
+      <div id="details" class="accordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#d-specs" aria-expanded="true" aria-controls="d-specs">Specifications</button></h2>
+          <div id="d-specs" class="accordion-collapse collapse show" data-bs-parent="#details"><div class="accordion-body">Bluetooth 5.3 · 250 g · USB-C charging</div></div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d-box" aria-expanded="false" aria-controls="d-box">In the box</button></h2>
+          <div id="d-box" class="accordion-collapse collapse" data-bs-parent="#details"><div class="accordion-body">Headphones, a folding case, a USB-C cable, a 3.5 mm audio cable</div></div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#d-warranty" aria-expanded="false" aria-controls="d-warranty">Warranty</button></h2>
+          <div id="d-warranty" class="accordion-collapse collapse" data-bs-parent="#details"><div class="accordion-body">Two years, at any ShopLite collection point</div></div>
+        </div>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

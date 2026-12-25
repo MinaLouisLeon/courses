@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>List groups, navs, pagination, progress, spinners</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">List groups, navs, pagination, progress and spinners</h1>
+      <div class="row g-4">
+        <div class="col-md-5">
+          <h2 class="h5">List group</h2>
+          <div class="list-group">
+            <a href="#" class="list-group-item list-group-item-action active" aria-current="true">All products <span class="badge text-bg-light float-end">6</span></a>
+            <a href="#" class="list-group-item list-group-item-action">Keyboards and mice <span class="badge text-bg-primary rounded-pill float-end">2</span></a>
+            <a href="#" class="list-group-item list-group-item-action">Accessories <span class="badge text-bg-primary rounded-pill float-end">2</span></a>
+            <a href="#" class="list-group-item list-group-item-action disabled" aria-disabled="true">Gaming (coming soon)</a>
+          </div>
+          <ul class="list-group list-group-flush mt-3">
+            <li class="list-group-item d-flex justify-content-between"><span>Subtotal</span><span>1,650 EGP</span></li>
+            <li class="list-group-item d-flex justify-content-between"><span>Delivery</span><span class="text-success">Free</span></li>
+            <li class="list-group-item d-flex justify-content-between fw-bold"><span>Total</span><span>1,650 EGP</span></li>
+          </ul>
+        </div>
+        <div class="col-md-7">
+          <h2 class="h5">Tabs (with the Tab plugin)</h2>
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="none">
+              <button class="nav-link active" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc" type="button" role="tab" aria-controls="desc" aria-selected="true">Description</button>
+            </li>
+            <li class="nav-item" role="none">
+              <button class="nav-link" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button" role="tab" aria-controls="specs" aria-selected="false">Specifications</button>
+            </li>
+            <li class="nav-item" role="none">
+              <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab" aria-controls="reviews" aria-selected="false">Reviews <span class="badge text-bg-secondary">12</span></button>
+            </li>
+          </ul>
+          <div class="tab-content border border-top-0 p-3 mb-4">
+            <div class="tab-pane fade show active" id="desc" role="tabpanel" aria-labelledby="desc-tab" tabindex="0">Warm to cool light, and a USB charging port in the base.</div>
+            <div class="tab-pane fade" id="specs" role="tabpanel" aria-labelledby="specs-tab" tabindex="0">8 W · 1.5 m USB-C cable · aluminium arm.</div>
+            <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab" tabindex="0">"Perfect light for late study nights." Layla, Tanta</div>
+          </div>
+          <h2 class="h5">Pills, and a nav of links</h2>
+          <nav aria-label="Categories">
+            <ul class="nav nav-pills mb-2">
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">All</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Audio</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Bags</a></li>
+            </ul>
+            <ul class="nav nav-underline">
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Orders</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Addresses</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Settings</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <h2 class="h5 mt-5">Pagination</h2>
+      <nav aria-label="Product pages">
+        <ul class="pagination">
+          <li class="page-item disabled"><span class="page-link">Previous</span></li>
+          <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+          <li class="page-item"><a class="page-link" href="#">2</a></li>
+          <li class="page-item"><a class="page-link" href="#">3</a></li>
+          <li class="page-item"><a class="page-link" href="#">Next</a></li>
+        </ul>
+      </nav>
+
+      <h2 class="h5 mt-4">Progress</h2>
+      <p class="mb-1">Free delivery: 650 of 1,000 EGP</p>
+      <!-- [html-validate-disable-next prefer-native-element -- Bootstrap's progress component uses role="progressbar" on a div] -->
+      <div class="progress mb-3" role="progressbar" aria-label="Progress to free delivery" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar bg-success" style="width: 65%">65%</div>
+      </div>
+      <!-- [html-validate-disable-next prefer-native-element -- Bootstrap's progress component uses role="progressbar" on a div] -->
+      <div class="progress" role="progressbar" aria-label="Order status" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="height: 0.5rem">
+        <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 75%"></div>
+      </div>
+
+      <h2 class="h5 mt-4">Spinners</h2>
+      <div class="d-flex align-items-center gap-3">
+        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading…</span></div>
+        <div class="spinner-grow text-success spinner-grow-sm" role="status"><span class="visually-hidden">Loading…</span></div>
+        <button class="btn btn-primary" type="button" disabled>
+          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          <span role="status">Placing order…</span>
+        </button>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

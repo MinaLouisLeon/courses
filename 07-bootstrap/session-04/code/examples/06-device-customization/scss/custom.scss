@@ -1,0 +1,78 @@
+// Customising Bootstrap for devices and viewports.   npm install   then   npm run build:css
+@use "bootstrap/scss/bootstrap" as bs with (
+  // 1. Breakpoints: Bootstrap's six, plus "xxxl" for very wide screens.
+  //    Every responsive class gets an -xxxl- version: .col-xxxl-2, .d-xxxl-block, .row-cols-xxxl-6…
+  $grid-breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1400px, xxxl: 1800px),
+  $container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1320px, xxxl: 1680px),
+
+  // 2. The utility API: Bootstrap's width utilities aren't responsive. Make them responsive (.w-md-50, .w-lg-auto…).
+  $utilities: (
+    "width": (property: width, class: w, responsive: true, values: (25: 25%, 50: 50%, 75: 75%, 100: 100%, auto: auto))
+  ),
+
+  // 3. Responsive font sizes (RFS, on by default): headings shrink on small screens, reach full size from 1200px
+  $enable-rfs: true,
+  // 4. Bootstrap turns off its transitions for users who ask for reduced motion
+  $enable-reduced-motion: true
+);
+
+// 5. Bootstrap's breakpoint mixins in your own components
+.cart-summary {
+  padding: 1rem;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+
+  // From lg the summary sticks beside the cart while it scrolls
+  @include bs.media-breakpoint-up(lg) {
+    position: sticky;
+    top: 1rem;
+  }
+
+  // Only between md and xl: a little more room
+  @include bs.media-breakpoint-between(md, xl) {
+    padding: 1.5rem;
+  }
+}
+
+// 6. Media features beyond width
+// Touch screens: bigger targets for buttons and form controls
+@media (pointer: coarse) {
+  .btn,
+  .form-control,
+  .form-select {
+    min-height: 44px;
+  }
+}
+
+// Landscape phones: a shorter hero
+@media (orientation: landscape) and (height <= 500px) {
+  .hero {
+    max-height: 60vh;
+    object-fit: cover;
+  }
+}
+
+// 7. Container queries (not in Bootstrap 5.3): a card that adapts to its column, not the screen
+.product-tile-wrap {
+  container-type: inline-size;
+}
+
+@container (min-width: 420px) {
+  .product-tile {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+
+    img {
+      width: 40%;
+    }
+  }
+}
+
+// 8. Print: no buttons or navigation, black text
+@media print {
+  .btn,
+  nav {
+    display: none !important;
+  }
+}

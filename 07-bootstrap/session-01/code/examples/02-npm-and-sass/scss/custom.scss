@@ -1,0 +1,14 @@
+// Bootstrap through npm and Sass: change its variables, then compile one CSS file.
+//   npm install          then          npm run build:css
+// "with (...)" sets Bootstrap's Sass variables before it builds its CSS (Session 3 covers customising in depth).
+@use "bootstrap/scss/bootstrap" with (
+  $primary: #ff6b3d,
+  $body-color: #14162b,
+  $border-radius: 0.75rem,
+  $font-family-sans-serif: (system-ui, "Segoe UI", sans-serif)
+);
+
+// Your own rules go after Bootstrap
+.price {
+  font-variant-numeric: tabular-nums;
+}

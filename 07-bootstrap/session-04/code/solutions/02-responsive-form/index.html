@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout · ShopLite</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-4">
+      <h1 class="h3">Checkout</h1>
+      <form id="checkout" class="row g-3" novalidate aria-label="Delivery details">
+        <div id="f-first" class="col-md-6">
+          <label for="first" class="form-label">First name</label>
+          <input id="first" class="form-control" type="text" autocomplete="given-name" required />
+        </div>
+        <div id="f-last" class="col-md-6">
+          <label for="last" class="form-label">Last name</label>
+          <input id="last" class="form-control" type="text" autocomplete="family-name" required />
+        </div>
+        <div id="f-email" class="col-md-7">
+          <label for="email" class="form-label">Email</label>
+          <input id="email" class="form-control" type="email" autocomplete="email" required />
+        </div>
+        <div id="f-phone" class="col-md-5">
+          <label for="phone" class="form-label">Mobile</label>
+          <div class="input-group">
+            <span class="input-group-text">+20</span>
+            <input id="phone" class="form-control" type="text" inputmode="tel" autocomplete="tel-national" required />
+          </div>
+        </div>
+        <div id="f-street" class="col-12">
+          <label for="street" class="form-label">Street and building</label>
+          <input id="street" class="form-control" type="text" autocomplete="address-line1" required />
+        </div>
+        <div id="f-city" class="col-md-5">
+          <label for="city" class="form-label">City</label>
+          <input id="city" class="form-control" type="text" autocomplete="address-level2" required />
+        </div>
+        <div id="f-gov" class="col-md-4">
+          <label for="gov" class="form-label">Governorate</label>
+          <select id="gov" class="form-select" autocomplete="address-level1" required>
+            <option value="">Choose…</option>
+            <option>Alexandria</option><option>Cairo</option><option>Giza</option><option>Gharbia</option>
+          </select>
+        </div>
+        <div id="f-post" class="col-md-3">
+          <label for="postcode" class="form-label">Postcode</label>
+          <input id="postcode" class="form-control" type="text" inputmode="numeric" autocomplete="postal-code" />
+        </div>
+        <div id="actions" class="col-12 d-grid gap-2 d-md-flex justify-content-md-end">
+          <a href="#" id="back" class="btn btn-outline-secondary">Back to cart</a>
+          <button type="submit" id="place" class="btn btn-primary">Place order</button>
+        </div>
+      </form>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

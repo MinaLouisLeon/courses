@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Responsive layouts with the grid</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+<style>
+  /* Only for the demos: make columns visible */
+  .demo > [class*="col"] > div, .demo-box { background: rgba(var(--bs-primary-rgb), 0.08); border: 1px solid rgba(var(--bs-primary-rgb), 0.35); border-radius: 0.375rem; padding: 0.5rem; }
+</style>
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">Responsive layouts with the grid</h1>
+      <p class="small">Current breakpoint:
+      <span class="badge text-bg-dark d-sm-none">xs (under 576px)</span>
+      <span class="badge text-bg-dark d-none d-sm-inline d-md-none">sm (576px+)</span>
+      <span class="badge text-bg-dark d-none d-md-inline d-lg-none">md (768px+)</span>
+      <span class="badge text-bg-dark d-none d-lg-inline d-xl-none">lg (992px+)</span>
+      <span class="badge text-bg-dark d-none d-xl-inline d-xxl-none">xl (1200px+)</span>
+      <span class="badge text-bg-dark d-none d-xxl-inline">xxl (1400px+)</span>
+    </p>
+
+      <h2 class="h5 mt-4">1. Different widths at different breakpoints</h2>
+      <p class="small text-body-secondary">Full width on phones; 8 + 4 from md; 9 + 3 from lg. Mobile first: no prefix means "every width", a prefix means "from this width up".</p>
+      <div class="row g-3 demo">
+        <div class="col-12 col-md-8 col-lg-9"><div>Content: col-12 col-md-8 col-lg-9</div></div>
+        <div class="col-12 col-md-4 col-lg-3"><div>Sidebar: col-12 col-md-4 col-lg-3</div></div>
+      </div>
+
+      <h2 class="h5 mt-5">2. Row columns: decide on the row how many per line</h2>
+      <p class="small text-body-secondary"><code>row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4</code>; every child is a plain <code>.col</code>.</p>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3">
+        <div class="col">
+          <div class="card h-100">
+            <img src="../../images/mouse-400.jpg" class="card-img-top h-auto" alt="Glide M2 wireless mouse" width="400" height="300" loading="lazy" />
+            <div class="card-body">
+              <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Glide M2 wireless mouse</a></h3>
+              <p class="card-text small text-body-secondary">Silent clicks, 18-month battery, works on glass.</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+              <span class="fw-bold">350 EGP</span>
+              <span class="badge text-bg-success">In stock</span>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <img src="../../images/keyboard-400.jpg" class="card-img-top h-auto" alt="KX-80 mechanical keyboard" width="400" height="300" loading="lazy" />
+            <div class="card-body">
+              <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">KX-80 mechanical keyboard</a></h3>
+              <p class="card-text small text-body-secondary">Quiet switches, aluminium frame, USB-C.</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+              <span class="fw-bold">1,450 EGP <del class="text-body-secondary small">1,600 EGP</del></span>
+              <span class="badge text-bg-success">In stock</span>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <img src="../../images/hub-400.jpg" class="card-img-top h-auto" alt="7-in-1 USB-C hub" width="400" height="300" loading="lazy" />
+            <div class="card-body">
+              <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">7-in-1 USB-C hub</a></h3>
+              <p class="card-text small text-body-secondary">HDMI 4K, 3 × USB-A, SD card, 100 W charging.</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+              <span class="fw-bold">900 EGP</span>
+              <span class="badge text-bg-success">In stock</span>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <img src="../../images/lamp-400.jpg" class="card-img-top h-auto" alt="Arc LED desk lamp" width="400" height="300" loading="lazy" />
+            <div class="card-body">
+              <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Arc LED desk lamp</a></h3>
+              <p class="card-text small text-body-secondary">Warm to cool light, USB charging port.</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+              <span class="fw-bold">650 EGP <del class="text-body-secondary small">750 EGP</del></span>
+              <span class="badge text-bg-warning">Only 8 left</span>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <img src="../../images/headphones-400.jpg" class="card-img-top h-auto" alt="Calm H5 noise-cancelling headphones" width="400" height="300" loading="lazy" />
+            <div class="card-body">
+              <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Calm H5 noise-cancelling headphones</a></h3>
+              <p class="card-text small text-body-secondary">Active noise cancelling, 40-hour battery.</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+              <span class="fw-bold">2,300 EGP</span>
+              <span class="badge text-bg-secondary">Sold out</span>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100">
+            <img src="../../images/backpack-400.jpg" class="card-img-top h-auto" alt="Commuter laptop backpack" width="400" height="300" loading="lazy" />
+            <div class="card-body">
+              <h3 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Commuter laptop backpack</a></h3>
+              <p class="card-text small text-body-secondary">Fits 15.6-inch laptops, water-resistant.</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+              <span class="fw-bold">1,100 EGP</span>
+              <span class="badge text-bg-success">In stock</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="h5 mt-5">3. Order and offset</h2>
+      <p class="small text-body-secondary">On phones the summary comes first; from md it moves to the end. The source order stays the same for screen readers.</p>
+      <div class="row g-3 demo">
+        <div class="col-md-8 order-2 order-md-1"><div>Order form (order-2 order-md-1)</div></div>
+        <div class="col-md-4 order-1 order-md-2"><div>Order summary (order-1 order-md-2)</div></div>
+      </div>
+      <div class="row g-3 demo mt-1">
+        <div class="col-md-6 offset-md-3"><div>Centred: col-md-6 offset-md-3</div></div>
+      </div>
+
+      <h2 class="h5 mt-5">4. Auto-sized and nested columns</h2>
+      <div class="row g-3 align-items-center demo">
+        <div class="col-auto"><div>col-auto: as wide as its content</div></div>
+        <div class="col"><div>col: takes the rest</div></div>
+      </div>
+      <div class="row g-3 mt-1 demo">
+        <div class="col-lg-8">
+          <div>
+            Outer col-lg-8, with a nested row:
+            <div class="row g-2 mt-1 demo">
+              <div class="col-sm-6"><div>Nested col-sm-6</div></div>
+              <div class="col-sm-6"><div>Nested col-sm-6</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4"><div>col-lg-4</div></div>
+      </div>
+
+      <h2 class="h5 mt-5">5. Responsive gutters and alignment</h2>
+      <p class="small text-body-secondary"><code>g-2 g-lg-4</code>: tighter gaps on phones. <code>justify-content-lg-between</code> spreads the columns from lg.</p>
+      <div class="row g-2 g-lg-4 justify-content-lg-between demo">
+        <div class="col-6 col-lg-3"><div>col-6 col-lg-3</div></div>
+        <div class="col-6 col-lg-3"><div>col-6 col-lg-3</div></div>
+        <div class="col-6 col-lg-3"><div>col-6 col-lg-3</div></div>
+      </div>
+
+      <h2 class="h5 mt-5">6. Containers</h2>
+      <p class="small text-body-secondary"><code>.container</code> steps between fixed widths; <code>.container-lg</code> is full width until lg; <code>.container-fluid</code> is always full width.</p>
+    </main>
+    <div class="container-lg mb-5"><div class="demo-box">.container-lg: 100% wide below 992px, then fixed widths</div></div>
+  </body>
+</html>

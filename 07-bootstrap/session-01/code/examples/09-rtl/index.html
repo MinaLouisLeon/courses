@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>متجر شوب لايت</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <!-- Right-to-left: dir="rtl" and lang on <html>, and bootstrap.rtl.min.css instead of bootstrap.min.css.
+         Logical classes (ms-, me-, ps-, pe-, text-start, text-end) flip automatically. -->
+    <main class="container py-5">
+      <h1 class="h3">سلة التسوق</h1>
+      <div class="border rounded p-3">
+      <div class="row g-3 align-items-center">
+        <div class="col-auto"><img src="../../images/lamp-400.jpg" class="rounded" width="96" height="96" alt="مصباح مكتب" /></div>
+        <div class="col">
+          <h2 class="h5 mb-1">مصباح مكتب Arc LED</h2>
+          <p class="text-body-secondary mb-0">ثلاث درجات للون الإضاءة</p>
+        </div>
+        <div class="col-auto text-end">
+          <p class="fs-5 fw-semibold mb-1">650 جنيه</p>
+          <button type="button" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash me-1" aria-hidden="true"></i>إزالة</button>
+        </div>
+      </div>
+      </div>
+      <form class="mt-4 row g-3">
+        <div class="col-md-6">
+          <label for="gov" class="form-label">المحافظة</label>
+          <select id="gov" class="form-select"><option>القاهرة</option><option>الغربية</option></select>
+        </div>
+        <div class="col-md-6">
+          <label for="phone" class="form-label">رقم الموبايل</label>
+          <!-- Phone numbers stay left-to-right inside right-to-left text -->
+          <input id="phone" type="tel" class="form-control" dir="ltr" placeholder="010 1234 5678" />
+        </div>
+        <div class="col-12"><button type="submit" class="btn btn-primary">متابعة الشراء</button></div>
+      </form>
+    </main>
+  </body>
+</html>

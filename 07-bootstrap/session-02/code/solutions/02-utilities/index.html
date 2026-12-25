@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 02: an order summary with utilities only</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5" style="max-width: 32rem;">
+      <h1 class="h3">Order summary</h1>
+      <section id="summary" class="border rounded-3 shadow-sm p-4 bg-body-tertiary" aria-labelledby="summary-title">
+        <h2 id="summary-title" class="h6 text-uppercase text-body-secondary mb-3">2 items</h2>
+        <div id="line-1" class="d-flex align-items-center gap-3 mb-3">
+          <img src="../../images/lamp-400.jpg" class="rounded object-fit-cover flex-shrink-0" alt="" width="400" height="300" style="width: 4rem; height: 4rem;" />
+          <div id="line-1-text" class="flex-grow-1">
+            <p class="mb-0 fw-semibold">Arc LED desk lamp</p>
+            <p class="mb-0 small text-body-secondary">Qty 1</p>
+          </div>
+          <p class="mb-0 fw-semibold">650 EGP</p>
+        </div>
+        <div id="line-2" class="d-flex align-items-center gap-3 mb-3">
+          <img src="../../images/mouse-400.jpg" class="rounded object-fit-cover flex-shrink-0" alt="" width="400" height="300" style="width: 4rem; height: 4rem;" />
+          <div id="line-2-text" class="flex-grow-1">
+            <p class="mb-0 fw-semibold">Glide M2 wireless mouse</p>
+            <p class="mb-0 small text-body-secondary">Qty 1</p>
+          </div>
+          <p class="mb-0 fw-semibold">350 EGP</p>
+        </div>
+        <hr />
+        <div id="delivery" class="d-flex justify-content-between mb-2"><span>Delivery</span><span class="text-success fw-semibold">Free</span></div>
+        <div id="total" class="d-flex justify-content-between fs-5 fw-bold mb-3"><span>Total</span><span>1,000 EGP</span></div>
+        <button type="button" id="checkout" class="btn btn-primary w-100"><i class="bi bi-lock-fill me-2" aria-hidden="true"></i>Checkout</button>
+        <p id="secure" class="small text-body-secondary text-center mt-2 mb-0"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Secure checkout</p>
+      </section>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

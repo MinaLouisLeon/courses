@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 03: a product grid of cards</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">All products</h1>
+    <div id="grid">
+      <article class="product" data-id="mouse">
+        <img src="../../images/mouse-400.jpg" alt="Glide M2 wireless mouse" width="400" height="300" />
+        <h2><a href="#">Glide M2 wireless mouse</a></h2>
+        <p>Silent clicks, 18-month battery, works on glass.</p>
+        <p class="price">350 EGP</p>
+      </article>
+      <article class="product" data-id="keyboard">
+        <img src="../../images/keyboard-400.jpg" alt="KX-80 mechanical keyboard" width="400" height="300" />
+        <h2><a href="#">KX-80 mechanical keyboard</a></h2>
+        <p>Quiet switches, aluminium frame, USB-C.</p>
+        <p class="price">1,450 EGP <del>1,600 EGP</del></p>
+      </article>
+      <article class="product" data-id="hub">
+        <img src="../../images/hub-400.jpg" alt="7-in-1 USB-C hub" width="400" height="300" />
+        <h2><a href="#">7-in-1 USB-C hub</a></h2>
+        <p>HDMI 4K, 3 × USB-A, SD card, 100 W charging.</p>
+        <p class="price">900 EGP</p>
+      </article>
+      <article class="product" data-id="lamp">
+        <img src="../../images/lamp-400.jpg" alt="Arc LED desk lamp" width="400" height="300" />
+        <h2><a href="#">Arc LED desk lamp</a></h2>
+        <p>Warm to cool light, USB charging port.</p>
+        <p class="price">650 EGP <del>750 EGP</del></p>
+      </article>
+      <article class="product" data-id="headphones">
+        <img src="../../images/headphones-400.jpg" alt="Calm H5 noise-cancelling headphones" width="400" height="300" />
+        <h2><a href="#">Calm H5 noise-cancelling headphones</a></h2>
+        <p>Active noise cancelling, 40-hour battery.</p>
+        <p class="price">2,300 EGP</p>
+      </article>
+      <article class="product" data-id="backpack">
+        <img src="../../images/backpack-400.jpg" alt="Commuter laptop backpack" width="400" height="300" />
+        <h2><a href="#">Commuter laptop backpack</a></h2>
+        <p>Fits 15.6-inch laptops, water-resistant.</p>
+        <p class="price">1,100 EGP</p>
+      </article>
+    </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

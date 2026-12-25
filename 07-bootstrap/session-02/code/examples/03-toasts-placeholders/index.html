@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toasts and placeholders</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">Toasts and placeholders</h1>
+      <button type="button" class="btn btn-primary" id="add"><i class="bi bi-cart-plus" aria-hidden="true"></i> Add to cart</button>
+
+      <h2 class="h5 mt-5">Placeholders while content loads</h2>
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-4">
+          <!-- aria-hidden: the placeholder means nothing to a screen reader; announce "Loading" elsewhere -->
+          <div class="card" aria-hidden="true">
+            <div class="ratio ratio-1x1 bg-body-secondary"></div>
+            <div class="card-body">
+              <p class="card-title h5 placeholder-glow"><span class="placeholder col-8"></span></p>
+              <p class="card-text placeholder-glow">
+                <span class="placeholder col-7"></span>
+                <span class="placeholder col-4"></span>
+                <span class="placeholder col-6"></span>
+              </p>
+              <span class="btn btn-primary disabled placeholder col-5"></span>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-4">
+          <div class="card">
+            <img src="../../images/lamp-400.jpg" class="card-img-top" alt="" width="400" height="300" />
+            <div class="card-body">
+              <h3 class="card-title h5">Arc LED desk lamp</h3>
+              <p class="card-text">Warm to cool light, USB charging port.</p>
+              <a href="#" class="btn btn-primary">View</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Toasts live in a fixed container in a corner of the screen -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="added" class="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast-header">
+          <i class="bi bi-check-circle-fill text-success me-2" aria-hidden="true"></i>
+          <strong class="me-auto">ShopLite</strong>
+          <small>just now</small>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">Added Arc LED desk lamp to your cart. <a href="#">View cart</a></div>
+      </div>
+    </div>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      // Toasts need one line of JavaScript to show (there's no data attribute that opens them)
+      const toast = bootstrap.Toast.getOrCreateInstance(document.getElementById("added"), { delay: 4000 });
+      document.getElementById("add").addEventListener("click", () => toast.show());
+    </script>
+  </body>
+</html>

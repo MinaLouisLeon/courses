@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offcanvas</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">Offcanvas</h1>
+      <p>Below 992px the filters are a drawer (<code>offcanvas-lg</code>); from 992px they're a normal sidebar.</p>
+      <button class="btn btn-outline-secondary d-lg-none mb-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#filters" aria-controls="filters"><i class="bi bi-funnel" aria-hidden="true"></i> Filters</button>
+      <div class="row g-4">
+        <div class="col-lg-3">
+          <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filters" aria-labelledby="filters-title">
+            <div class="offcanvas-header">
+              <h2 class="offcanvas-title h5" id="filters-title">Filters</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filters" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body flex-column">
+              <h2 class="h6 d-none d-lg-block">Filters</h2>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="f-stock" /><label class="form-check-label" for="f-stock">In stock only</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="f-sale" /><label class="form-check-label" for="f-sale">On sale</label></div>
+              <label for="f-max" class="form-label mt-3">Maximum price</label>
+              <input type="range" class="form-range" id="f-max" min="300" max="2500" step="100" />
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-9"><div class="p-5 border rounded text-center text-body-secondary">Products</div></div>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

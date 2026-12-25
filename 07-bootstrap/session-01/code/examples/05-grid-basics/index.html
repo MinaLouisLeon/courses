@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grid basics</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">The grid: containers → rows → columns</h1>
+      <p>Twelve columns per row. Resize the window: the columns stack on narrow screens.</p>
+      <div class="row g-3 mb-4">
+        <div class="col"><div class="p-3 border bg-body-tertiary">.col</div></div>
+        <div class="col"><div class="p-3 border bg-body-tertiary">.col</div></div>
+        <div class="col"><div class="p-3 border bg-body-tertiary">.col</div></div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-8"><div class="p-3 border bg-body-tertiary">.col-8</div></div>
+        <div class="col-4"><div class="p-3 border bg-body-tertiary">.col-4</div></div>
+      </div>
+      <!-- Stacked on phones, side by side from md (768px) -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="p-3 border bg-body-tertiary">.col-md-4</div></div>
+        <div class="col-md-4"><div class="p-3 border bg-body-tertiary">.col-md-4</div></div>
+        <div class="col-md-4"><div class="p-3 border bg-body-tertiary">.col-md-4</div></div>
+      </div>
+      <!-- Different widths at different sizes -->
+      <div class="row g-3">
+        <div class="col-12 col-lg-8"><div class="p-3 border bg-body-tertiary">.col-12 .col-lg-8 (main content)</div></div>
+        <div class="col-12 col-lg-4"><div class="p-3 border bg-body-tertiary">.col-12 .col-lg-4 (sidebar)</div></div>
+      </div>
+    </main>
+  </body>
+</html>

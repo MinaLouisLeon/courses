@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mobile-first: a product page</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <header class="border-bottom">
+      <div class="container d-flex align-items-center py-2 gap-2">
+        <a class="fw-bold text-body text-decoration-none me-auto" href="#">ShopLite</a>
+        <!-- The full search box from md; an icon button below md -->
+        <form class="d-none d-md-flex gap-2" role="search"><input class="form-control" type="search" aria-label="Search products" placeholder="Search" /><button class="btn btn-outline-secondary" type="submit">Search</button></form>
+        <button type="button" class="btn btn-outline-secondary d-md-none" aria-label="Search"><i class="bi bi-search" aria-hidden="true"></i></button>
+        <a href="#" class="btn btn-dark"><i class="bi bi-cart" aria-hidden="true"></i><span class="d-none d-sm-inline"> Cart</span><span class="visually-hidden d-sm-none">Cart</span></a>
+      </div>
+    </header>
+
+    <!-- pb-5 pb-md-0: room for the fixed buy bar on phones -->
+    <main class="container py-4 pb-5 pb-md-4">
+      <p class="small">Current breakpoint:
+      <span class="badge text-bg-dark d-sm-none">xs (under 576px)</span>
+      <span class="badge text-bg-dark d-none d-sm-inline d-md-none">sm (576px+)</span>
+      <span class="badge text-bg-dark d-none d-md-inline d-lg-none">md (768px+)</span>
+      <span class="badge text-bg-dark d-none d-lg-inline d-xl-none">lg (992px+)</span>
+      <span class="badge text-bg-dark d-none d-xl-inline d-xxl-none">xl (1200px+)</span>
+      <span class="badge text-bg-dark d-none d-xxl-inline">xxl (1400px+)</span>
+    </p>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-7">
+          <img src="../../images/keyboard-800.jpg" class="img-fluid rounded-3" alt="KX-80 mechanical keyboard" width="800" height="600" />
+        </div>
+        <div class="col-md-6 col-lg-5">
+          <!-- sticky-md-top: the buy box stays in view from md, scrolls normally on phones -->
+          <div class="sticky-md-top" style="top: 1rem">
+            <p class="text-body-secondary small mb-1">Keyboards and mice</p>
+            <h1 class="fs-2">KX-80 mechanical keyboard</h1>
+            <p class="fs-4 fw-bold">1,450 EGP <del class="fs-6 fw-normal text-body-secondary">1,600 EGP</del></p>
+            <p>A compact 80% mechanical keyboard with quiet tactile switches, an aluminium frame and an Arabic/English keycap layout.</p>
+            <!-- Full-width buttons on phones, normal from md -->
+            <div class="d-none d-md-flex gap-2 mb-4">
+              <button type="button" class="btn btn-primary btn-lg">Add to cart</button>
+              <button type="button" class="btn btn-outline-secondary btn-lg" aria-label="Add to wishlist"><i class="bi bi-heart" aria-hidden="true"></i></button>
+            </div>
+            <h2 class="h5">Specifications</h2>
+            <!-- A table from md; a compact list on phones -->
+            <table class="table table-sm d-none d-md-table">
+              <caption class="visually-hidden">Specifications</caption>
+              <tbody>
+              <tr><th scope="row" class="fw-normal text-body-secondary">Layout</th><td>80% (tenkeyless), Arabic/English</td></tr>
+              <tr><th scope="row" class="fw-normal text-body-secondary">Switches</th><td>Quiet tactile, hot-swappable</td></tr>
+              <tr><th scope="row" class="fw-normal text-body-secondary">Connection</th><td>USB-C cable, Bluetooth 5.1</td></tr>
+              <tr><th scope="row" class="fw-normal text-body-secondary">Backlight</th><td>White, 5 levels</td></tr>
+              <tr><th scope="row" class="fw-normal text-body-secondary">Warranty</th><td>2 years</td></tr>
+              </tbody>
+            </table>
+            <dl class="row small d-md-none">
+            <dt class="col-5 fw-normal text-body-secondary">Layout</dt><dd class="col-7">80% (tenkeyless), Arabic/English</dd>
+            <dt class="col-5 fw-normal text-body-secondary">Switches</dt><dd class="col-7">Quiet tactile, hot-swappable</dd>
+            <dt class="col-5 fw-normal text-body-secondary">Connection</dt><dd class="col-7">USB-C cable, Bluetooth 5.1</dd>
+            <dt class="col-5 fw-normal text-body-secondary">Backlight</dt><dd class="col-7">White, 5 levels</dd>
+            <dt class="col-5 fw-normal text-body-secondary">Warranty</dt><dd class="col-7">2 years</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-md-start text-body-secondary small mt-4 d-print-none">Centred on phones, aligned left from md. Hidden when printed (d-print-none).</p>
+    </main>
+
+    <!-- A buy bar fixed to the bottom on phones only -->
+    <div class="fixed-bottom d-md-none bg-body border-top p-2 d-flex align-items-center gap-2 d-print-none">
+      <span class="fw-bold">1,450 EGP</span>
+      <button type="button" class="btn btn-primary flex-grow-1">Add to cart</button>
+    </div>
+  </body>
+</html>

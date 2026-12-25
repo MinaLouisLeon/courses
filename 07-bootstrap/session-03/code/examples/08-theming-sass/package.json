@@ -1,0 +1,15 @@
+{
+  "name": "bootstrap-sass-theme",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:css": "sass --load-path=node_modules --quiet-deps --style=compressed scss/shoplite.scss css/shoplite.css",
+    "watch:css": "sass --load-path=node_modules --quiet-deps --watch scss/shoplite.scss css/shoplite.css"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.9"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

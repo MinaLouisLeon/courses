@@ -1,0 +1,25 @@
+<!-- ShopLite's navbar, to adapt and paste into every page in place of the milestone 2 header.
+     Then delete src/menu.ts (and js/menu.js, and its <script> tag): Bootstrap's collapse replaces it.
+     TODO: mark the current page (.active and aria-current="page") on each page. -->
+<a href="#main" class="visually-hidden-focusable position-absolute top-0 start-0 z-3 m-2 p-2 bg-body rounded">Skip to main content</a>
+<header>
+  <nav class="navbar navbar-expand-lg bg-dark sticky-top" data-bs-theme="dark" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="images/logo.svg" alt="ShopLite home" width="140" height="34" /></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <!-- TODO: the search form (keep id="site-search" and name="q": products.ts uses them) -->
+        <!-- TODO: a Theme dropdown with Light, Dark and Auto buttons (data-theme-choice="light|dark|auto") -->
+        <!-- TODO: Sign in, and the Cart button with a <span class="cart-count"> badge (update app.ts's selector) -->
+      </div>
+    </div>
+  </nav>
+</header>

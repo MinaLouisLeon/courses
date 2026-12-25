@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Containers and breakpoints</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+  </head>
+  <body>
+    <header class="bg-dark text-white py-3 mb-4">
+      <div class="container d-flex justify-content-between align-items-center">
+        <h1 class="h4 mb-0">Containers and breakpoints</h1>
+        <!-- Only one of these badges is visible at a time: resize the window to watch it change -->
+        <p class="mb-0" aria-live="polite">
+          Breakpoint:
+          <span class="badge text-bg-light d-inline d-sm-none">xs &lt;576px</span>
+          <span class="badge text-bg-light d-none d-sm-inline d-md-none">sm ≥576px</span>
+          <span class="badge text-bg-light d-none d-md-inline d-lg-none">md ≥768px</span>
+          <span class="badge text-bg-light d-none d-lg-inline d-xl-none">lg ≥992px</span>
+          <span class="badge text-bg-light d-none d-xl-inline d-xxl-none">xl ≥1200px</span>
+          <span class="badge text-bg-light d-none d-xxl-inline">xxl ≥1400px</span>
+        </p>
+      </div>
+    </header>
+    <main>
+      <div class="container bg-primary-subtle border border-primary-subtle p-3 mb-3">
+        <code>.container</code>: a fixed max-width at each breakpoint (540, 720, 960, 1140, 1320px), centred
+      </div>
+      <div class="container-fluid bg-success-subtle border border-success-subtle p-3 mb-3">
+        <code>.container-fluid</code>: always 100% wide
+      </div>
+      <div class="container-md bg-warning-subtle border border-warning-subtle p-3 mb-3">
+        <code>.container-md</code>: 100% wide until md, then behaves like <code>.container</code>
+      </div>
+      <div class="container">
+        <table class="table table-sm caption-top">
+          <caption>Bootstrap's six breakpoints (mobile-first: each applies from its width upwards)</caption>
+          <thead>
+            <tr><th scope="col">Name</th><th scope="col">Class infix</th><th scope="col">From</th><th scope="col">.container max-width</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Extra small</td><td><em>none</em></td><td>0</td><td>100%</td></tr>
+            <tr><td>Small</td><td><code>-sm-</code></td><td>576px</td><td>540px</td></tr>
+            <tr><td>Medium</td><td><code>-md-</code></td><td>768px</td><td>720px</td></tr>
+            <tr><td>Large</td><td><code>-lg-</code></td><td>992px</td><td>960px</td></tr>
+            <tr><td>Extra large</td><td><code>-xl-</code></td><td>1200px</td><td>1140px</td></tr>
+            <tr><td>Extra extra large</td><td><code>-xxl-</code></td><td>1400px</td><td>1320px</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

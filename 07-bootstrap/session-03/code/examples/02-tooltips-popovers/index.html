@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tooltips, popovers and dropdowns</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">Tooltips, popovers and dropdowns</h1>
+
+      <h2 class="h5">Tooltips (must be switched on with JavaScript)</h2>
+      <p class="d-flex flex-wrap gap-2 align-items-center">
+        <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" data-bs-title="Add to wishlist" aria-label="Add to wishlist"><i class="bi bi-heart" aria-hidden="true"></i></button>
+        <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Compare up to 3 products">Compare</button>
+        Delivery fee
+        <button type="button" class="btn btn-link p-0" data-bs-toggle="tooltip" data-bs-title="60 EGP in Cairo, Giza and Alexandria; 85 EGP elsewhere" aria-label="About the delivery fee"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+        <!-- A disabled button gets no mouse events: put the tooltip on a focusable wrapper -->
+        <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Sold out: back on 5 December">
+          <button class="btn btn-primary" type="button" disabled>Add to cart</button>
+        </span>
+      </p>
+
+      <h2 class="h5 mt-4">Popovers (also switched on with JavaScript)</h2>
+      <p class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-outline-primary" data-bs-toggle="popover" data-bs-title="Cash on delivery" data-bs-content="Pay in cash when your order arrives, for orders up to 5,000 EGP.">How does cash on delivery work?</button>
+        <!-- trigger: focus closes it when the user clicks anywhere else -->
+        <!-- [html-validate-disable-next prefer-native-element -- Bootstrap's docs use <a tabindex="0"> here: Safari doesn't focus a clicked <button>] -->
+        <a tabindex="0" class="btn btn-outline-secondary" role="button" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-placement="right" data-bs-title="Returns" data-bs-content="14 days, in the original packaging.">Returns policy</a>
+      </p>
+
+      <h2 class="h5 mt-4">Dropdowns (work from data attributes; Popper positions them)</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <div class="dropdown">
+          <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Sort: Featured</button>
+          <ul class="dropdown-menu">
+            <li><button class="dropdown-item active" type="button" aria-current="true">Featured</button></li>
+            <li><button class="dropdown-item" type="button">Price: low to high</button></li>
+            <li><button class="dropdown-item" type="button">Price: high to low</button></li>
+          </ul>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary">Add to cart</button>
+          <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden">More options</span></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button">Buy now</button></li>
+            <li><button class="dropdown-item" type="button">Add to wishlist</button></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      // Tooltips and popovers are opt-in, for performance: create them for every element that asks
+      for (const el of document.querySelectorAll('[data-bs-toggle="tooltip"]')) bootstrap.Tooltip.getOrCreateInstance(el);
+      for (const el of document.querySelectorAll('[data-bs-toggle="popover"]')) bootstrap.Popover.getOrCreateInstance(el);
+    </script>
+  </body>
+</html>

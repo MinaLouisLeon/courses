@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootstrap 4 markup with Bootstrap 5</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">Bootstrap 4 classes loaded with Bootstrap 5</h1>
+      <p>This form uses Bootstrap 4 class names. With Bootstrap 5's CSS, the parts marked ✗ lose their styling.</p>
+      <form>
+        <!-- ✗ .form-group no longer exists: there's no space below the field. v5: .mb-3 -->
+        <div class="form-group">
+          <label for="v4-name">Name</label>
+          <input type="text" class="form-control" id="v4-name" />
+        </div>
+        <!-- ✗ .custom-select is gone: the select looks like the browser's default. v5: .form-select -->
+        <div class="form-group">
+          <label for="v4-gov">Governorate</label>
+          <select class="custom-select" id="v4-gov"><option>Cairo</option></select>
+        </div>
+        <!-- ✗ .ml-2 (margin-left) is gone. v5: .ms-2 (margin-start, which also works right-to-left) -->
+        <button type="submit" class="btn btn-primary">Save</button><button type="reset" class="btn btn-secondary ml-2">Clear</button>
+        <!-- ✗ data-toggle (v4) does nothing. v5: data-bs-toggle -->
+        <button type="button" class="btn btn-link" data-toggle="collapse" data-target="#v4-more">More (v4 attribute: nothing happens)</button>
+        <button type="button" class="btn btn-link" data-bs-toggle="collapse" data-bs-target="#v4-more">More (v5 attribute)</button>
+        <div class="collapse" id="v4-more"><p class="mt-2">Opened.</p></div>
+      </form>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

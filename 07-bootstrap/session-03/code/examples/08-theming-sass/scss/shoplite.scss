@@ -1,0 +1,41 @@
+// ShopLite's Bootstrap theme, compiled with Sass.   npm install   then   npm run build:css
+// "with (...)" sets Bootstrap's !default variables before it generates its CSS.
+@use "bootstrap/scss/bootstrap" with (
+  // 1. Colours. Every component, utility and variant is generated from these.
+  $primary: #ff6b3d,
+  $theme-colors: (
+    "primary": #ff6b3d,
+    "secondary": #5b6170,
+    "success": #198754,
+    "info": #0dcaf0,
+    "warning": #ffc107,
+    "danger": #dc3545,
+    "light": #f8f9fa,
+    "dark": #14162b,
+    "brand": #1fae9e        // a new colour: .btn-brand, .text-bg-brand, .bg-brand, .border-brand… appear
+  ),
+  // Bootstrap picks black or white text for each colour to reach this contrast ratio (WCAG AA)
+  $min-contrast-ratio: 4.5,
+
+  // 2. Shape and type
+  $border-radius: 0.75rem,
+  $border-radius-lg: 1rem,
+  $font-family-sans-serif: (system-ui, "Segoe UI", Roboto, sans-serif),
+  $headings-font-weight: 700,
+
+  // 3. Options
+  $enable-shadows: true,
+  $enable-negative-margins: true,
+
+  // 4. The utility API: add a utility of your own (responsive: also .cursor-md-pointer…)
+  $utilities: (
+    "cursor": (property: cursor, class: cursor, responsive: true, values: auto pointer)
+  )
+);
+
+// 5. Your own components, using Bootstrap's CSS variables so they follow dark mode
+.price-tag {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--bs-emphasis-color);
+}

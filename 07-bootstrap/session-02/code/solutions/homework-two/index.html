@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products · ShopLite</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <header id="site-header" class="bg-dark py-3">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a href="#" id="brand" class="text-white fw-bold fs-4 text-decoration-none"><i class="bi bi-bag-heart-fill text-warning me-2" aria-hidden="true"></i>ShopLite</a>
+        <a href="#" id="cart-link" class="btn btn-outline-light position-relative">
+          <i class="bi bi-cart" aria-hidden="true"></i> Cart
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-danger">2<span class="visually-hidden"> items</span></span>
+        </a>
+      </div>
+    </header>
+    <main class="container py-5">
+      <h1 class="h2">Products</h1>
+      <p id="result-count" class="text-body-secondary">Showing 6 products</p>
+      <div class="row g-4">
+        <aside id="filters" class="col-lg-3">
+          <h2 class="h6 text-uppercase text-body-secondary">Categories</h2>
+          <ul id="category-list" class="list-group">
+            <li class="list-group-item d-flex justify-content-between align-items-center active" aria-current="true"><a href="#" class="stretched-link text-reset text-decoration-none">All products</a> <span class="badge text-bg-light rounded-pill">6</span></li>
+            <li class="list-group-item d-flex justify-content-between align-items-center"><a href="#" class="stretched-link text-reset text-decoration-none">Keyboards and mice</a> <span class="badge text-bg-primary rounded-pill">2</span></li>
+            <li class="list-group-item d-flex justify-content-between align-items-center"><a href="#" class="stretched-link text-reset text-decoration-none">Accessories</a> <span class="badge text-bg-primary rounded-pill">2</span></li>
+            <li class="list-group-item d-flex justify-content-between align-items-center"><a href="#" class="stretched-link text-reset text-decoration-none">Audio</a> <span class="badge text-bg-primary rounded-pill">1</span></li>
+            <li class="list-group-item d-flex justify-content-between align-items-center"><a href="#" class="stretched-link text-reset text-decoration-none">Bags</a> <span class="badge text-bg-primary rounded-pill">1</span></li>
+          </ul>
+        </aside>
+        <div class="col-lg-9">
+          <section id="products" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4" aria-labelledby="result-count">
+          <div class="col">
+            <article class="product card h-100" data-id="mouse">
+              <div class="ratio ratio-1x1"><img src="../../images/mouse-400.jpg" class="card-img-top object-fit-cover" alt="Glide M2 wireless mouse" width="400" height="300" /></div>
+              <div class="card-body">
+                <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Glide M2 wireless mouse</a></h2>
+                <p class="card-text small text-body-secondary">Silent clicks, 18-month battery, works on glass.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <p class="price mb-0 fw-bold">350 EGP</p>
+                <span class="badge text-bg-success">In stock</span>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="product card h-100" data-id="keyboard">
+              <div class="ratio ratio-1x1"><img src="../../images/keyboard-400.jpg" class="card-img-top object-fit-cover" alt="KX-80 mechanical keyboard" width="400" height="300" /></div>
+              <span class="badge text-bg-danger position-absolute top-0 start-0 m-2">Sale</span>
+              <div class="card-body">
+                <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">KX-80 mechanical keyboard</a></h2>
+                <p class="card-text small text-body-secondary">Quiet switches, aluminium frame, USB-C.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <p class="price mb-0 fw-bold">1,450 EGP <del class="small text-body-secondary fw-normal">1,600 EGP</del></p>
+                <span class="badge text-bg-success">In stock</span>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="product card h-100" data-id="hub">
+              <div class="ratio ratio-1x1"><img src="../../images/hub-400.jpg" class="card-img-top object-fit-cover" alt="7-in-1 USB-C hub" width="400" height="300" /></div>
+              <div class="card-body">
+                <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">7-in-1 USB-C hub</a></h2>
+                <p class="card-text small text-body-secondary">HDMI 4K, 3 × USB-A, SD card, 100 W charging.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <p class="price mb-0 fw-bold">900 EGP</p>
+                <span class="badge text-bg-success">In stock</span>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="product card h-100" data-id="lamp">
+              <div class="ratio ratio-1x1"><img src="../../images/lamp-400.jpg" class="card-img-top object-fit-cover" alt="Arc LED desk lamp" width="400" height="300" /></div>
+              <span class="badge text-bg-danger position-absolute top-0 start-0 m-2">Sale</span>
+              <div class="card-body">
+                <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Arc LED desk lamp</a></h2>
+                <p class="card-text small text-body-secondary">Warm to cool light, USB charging port.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <p class="price mb-0 fw-bold">650 EGP <del class="small text-body-secondary fw-normal">750 EGP</del></p>
+                <span class="badge text-bg-warning">Only 8 left</span>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="product card h-100" data-id="headphones">
+              <div class="ratio ratio-1x1"><img src="../../images/headphones-400.jpg" class="card-img-top object-fit-cover" alt="Calm H5 noise-cancelling headphones" width="400" height="300" /></div>
+              <div class="card-body">
+                <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Calm H5 noise-cancelling headphones</a></h2>
+                <p class="card-text small text-body-secondary">Active noise cancelling, 40-hour battery.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <p class="price mb-0 fw-bold">2,300 EGP</p>
+                <span class="badge text-bg-secondary">Sold out</span>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="product card h-100" data-id="backpack">
+              <div class="ratio ratio-1x1"><img src="../../images/backpack-400.jpg" class="card-img-top object-fit-cover" alt="Commuter laptop backpack" width="400" height="300" /></div>
+              <div class="card-body">
+                <h2 class="card-title h6"><a href="#" class="stretched-link text-body text-decoration-none">Commuter laptop backpack</a></h2>
+                <p class="card-text small text-body-secondary">Fits 15.6-inch laptops, water-resistant.</p>
+              </div>
+              <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+                <p class="price mb-0 fw-bold">1,100 EGP</p>
+                <span class="badge text-bg-success">In stock</span>
+              </div>
+            </article>
+          </div>
+          </section>
+          <nav id="pages" class="mt-5" aria-label="Product pages">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled"><span class="page-link">Previous</span></li>
+              <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

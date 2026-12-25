@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Colour modes</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">Colour modes</h1>
+      <p>Bootstrap 5.3 has a light and a dark mode, switched with <code>data-bs-theme</code> on any element.</p>
+      <div class="btn-group mb-4" role="group" aria-label="Colour mode">
+        <button type="button" class="btn btn-outline-secondary" data-mode="light"><i class="bi bi-sun" aria-hidden="true"></i> Light</button>
+        <button type="button" class="btn btn-outline-secondary" data-mode="dark"><i class="bi bi-moon-stars" aria-hidden="true"></i> Dark</button>
+        <button type="button" class="btn btn-outline-secondary" data-mode="auto"><i class="bi bi-circle-half" aria-hidden="true"></i> Auto</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h2 class="h5 card-title">Follows the page</h2>
+              <p class="card-text text-body-secondary">This card uses the page's mode.</p>
+              <span class="badge text-bg-primary">Primary</span>
+              <span class="badge text-bg-success">Success</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <!-- data-bs-theme on one element: this card is always dark -->
+          <div class="card h-100" data-bs-theme="dark">
+            <div class="card-body">
+              <h2 class="h5 card-title">Always dark</h2>
+              <p class="card-text text-body-secondary">data-bs-theme="dark" on the card itself.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      // Saves the choice, and "auto" follows the operating system's setting (prefers-color-scheme)
+      const media = matchMedia("(prefers-color-scheme: dark)");
+      const apply = (mode) => {
+        const theme = mode === "auto" ? (media.matches ? "dark" : "light") : mode;
+        document.documentElement.setAttribute("data-bs-theme", theme);
+        for (const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+      };
+      let mode = localStorage.getItem("mode") ?? "auto";
+      apply(mode);
+      media.addEventListener("change", () => apply(mode));
+      for (const button of document.querySelectorAll("[data-mode]")) {
+        button.addEventListener("click", () => {
+          mode = button.dataset.mode;
+          localStorage.setItem("mode", mode);
+          apply(mode);
+        });
+      }
+    </script>
+  </body>
+</html>

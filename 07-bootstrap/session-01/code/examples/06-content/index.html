@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content: images, tables and figures</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3 mb-4">Content</h1>
+      <div class="row g-4 align-items-start">
+        <div class="col-md-5">
+          <!-- img-fluid: max-width 100% and height auto, so the image shrinks with its column -->
+          <figure class="figure">
+            <img src="../../images/lamp-800.jpg" class="figure-img img-fluid rounded" alt="Arc LED desk lamp" width="800" height="600" />
+            <figcaption class="figure-caption">Arc LED desk lamp</figcaption>
+          </figure>
+          <img src="../../images/mouse-400.jpg" class="img-thumbnail" alt="Glide M2 wireless mouse" width="120" height="120" />
+        </div>
+        <div class="col-md-7">
+          <h2 class="h4">Specifications</h2>
+          <table class="table table-striped table-hover align-middle">
+            <caption>Arc LED desk lamp</caption>
+            <tbody>
+              <tr><th scope="row">Power</th><td>8 W</td></tr>
+              <tr><th scope="row">Colour temperatures</th><td>3 (warm, neutral, cool)</td></tr>
+              <tr><th scope="row">Cable</th><td>1.5 m, USB-C</td></tr>
+            </tbody>
+          </table>
+          <h2 class="h4">Orders</h2>
+          <!-- A wide table scrolls sideways inside .table-responsive instead of breaking the page -->
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm">
+              <thead class="table-light">
+                <tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Governorate</th><th scope="col">Items</th><th scope="col">Total</th><th scope="col">Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>SL-1001</td><td>2026-11-02</td><td>Cairo</td><td>2</td><td>1,650 EGP</td><td><span class="badge text-bg-success">Delivered</span></td></tr>
+                <tr class="table-warning"><td>SL-1002</td><td>2026-11-05</td><td>Gharbia</td><td>1</td><td>435 EGP</td><td><span class="badge text-bg-warning">Packed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

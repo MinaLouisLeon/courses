@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 01: a modal, a tooltip and a popover</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <div class="row g-4">
+        <div class="col-md-5"><img src="../../images/lamp-800.jpg" class="img-fluid rounded" alt="Arc LED desk lamp" width="800" height="600" /></div>
+        <div class="col-md-7">
+          <h1 class="h2">Arc LED desk lamp</h1>
+          <p class="fs-3 fw-bold">650 EGP</p>
+          <p>
+            Delivery from 60 EGP
+            <!-- 1. Make this button show a tooltip: "Free on orders from 1,000 EGP" -->
+            <button type="button" id="delivery-tip" class="btn btn-link p-0" aria-label="About delivery"><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+          </p>
+          <!-- 2. Make this button show a popover titled "Cash on delivery" with the text "Available for orders up to 5,000 EGP." -->
+          <button type="button" id="cod-pop" class="btn btn-outline-secondary btn-sm">Cash on delivery?</button>
+          <!-- 3. Make this button open the #returns modal -->
+          <button type="button" id="open-returns" class="btn btn-link btn-sm">Returns policy</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 4. Turn this into an accessible Bootstrap modal (see README.md) -->
+    <div id="returns">
+      <h2 id="returns-title">Returns policy</h2>
+      <p>Return any product within 14 days, in its original packaging. We collect it for free.</p>
+      <button type="button" id="close-returns">Close</button>
+    </div>
+    <script src="../../vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script>
+      // 5. Tooltips and popovers don't work until you create them. Write the two lines here.
+
+    </script>
+    <script src="../../check/check-lib.js"></script>
+    <script src="check.js"></script>
+  </body>
+</html>

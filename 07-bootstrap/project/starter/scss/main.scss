@@ -1,0 +1,19 @@
+// ShopLite styles, milestone 5: Bootstrap compiled with ShopLite's theme.
+// Build: npm run build:css  →  css/styles.css
+// Move milestone 2's design decisions (scss/abstracts/_tokens.scss) into Bootstrap's variables, then delete the old
+// partials that Bootstrap replaces. Check every colour pair for 4.5:1 contrast, in light and dark mode.
+@use "bootstrap/scss/bootstrap" with (
+  // TODO 1. Colours: ShopLite's orange (#ff6b3d) as $primary. White text on it fails 4.5:1:
+  //         which Bootstrap variable makes buttons pick dark text instead?
+  $primary: #0d6efd,
+
+  // TODO 2. Text and links: $body-color, and a $link-color dark enough for 4.5:1 on white
+  //         (milestone 2's "accent-text" token). Then the -dark versions for dark mode.
+
+  // TODO 3. Focus: milestone 2's teal focus ring ($focus-ring-color, $input-focus-border-color)
+
+  // TODO 4. Shape and type: $border-radius (and -sm, -lg), $font-family-sans-serif, $headings-font-weight
+
+  $enable-reduced-motion: true
+);
+@use "shoplite";

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bootstrap 3 and 4 components with Bootstrap 5</title>
+    <link rel="stylesheet" href="../../vendor/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" href="../../vendor/bootstrap-icons/bootstrap-icons.min.css" />
+  </head>
+  <body>
+    <main class="container py-5">
+      <h1 class="h3">Old component markup, loaded with Bootstrap 5</h1>
+      <p>Each ✗ shows a class from Bootstrap 3 or 4 that Bootstrap 5 removed.</p>
+      <h2 class="h5">✗ .badge-primary and .badge-pill (v4) → .text-bg-primary .rounded-pill</h2>
+      <p><span class="badge badge-primary badge-pill">Sale</span> (v4: no colour)
+         <span class="badge text-bg-primary rounded-pill">Sale</span> (v5)</p>
+      <h2 class="h5">✗ .jumbotron (v4) → utilities</h2>
+      <div class="jumbotron"><p class="mb-0">A v4 jumbotron: no background, no padding.</p></div>
+      <div class="p-5 mb-4 bg-body-tertiary rounded-3"><p class="mb-0">The v5 equivalent: <code>p-5 bg-body-tertiary rounded-3</code>.</p></div>
+      <h2 class="h5">✗ .media (v4) → flex utilities</h2>
+      <div class="media"><img src="../../images/lamp-400.jpg" class="mr-3" width="64" height="64" alt="" /><div class="media-body">v4 media object: the text drops below the image.</div></div>
+      <div class="d-flex gap-3 mt-2"><img src="../../images/lamp-400.jpg" class="flex-shrink-0" width="64" height="64" alt="" /><div>v5: <code>d-flex gap-3</code> with <code>flex-shrink-0</code> on the image.</div></div>
+      <h2 class="h5 mt-4">✗ .card-deck (v4) → the grid</h2>
+      <div class="card-deck"><div class="card"><div class="card-body">v4 card-deck</div></div><div class="card"><div class="card-body">no gaps, no equal widths</div></div></div>
+      <h2 class="h5 mt-4">✗ Glyphicons (v3) → Bootstrap Icons</h2>
+      <p><span class="glyphicon glyphicon-shopping-cart" aria-hidden="true"></span> (v3 glyphicon: nothing) · <i class="bi bi-cart" aria-hidden="true"></i> (Bootstrap Icons)</p>
+    </main>
+  </body>
+</html>
