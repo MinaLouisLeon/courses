@@ -1,0 +1,10 @@
+{
+  "name": "lab2-fix-and-validate",
+  "private": true,
+  "scripts": {
+    "validate": "html-validate index.html"
+  },
+  "devDependencies": {
+    "html-validate": "^11.21.1"
+  }
+}

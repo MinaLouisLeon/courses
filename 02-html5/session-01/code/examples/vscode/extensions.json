@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "ritwickdey.liveserver",
+    "esbenp.prettier-vscode",
+    "html-validate.vscode-html-validate",
+    "formulahendry.auto-rename-tag"
+  ]
+}

@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #14162b; }
+header { display: flex; align-items: center; gap: 0.75rem; }
+.brand { font-weight: 700; font-size: 1.4rem; margin: 0; }
+code { background: #f2f3f8; padding: 0 0.3rem; border-radius: 4px; }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShopLite offline demo</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#14162b" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+
+    <header>
+      <img src="icons/icon.svg" alt="" width="48" height="48" />
+      <p class="brand">ShopLite</p>
+    </header>
+    <main>
+      <h1>Works offline</h1>
+      <p id="sw-status" role="status">Registering the service worker…</p>
+      <p>Connection: <strong id="online"></strong></p>
+      <ol>
+        <li>Open this page once (over <code>http://localhost</code>).</li>
+        <li>DevTools → <strong>Application</strong> → <strong>Service workers</strong>: it's "activated".</li>
+        <li>DevTools → <strong>Network</strong> → choose <strong>Offline</strong>, then reload.</li>
+        <li>The page still loads, from the cache. Try the <a href="about.html">About page</a> (cached) and a
+          <a href="not-cached.html">page that was never cached</a> (you get the offline page).</li>
+      </ol>
+    </main>
+    <script>
+      // 1. Register the service worker (only if the browser supports it)
+      const status = document.getElementById("sw-status");
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("sw.js")
+          .then(() => (status.textContent = "Service worker registered. This page now works offline."))
+          .catch((error) => (status.textContent = "Service worker failed: " + error.message));
+      } else {
+        status.textContent = "This browser doesn't support service workers.";
+      }
+
+      // 2. Show the connection state
+      const online = document.getElementById("online");
+      const show = () => (online.textContent = navigator.onLine ? "online" : "offline");
+      window.addEventListener("online", show);
+      window.addEventListener("offline", show);
+      show();
+    </script>
+  </body>
+</html>

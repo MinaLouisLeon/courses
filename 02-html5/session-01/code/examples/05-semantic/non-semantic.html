@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Non-semantic page</title>
+  </head>
+  <body>
+
+    <!-- This page LOOKS fine, but every box is a <div>.
+         Screen readers, search engines and other developers can't tell what each part is. -->
+    <div class="header">
+      <div class="logo">ShopLite</div>
+      <div class="nav">
+        <div><a href="#">Home</a></div>
+        <div><a href="#">Products</a></div>
+        <div><a href="#">Contact</a></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="post">
+        <div class="title">New: mechanical keyboards</div>
+        <div class="date">24 November 2026</div>
+        <div>Our new keyboards are quiet, solid and come in three colours.</div>
+      </div>
+      <div class="sidebar">
+        <div class="title">Popular</div>
+        <div><a href="#">Wireless mouse</a></div>
+      </div>
+    </div>
+    <div class="footer">© 2026 ShopLite</div>
+  </body>
+</html>

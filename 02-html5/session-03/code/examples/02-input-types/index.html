@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML5 input types</title>
+    <style>
+      /* Just enough CSS to make forms readable. CSS is the next course. */
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+      label, legend { font-weight: 600; }
+      input, select, textarea { display: block; margin: 0.25rem 0 1rem; padding: 0.4rem; font: inherit; }
+      input[type="checkbox"], input[type="radio"] { display: inline; margin: 0 0.4rem 0 0; }
+      fieldset { margin: 0 0 1rem; border: 1px solid #dcdfea; border-radius: 8px; }
+      .hint { color: #5d6279; font-size: 0.9rem; margin-top: -0.75rem; }
+      .error { color: #b42328; font-size: 0.9rem; margin-top: -0.75rem; }
+      input:user-invalid, select:user-invalid, textarea:user-invalid { border: 2px solid #e5484d; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>HTML5 input types</h1>
+      <p>Open this page on a phone too: many types show a special keyboard or picker.</p>
+
+      <form action="#" method="get">
+        <fieldset>
+          <legend>Text-like inputs</legend>
+          <label for="t-text">text</label>
+          <input id="t-text" name="t-text" type="text" placeholder="Any text" maxlength="40" />
+          <label for="t-email">email (keyboard with @)</label>
+          <input id="t-email" name="t-email" type="email" autocomplete="email" />
+          <label for="t-tel">tel (number pad on phones)</label>
+          <input id="t-tel" name="t-tel" type="tel" autocomplete="tel" />
+          <label for="t-url">url</label>
+          <input id="t-url" name="t-url" type="url" placeholder="https://" />
+          <label for="t-password">password (hidden as you type)</label>
+          <input id="t-password" name="t-password" type="password" autocomplete="new-password" minlength="8" />
+          <label for="t-search">search (with a clear button)</label>
+          <input id="t-search" name="t-search" type="search" />
+        </fieldset>
+
+        <fieldset>
+          <legend>Numbers</legend>
+          <label for="t-number">number (quantity, 1–10)</label>
+          <input id="t-number" name="t-number" type="number" min="1" max="10" step="1" value="1" />
+          <label for="t-range">range (rating 0–10)</label>
+          <input id="t-range" name="t-range" type="range" min="0" max="10" step="1" value="7" />
+          <label for="t-code">Verification code (text with a numeric keyboard)</label>
+          <input id="t-code" name="t-code" type="text" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" />
+        </fieldset>
+
+        <fieldset>
+          <legend>Dates and times</legend>
+          <label for="t-date">date</label>
+          <input id="t-date" name="t-date" type="date" min="2026-01-01" max="2026-12-31" />
+          <label for="t-time">time</label>
+          <input id="t-time" name="t-time" type="time" />
+          <label for="t-dtl">datetime-local</label>
+          <input id="t-dtl" name="t-dtl" type="datetime-local" />
+          <label for="t-month">month</label>
+          <input id="t-month" name="t-month" type="month" />
+          <label for="t-week">week</label>
+          <input id="t-week" name="t-week" type="week" />
+        </fieldset>
+
+        <fieldset>
+          <legend>Other inputs</legend>
+          <label for="t-color">color</label>
+          <input id="t-color" name="t-color" type="color" value="#ff6b3d" />
+          <label for="t-file">file (images only, several allowed)</label>
+          <input id="t-file" name="t-file" type="file" accept="image/*" multiple />
+          <label for="t-city">With suggestions: datalist</label>
+          <input type="text" id="t-city" name="t-city" list="cities" />
+          <datalist id="cities">
+            <option value="Cairo"></option>
+            <option value="Alexandria"></option>
+            <option value="Giza"></option>
+            <option value="Luxor"></option>
+          </datalist>
+          <input type="hidden" name="source" value="input-types-page" />
+        </fieldset>
+
+        <fieldset>
+          <legend>Useful attributes</legend>
+          <label for="a-required">required</label>
+          <input type="text" id="a-required" name="a-required" required />
+          <label for="a-readonly">readonly (sent, can't edit)</label>
+          <input type="text" id="a-readonly" name="a-readonly" value="ORDER-1042" readonly />
+          <label for="a-disabled">disabled (not sent, can't edit)</label>
+          <input type="text" id="a-disabled" name="a-disabled" value="Not available" disabled />
+          <label for="a-pattern">pattern (Egyptian mobile: 01 then 9 digits)</label>
+          <input id="a-pattern" name="a-pattern" type="tel" pattern="01[0-9]{9}" title="11 digits starting with 01" />
+        </fieldset>
+
+        <button type="submit">Submit (GET: look at the URL afterwards)</button>
+      </form>
+    </main>
+  </body>
+</html>

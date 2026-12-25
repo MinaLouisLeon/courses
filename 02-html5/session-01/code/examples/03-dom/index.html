@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The DOM</title>
+  </head>
+  <body>
+
+    <header>
+      <h1>Shopping list</h1>
+    </header>
+    <main>
+      <ul id="list">
+        <li>Milk</li>
+        <li>Bread</li>
+      </ul>
+      <button type="button" id="add">Add "Eggs"</button>
+    </main>
+
+    <!--
+      The browser turns this HTML into a tree of objects called the DOM:
+
+      document
+      └── html
+          ├── head
+          │   ├── meta, meta, title
+          └── body
+              ├── header
+              │   └── h1 → "Shopping list"
+              └── main
+                  ├── ul#list
+                  │   ├── li → "Milk"
+                  │   └── li → "Bread"
+                  └── button#add
+
+      Open DevTools → Elements to see this tree live.
+    -->
+    <script>
+      // JavaScript can change the DOM, and the page updates immediately.
+      // You will learn this properly in the JavaScript course; this is just a preview.
+      document.getElementById("add").addEventListener("click", () => {
+        const item = document.createElement("li");
+        item.textContent = "Eggs";
+        document.getElementById("list").append(item);
+      });
+    </script>
+  </body>
+</html>

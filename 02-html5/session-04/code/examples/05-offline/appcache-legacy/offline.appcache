@@ -1,0 +1,13 @@
+CACHE MANIFEST
+# v1 - change this comment to make browsers download everything again
+
+CACHE:
+index.html
+style.css
+logo.png
+
+NETWORK:
+*
+
+FALLBACK:
+/ offline.html

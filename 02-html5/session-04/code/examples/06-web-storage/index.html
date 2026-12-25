@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web storage</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #14162b; }
+      canvas { border: 1px solid #dcdfea; border-radius: 8px; max-width: 100%; height: auto; }
+      button { font: inherit; padding: 0.4rem 0.9rem; }
+      code { background: #f2f3f8; padding: 0 0.3rem; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>Web storage</h1>
+
+      <section>
+        <h2>1. localStorage: a notes app</h2>
+        <p>Notes stay after you close the browser. Open this page in two tabs and add a note: the other tab updates too.</p>
+        <form id="note-form">
+          <label for="note">New note</label>
+          <input id="note" name="note" type="text" required maxlength="80" />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="notes"></ul>
+        <button type="button" id="clear-notes">Delete all notes</button>
+      </section>
+
+      <section>
+        <h2>2. Saving a preference</h2>
+        <label for="theme">Theme</label>
+        <select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </section>
+
+      <section>
+        <h2>3. sessionStorage: a form draft</h2>
+        <p>Type a message and reload: it's still there. Close the tab: it's gone.</p>
+        <label for="draft">Message to support</label>
+        <textarea id="draft" rows="4"></textarea>
+      </section>
+
+      <p>See everything in DevTools → <strong>Application</strong> → <strong>Local storage</strong> / <strong>Session storage</strong>.</p>
+    </main>
+
+    <script>
+      // ---------- 1. Notes in localStorage ----------
+      // Storage only holds strings, so we save arrays and objects as JSON.
+      const KEY = "shoplite.notes";
+      const load = () => {
+        try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+        catch { return []; }   // bad data, or storage blocked
+      };
+      const save = (notes) => localStorage.setItem(KEY, JSON.stringify(notes));
+
+      function render() {
+        const list = document.getElementById("notes");
+        list.replaceChildren(...load().map((text) => {
+          const li = document.createElement("li");
+          li.textContent = text;           // textContent, never innerHTML, for user text
+          return li;
+        }));
+      }
+
+      document.getElementById("note-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = document.getElementById("note");
+        save([...load(), input.value.trim()]);
+        input.value = "";
+        render();
+      });
+      document.getElementById("clear-notes").addEventListener("click", () => { localStorage.removeItem(KEY); render(); });
+
+      // The "storage" event fires in OTHER tabs when storage changes
+      window.addEventListener("storage", (event) => { if (event.key === KEY) render(); });
+      render();
+
+      // ---------- 2. A preference ----------
+      const theme = document.getElementById("theme");
+      const applyTheme = (value) => { document.body.style.background = value === "dark" ? "#14162b" : ""; document.body.style.color = value === "dark" ? "#fff" : ""; };
+      theme.value = localStorage.getItem("shoplite.theme") || "light";
+      applyTheme(theme.value);
+      theme.addEventListener("change", () => { localStorage.setItem("shoplite.theme", theme.value); applyTheme(theme.value); });
+
+      // ---------- 3. A draft in sessionStorage ----------
+      const draft = document.getElementById("draft");
+      draft.value = sessionStorage.getItem("shoplite.draft") || "";
+      draft.addEventListener("input", () => sessionStorage.setItem("shoplite.draft", draft.value));
+    </script>
+  </body>
+</html>

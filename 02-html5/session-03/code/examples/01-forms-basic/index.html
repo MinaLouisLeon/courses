@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact form</title>
+    <style>
+      /* Just enough CSS to make forms readable. CSS is the next course. */
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+      label, legend { font-weight: 600; }
+      input, select, textarea { display: block; margin: 0.25rem 0 1rem; padding: 0.4rem; font: inherit; }
+      input[type="checkbox"], input[type="radio"] { display: inline; margin: 0 0.4rem 0 0; }
+      fieldset { margin: 0 0 1rem; border: 1px solid #dcdfea; border-radius: 8px; }
+      .hint { color: #5d6279; font-size: 0.9rem; margin-top: -0.75rem; }
+      .error { color: #b42328; font-size: 0.9rem; margin-top: -0.75rem; }
+      input:user-invalid, select:user-invalid, textarea:user-invalid { border: 2px solid #e5484d; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>Contact us</h1>
+
+      <!-- action = where the data goes; method = how (GET or POST). -->
+      <form action="https://httpbin.org/post" method="post">
+        <!-- label + input are linked by for/id. Clicking the label focuses the input. -->
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" />
+
+        <!-- A dropdown -->
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic">
+          <option value="">Choose a topic</option>
+          <optgroup label="Orders">
+            <option value="delivery">Delivery</option>
+            <option value="returns">Returns</option>
+          </optgroup>
+          <option value="other">Something else</option>
+        </select>
+
+        <!-- Radio buttons: same name = choose one. Group them with fieldset + legend. -->
+        <fieldset>
+          <legend>How should we reply?</legend>
+          <input id="reply-email" type="radio" name="reply" value="email" checked />
+          <label for="reply-email">By email</label>
+          <input id="reply-phone" type="radio" name="reply" value="phone" />
+          <label for="reply-phone">By phone</label>
+        </fieldset>
+
+        <!-- A multi-line text box -->
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5"></textarea>
+
+        <!-- A checkbox can be on or off -->
+        <input id="newsletter" type="checkbox" name="newsletter" value="yes" />
+        <label for="newsletter">Send me the monthly newsletter</label>
+
+        <p>
+          <button type="submit">Send message</button>
+          <button type="reset">Clear the form</button>
+        </p>
+      </form>
+
+      <p><small>This form posts to httpbin.org, a free test service that shows you what was sent (needs internet).
+        <code>04-submissions</code> has a local server instead.</small></p>
+    </main>
+  </body>
+</html>

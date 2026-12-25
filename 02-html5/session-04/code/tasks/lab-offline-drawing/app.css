@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #14162b; background: #f2f3f8; }
+header { display: flex; align-items: baseline; gap: 1rem; padding: 0.75rem 1.25rem; background: #14162b; color: #fff; }
+header h1 { margin: 0; font-size: 1.3rem; }
+header p { margin: 0; color: #aeb3cc; }
+main { max-width: 940px; margin: 1rem auto; padding: 0 1rem; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.75rem; }
+.toolbar button { font: inherit; padding: 0.4rem 0.9rem; border: 0; border-radius: 6px; background: #14162b; color: #fff; cursor: pointer; }
+canvas { background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgb(20 22 43 / 0.08); width: 100%; height: auto; touch-action: none; cursor: crosshair; }
+.hint { color: #5d6279; }

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canvas basics</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #14162b; }
+      canvas { border: 1px solid #dcdfea; border-radius: 8px; max-width: 100%; height: auto; }
+      button { font: inherit; padding: 0.4rem 0.9rem; }
+      code { background: #f2f3f8; padding: 0 0.3rem; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>Canvas basics</h1>
+      <p>A <code>&lt;canvas&gt;</code> is a blank bitmap you draw on with JavaScript. The text inside it is shown only
+        if canvas isn't supported, and it's also what screen readers get, so describe the picture there.</p>
+
+      <canvas id="art" width="600" height="360">
+        A drawing of a ShopLite shop sign: an orange circle, a dark rectangle, a teal triangle and the word ShopLite.
+      </canvas>
+
+      <h2>Coordinates</h2>
+      <p>(0, 0) is the <strong>top-left</strong> corner. x grows to the right, y grows <strong>down</strong>.</p>
+    </main>
+
+    <script>
+      const canvas = document.getElementById("art");
+      const ctx = canvas.getContext("2d");          // the drawing "pen"
+
+      // 1. Rectangles: fillRect(x, y, width, height)
+      ctx.fillStyle = "#14162b";
+      ctx.fillRect(20, 20, 260, 140);
+      ctx.strokeStyle = "#ff6b3d";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(310, 20, 260, 140);
+
+      // 2. Circles and arcs: arc(x, y, radius, startAngle, endAngle)  angles in radians
+      ctx.beginPath();
+      ctx.arc(150, 260, 70, 0, Math.PI * 2);
+      ctx.fillStyle = "#ff6b3d";
+      ctx.fill();
+
+      // 3. Paths: any shape made of lines
+      ctx.beginPath();
+      ctx.moveTo(300, 330);
+      ctx.lineTo(380, 190);
+      ctx.lineTo(460, 330);
+      ctx.closePath();
+      ctx.fillStyle = "#1fae9e";
+      ctx.fill();
+
+      // 4. Gradients
+      const gradient = ctx.createLinearGradient(310, 20, 570, 160);
+      gradient.addColorStop(0, "#ffe6dc");
+      gradient.addColorStop(1, "#ff6b3d");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(325, 35, 230, 110);
+
+      // 5. Text
+      ctx.font = "bold 40px system-ui, sans-serif";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("ShopLite", 52, 102);
+
+      // 6. Images (drawn once the file has loaded)
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 480, 200, 100, 75);   // x, y, width, height
+      img.src = "mouse.jpg";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form validation</title>
+    <style>
+      /* Just enough CSS to make forms readable. CSS is the next course. */
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+      label, legend { font-weight: 600; }
+      input, select, textarea { display: block; margin: 0.25rem 0 1rem; padding: 0.4rem; font: inherit; }
+      input[type="checkbox"], input[type="radio"] { display: inline; margin: 0 0.4rem 0 0; }
+      fieldset { margin: 0 0 1rem; border: 1px solid #dcdfea; border-radius: 8px; }
+      .hint { color: #5d6279; font-size: 0.9rem; margin-top: -0.75rem; }
+      .error { color: #b42328; font-size: 0.9rem; margin-top: -0.75rem; }
+      input:user-invalid, select:user-invalid, textarea:user-invalid { border: 2px solid #e5484d; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>Form validation</h1>
+
+      <h2>1. Built-in validation (no JavaScript)</h2>
+      <form action="#" method="get">
+        <label for="v-name">Name (required, at least 2 letters)</label>
+        <input type="text" id="v-name" name="name" required minlength="2" autocomplete="name" />
+
+        <label for="v-email">Email</label>
+        <input id="v-email" name="email" type="email" required autocomplete="email" />
+
+        <label for="v-age">Age (16–99)</label>
+        <input id="v-age" name="age" type="number" min="16" max="99" required />
+
+        <label for="v-phone">Mobile (01 + 9 digits)</label>
+        <input id="v-phone" name="phone" type="tel" pattern="01[0-9]{9}" title="11 digits starting with 01" required />
+
+        <button type="submit">Submit</button>
+      </form>
+      <p>Try submitting it empty, then with wrong values. The browser shows the messages and blocks the submit.
+        Fields turn red only after the user has interacted with them, thanks to the <code>:user-invalid</code> CSS selector.</p>
+
+      <h2>2. Custom messages with the Constraint Validation API</h2>
+      <form id="signup" action="#" method="get" novalidate>
+        <label for="s-email">Email</label>
+        <input id="s-email" name="email" type="email" required autocomplete="email" aria-describedby="s-email-error" />
+        <p id="s-email-error" class="error" aria-live="polite"></p>
+
+        <label for="s-password">Password</label>
+        <input id="s-password" name="password" type="password" required minlength="8" autocomplete="new-password"
+               aria-describedby="s-password-hint s-password-error" />
+        <p id="s-password-hint" class="hint">At least 8 characters.</p>
+        <p id="s-password-error" class="error" aria-live="polite"></p>
+
+        <label for="s-confirm">Confirm password</label>
+        <input id="s-confirm" name="confirm" type="password" required autocomplete="new-password" aria-describedby="s-confirm-error" />
+        <p id="s-confirm-error" class="error" aria-live="polite"></p>
+
+        <button type="submit">Create account</button>
+        <p id="s-result" role="status"></p>
+      </form>
+    </main>
+
+    <script>
+      // novalidate turns off the browser's pop-ups so we can show our own messages,
+      // but we still use the browser's validation rules through the Constraint Validation API.
+      const form = document.getElementById("signup");
+      const password = document.getElementById("s-password");
+      const confirm = document.getElementById("s-confirm");
+
+      const messages = {
+        valueMissing: "This field is required.",
+        typeMismatch: "Please enter a valid email address, like name@example.com.",
+        tooShort: (el) => `Use at least ${el.minLength} characters (you have ${el.value.length}).`,
+        customError: (el) => el.validationMessage,
+      };
+
+      function check(el) {
+        // A custom rule: the two passwords must match.
+        if (el === confirm) confirm.setCustomValidity(confirm.value && confirm.value !== password.value ? "The passwords don't match." : "");
+        const errorBox = document.getElementById(el.id + "-error");
+        const problem = Object.keys(messages).find((key) => el.validity[key]);
+        const text = problem ? (typeof messages[problem] === "function" ? messages[problem](el) : messages[problem]) : "";
+        errorBox.textContent = text;
+        el.setAttribute("aria-invalid", problem ? "true" : "false");
+        return !problem;
+      }
+
+      form.querySelectorAll("input").forEach((el) => el.addEventListener("blur", () => check(el)));
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const fields = [...form.querySelectorAll("input")];
+        const allOk = fields.map(check).every(Boolean);
+        if (!allOk) {
+          fields.find((el) => el.getAttribute("aria-invalid") === "true").focus(); // move focus to the first error
+          return;
+        }
+        document.getElementById("s-result").textContent = "Account created (demo only).";
+      });
+    </script>
+  </body>
+</html>

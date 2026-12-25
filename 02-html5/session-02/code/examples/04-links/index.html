@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hyperlinks</title>
+  </head>
+  <body id="top">
+
+    <header>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Links</a></li>
+          <li><a href="pages/about.html">About (relative link into a folder)</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Hyperlinks</h1>
+
+      <h2>Kinds of URLs</h2>
+      <ul>
+        <li>Absolute: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">MDN HTML docs</a></li>
+        <li>Relative, same folder: <a href="index.html">this page</a></li>
+        <li>Relative, into a folder: <a href="pages/about.html">pages/about.html</a></li>
+        <li>Root-relative (starts at the site root, works on a server): <code>&lt;a href="/pages/about.html"&gt;</code></li>
+      </ul>
+
+      <h2>Jump inside a page</h2>
+      <p><a href="#faq">Go to the FAQ</a> (the target has <code>id="faq"</code>).</p>
+
+      <h2>Open in a new tab</h2>
+      <p>
+        <a href="https://www.w3.org/" target="_blank" rel="noopener noreferrer">W3C website (opens in a new tab)</a>.
+        Tell users when a link opens a new tab.
+      </p>
+
+      <h2>Email, phone, download</h2>
+      <ul>
+        <li><a href="mailto:support@shoplite.example?subject=Order%20question">Email support</a></li>
+        <li>Call <a href="tel:+201000000000">+20&nbsp;100&nbsp;000&nbsp;0000</a></li>
+        <li><a href="files/price-list.txt" download>Download the price list (TXT, 1 KB)</a></li>
+      </ul>
+
+      <h2>Good link text</h2>
+      <p>Bad: To see our keyboards, <a href="pages/about.html">click here</a>.</p>
+      <p>Good: <a href="pages/about.html">See all our keyboards</a>.</p>
+      <p>Screen-reader users often list all links on a page. "Click here" ten times tells them nothing.</p>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+        <p>You arrived here with an in-page link. The URL now ends with <code>#faq</code>.</p>
+        <p><a href="#top">Back to top</a></p>
+      </section>
+    </main>
+  </body>
+</html>

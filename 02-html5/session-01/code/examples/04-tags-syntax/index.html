@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HTML5 tags and syntax</title>
+  </head>
+  <body>
+
+    <!-- A comment: the browser ignores it. Use comments to explain your code. -->
+
+    <!-- An ELEMENT = opening tag + content + closing tag -->
+    <h1>HTML5 tags and syntax</h1>
+
+    <!-- ATTRIBUTES add information to an element: name="value" inside the opening tag -->
+    <p id="intro" class="lead" title="Shown when you hover">
+      Attributes go inside the opening tag.
+    </p>
+
+    <!-- NESTING: elements inside elements. Close them in the reverse order you opened them. -->
+    <p>This is <strong>very <em>important</em></strong> text.</p>
+    <!-- Wrong: <strong>very <em>important</strong></em> -->
+
+    <!-- VOID ELEMENTS have no content and no closing tag -->
+    <p>Line one<br />Line two</p>
+    <hr />
+
+    <!-- ENTITIES show characters that have a special meaning in HTML -->
+    <p>To write a tag as text, use &lt;p&gt;. Copyright &copy; 2026. Price: 100&nbsp;EGP.</p>
+
+    <!-- GLOBAL ATTRIBUTES work on any element -->
+    <p lang="ar" dir="rtl">هذا النص باللغة العربية ويُعرض من اليمين إلى اليسار.</p>
+    <p data-product-id="42">data-* attributes store your own information for JavaScript.</p>
+    <p hidden>This paragraph is hidden.</p>
+
+    <!-- HTML is not case-sensitive, but always write lowercase. Attribute values go in quotes. -->
+
+    <!-- BLOCK vs INLINE -->
+    <div>A div is a block: it starts on a new line and takes the full width.</div>
+    <div>Another block.</div>
+    <p><span>A span is inline,</span> <span>so these sit on the same line.</span></p>
+  </body>
+</html>

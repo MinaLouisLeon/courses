@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShopLite Tech Day: registration</title>
+    <style>
+      /* Just enough CSS to make forms readable. CSS is the next course. */
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+      label, legend { font-weight: 600; }
+      input, select, textarea { display: block; margin: 0.25rem 0 1rem; padding: 0.4rem; font: inherit; }
+      input[type="checkbox"], input[type="radio"] { display: inline; margin: 0 0.4rem 0 0; }
+      fieldset { margin: 0 0 1rem; border: 1px solid #dcdfea; border-radius: 8px; }
+      .hint { color: #5d6279; font-size: 0.9rem; margin-top: -0.75rem; }
+      .error { color: #b42328; font-size: 0.9rem; margin-top: -0.75rem; }
+      input:user-invalid, select:user-invalid, textarea:user-invalid { border: 2px solid #e5484d; }
+      video { max-width: 100%; height: auto; }
+      .success { background: #ddf5f1; color: #0f7a6e; padding: 1rem; border-radius: 8px; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <p><a href="#">ShopLite</a></p>
+    </header>
+    <main>
+      <h1>ShopLite Tech Day 2026</h1>
+      <p>A free afternoon of talks and demos at our Alexandria store on <time datetime="2026-12-12">12 December 2026</time>.</p>
+
+      <section>
+        <h2>Watch the invitation</h2>
+        <!-- TODO 1: add a <video> with:
+               - the poster media/product-tour-poster.jpg, controls, preload="metadata", width and height
+               - two sources: media/product-tour.webm and media/product-tour.mp4
+               - English captions (default) and Arabic subtitles from the .vtt files
+               - a fallback download link
+             TODO 2: add a transcript in <details> under the video. -->
+      </section>
+
+      <section>
+        <h2>Register</h2>
+        <!-- TODO 3: build the registration form. It posts with fetch to /api/register (see the script below).
+             Fields (all with labels and the right type/autocomplete):
+               - full name (required, min 3 characters)
+               - email (required)
+               - mobile (required, pattern 01 + 9 digits, with a hint)
+               - ticket type: radio buttons in a fieldset: "Standard" or "Student" (required)
+               - talks: checkboxes in a fieldset: "AI in web apps", "Accessible design", "React in 2026"
+               - t-shirt size: a select (S, M, L, XL)
+               - how many guests: number, 0–3
+               - a question for the speakers: textarea, max 300 characters
+               - agree to the event rules: checkbox (required)
+             Give the form id="register-form" and a submit button. -->
+      </section>
+
+      <section>
+        <h2>Listen to the event jingle</h2>
+        <!-- TODO 4: add an <audio> player with the .ogg and .mp3 sources and a fallback link. -->
+      </section>
+
+      <p id="form-status" role="status"></p>
+    </main>
+
+    <script>
+      // Sends the form with fetch when it's valid. Done for you; read it, you'll write code like this later.
+      const form = document.getElementById("register-form");
+      const status = document.getElementById("form-status");
+      if (form) {
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          status.textContent = "Sending…";
+          const response = await fetch("/api/register", { method: "POST", body: new FormData(form) });
+          const data = await response.json();
+          status.textContent = response.ok ? `You're registered, ${data.received.fullname}! See you on 12 December.` : "Something went wrong.";
+          if (response.ok) { status.className = "success"; form.reset(); }
+        });
+      }
+    </script>
+  </body>
+</html>

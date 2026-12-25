@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShopLite Tech Day: registration</title>
+    <style>
+      /* Just enough CSS to make forms readable. CSS is the next course. */
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+      label, legend { font-weight: 600; }
+      input, select, textarea { display: block; margin: 0.25rem 0 1rem; padding: 0.4rem; font: inherit; }
+      input[type="checkbox"], input[type="radio"] { display: inline; margin: 0 0.4rem 0 0; }
+      fieldset { margin: 0 0 1rem; border: 1px solid #dcdfea; border-radius: 8px; }
+      .hint { color: #5d6279; font-size: 0.9rem; margin-top: -0.75rem; }
+      .error { color: #b42328; font-size: 0.9rem; margin-top: -0.75rem; }
+      input:user-invalid, select:user-invalid, textarea:user-invalid { border: 2px solid #e5484d; }
+      video { max-width: 100%; height: auto; }
+      .success { background: #ddf5f1; color: #0f7a6e; padding: 1rem; border-radius: 8px; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <p><a href="#">ShopLite</a></p>
+    </header>
+    <main>
+      <h1>ShopLite Tech Day 2026</h1>
+      <p>A free afternoon of talks and demos at our Alexandria store on <time datetime="2026-12-12">12 December 2026</time>.</p>
+
+      <section>
+        <h2>Watch the invitation</h2>
+        <video controls width="640" height="360" poster="media/product-tour-poster.jpg" preload="metadata">
+          <source src="media/product-tour.webm" type="video/webm" />
+          <source src="media/product-tour.mp4" type="video/mp4" />
+          <track kind="captions" src="media/product-tour.en.vtt" srclang="en" label="English" default />
+          <track kind="subtitles" src="media/product-tour.ar.vtt" srclang="ar" label="العربية" />
+          <p>Your browser can't play this video. <a href="media/product-tour.mp4">Download the invitation (MP4)</a>.</p>
+        </video>
+        <details>
+          <summary>Transcript</summary>
+          <p>Welcome to ShopLite, tech gear for everyday work. Every product ships free in Egypt within 3 days.
+            Questions? Use the contact form below the video.</p>
+        </details>
+      </section>
+
+      <section>
+        <h2>Register</h2>
+        <p>All fields are required unless marked "optional".</p>
+        <form id="register-form" action="/api/register" method="post">
+          <label for="fullname">Full name</label>
+          <input type="text" id="fullname" name="fullname" autocomplete="name" required minlength="3" />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+
+          <label for="mobile">Mobile</label>
+          <input id="mobile" name="mobile" type="tel" autocomplete="tel" required pattern="01[0-9]{9}"
+                 title="11 digits starting with 01" aria-describedby="mobile-hint" />
+          <p id="mobile-hint" class="hint">11 digits, starting with 01. Example: 01012345678.</p>
+
+          <fieldset>
+            <legend>Ticket type</legend>
+            <input id="t-standard" type="radio" name="ticket" value="standard" required />
+            <label for="t-standard">Standard</label>
+            <input id="t-student" type="radio" name="ticket" value="student" />
+            <label for="t-student">Student (bring your student ID)</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Talks you'd like to attend (optional)</legend>
+            <input id="talk-ai" type="checkbox" name="talks" value="ai-in-web-apps" />
+            <label for="talk-ai">AI in web apps</label><br />
+            <input id="talk-a11y" type="checkbox" name="talks" value="accessible-design" />
+            <label for="talk-a11y">Accessible design</label><br />
+            <input id="talk-react" type="checkbox" name="talks" value="react-2026" />
+            <label for="talk-react">React in 2026</label>
+          </fieldset>
+
+          <label for="shirt">T-shirt size</label>
+          <select id="shirt" name="shirt" required>
+            <option value="">Choose a size</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+
+          <label for="guests">Number of guests (0–3)</label>
+          <input id="guests" name="guests" type="number" min="0" max="3" value="0" required />
+
+          <label for="question">A question for the speakers (optional)</label>
+          <textarea id="question" name="question" rows="4" maxlength="300" aria-describedby="question-hint"></textarea>
+          <p id="question-hint" class="hint">Up to 300 characters.</p>
+
+          <input id="rules" type="checkbox" name="rules" value="agreed" required />
+          <label for="rules">I agree to the <a href="#">event rules</a></label>
+
+          <p><button type="submit">Register for Tech Day</button></p>
+        </form>
+      </section>
+
+      <section>
+        <h2>Listen to the event jingle</h2>
+        <audio controls preload="none">
+          <source src="media/jingle.ogg" type="audio/ogg" />
+          <source src="media/jingle.mp3" type="audio/mpeg" />
+          <a href="media/jingle.mp3">Download the jingle (MP3)</a>
+        </audio>
+      </section>
+
+      <p id="form-status" role="status"></p>
+    </main>
+
+    <script>
+      const form = document.getElementById("register-form");
+      const status = document.getElementById("form-status");
+      if (form) {
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (!form.checkValidity()) { form.reportValidity(); return; }
+          status.textContent = "Sending…";
+          const response = await fetch("/api/register", { method: "POST", body: new FormData(form) });
+          const data = await response.json();
+          status.textContent = response.ok ? `You're registered, ${data.received.fullname}! See you on 12 December.` : "Something went wrong.";
+          if (response.ok) { status.className = "success"; form.reset(); }
+        });
+      }
+    </script>
+  </body>
+</html>

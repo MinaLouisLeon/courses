@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accessible images</title>
+  </head>
+  <body>
+
+    <main>
+      <h1>Accessible images: writing good alt text</h1>
+      <p>Screen readers read the <code>alt</code> text aloud. It is also shown if the image fails to load,
+        and search engines use it. Ask: <em>"If I described this page on the phone, what would I say about this image?"</em></p>
+
+      <section>
+        <h2>1. Informative images: describe the information</h2>
+        <img src="images/headphones-400.jpg" width="400" height="300"
+             alt="Red over-ear headphones with soft cushions" />
+        <p>Bad: <code>alt="image"</code>, <code>alt="headphones.jpg"</code>, <code>alt="picture of headphones"</code>
+          (screen readers already say "image").</p>
+      </section>
+
+      <section>
+        <h2>2. Decorative images: empty alt</h2>
+        <img src="images/divider.svg" alt="" width="400" height="12" />
+        <p>A decorative line adds no information, so <code>alt=""</code> tells screen readers to skip it.
+          <strong>Never leave alt out completely</strong>: then screen readers may read the file name.</p>
+      </section>
+
+      <section>
+        <h2>3. Functional images: describe the action</h2>
+        <p>An image inside a link or button: the alt says where it goes or what it does.</p>
+        <a href="index.html"><img src="images/logo.svg" alt="ShopLite home page" width="200" height="48" /></a>
+        <button type="button"><img src="images/search.svg" alt="Search" width="24" height="24" /></button>
+      </section>
+
+      <section>
+        <h2>4. Complex images: short alt + full description</h2>
+        <figure>
+          <img src="images/orders-chart.png" width="800" height="450"
+               alt="Bar chart of orders per month, January to April" />
+          <figcaption>Orders grew from 40 in January to 90 in April, with a small dip in March (52).</figcaption>
+        </figure>
+        <details>
+          <summary>Chart data</summary>
+          <table>
+            <caption>Orders per month</caption>
+            <thead><tr><th scope="col">Month</th><th scope="col">Orders</th></tr></thead>
+            <tbody>
+              <tr><td>January</td><td>40</td></tr>
+              <tr><td>February</td><td>65</td></tr>
+              <tr><td>March</td><td>52</td></tr>
+              <tr><td>April</td><td>90</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <section>
+        <h2>5. Text in images: use real text instead</h2>
+        <p>Don't put important text (prices, offers, buttons) inside an image. It can't be resized, translated,
+          searched or read by every screen reader. Use HTML text and style it with CSS.</p>
+      </section>
+    </main>
+  </body>
+</html>

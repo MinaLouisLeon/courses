@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search results</title>
+    <style>
+      /* Just enough CSS to make forms readable. CSS is the next course. */
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+      label, legend { font-weight: 600; }
+      input, select, textarea { display: block; margin: 0.25rem 0 1rem; padding: 0.4rem; font: inherit; }
+      input[type="checkbox"], input[type="radio"] { display: inline; margin: 0 0.4rem 0 0; }
+      fieldset { margin: 0 0 1rem; border: 1px solid #dcdfea; border-radius: 8px; }
+      .hint { color: #5d6279; font-size: 0.9rem; margin-top: -0.75rem; }
+      .error { color: #b42328; font-size: 0.9rem; margin-top: -0.75rem; }
+      input:user-invalid, select:user-invalid, textarea:user-invalid { border: 2px solid #e5484d; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>Search results</h1>
+      <p>A GET form puts the data in the URL. Look at the address bar: <code id="query"></code></p>
+      <table>
+        <caption>Data received in the URL</caption>
+        <thead><tr><th scope="col">Name</th><th scope="col">Value</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p><a href="index.html">Back to the forms</a></p>
+    </main>
+    <script>
+      // Read the ?name=value pairs from the URL
+      const params = new URLSearchParams(location.search);
+      document.getElementById("query").textContent = location.search || "(empty)";
+      const rows = document.getElementById("rows");
+      for (const [name, value] of params) {
+        const tr = document.createElement("tr");
+        const n = document.createElement("td"); n.textContent = name;
+        const v = document.createElement("td"); v.textContent = value;
+        tr.append(n, v); rows.append(tr);
+      }
+    </script>
+  </body>
+</html>

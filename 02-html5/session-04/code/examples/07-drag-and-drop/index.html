@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drag and drop</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #14162b; }
+      canvas { border: 1px solid #dcdfea; border-radius: 8px; max-width: 100%; height: auto; }
+      button { font: inherit; padding: 0.4rem 0.9rem; }
+      code { background: #f2f3f8; padding: 0 0.3rem; border-radius: 4px; }
+      .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .column { background: #f2f3f8; border-radius: 10px; padding: 0.5rem 0.75rem; min-height: 200px; }
+      .column.over { outline: 3px dashed #ff6b3d; }
+      .drop { list-style: none; padding: 0; margin: 0; min-height: 120px; }
+      .card { background: #fff; border-radius: 8px; padding: 0.5rem; margin: 0.5rem 0; cursor: grab; display: flex; gap: 0.25rem; align-items: center; box-shadow: 0 1px 4px rgb(20 22 43 / 0.1); }
+      .card span { flex: 1; }
+      .card button { padding: 0.1rem 0.4rem; }
+      .card.dragging { opacity: 0.5; }
+      .dropzone { border: 3px dashed #dcdfea; border-radius: 10px; padding: 2rem; text-align: center; }
+      .dropzone.over { border-color: #ff6b3d; background: #ffe6dc; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+
+    <main>
+      <h1>Drag and drop</h1>
+      <p>Drag a task to another column, or use the <strong>Move</strong> buttons (keyboard users can't drag).</p>
+
+      <div class="board">
+        <section class="column" data-column="todo" aria-labelledby="h-todo">
+          <h2 id="h-todo">To do</h2>
+          <ul class="drop">
+            <li class="card" draggable="true" id="t1"><span>Write product descriptions</span></li>
+            <li class="card" draggable="true" id="t2"><span>Photograph the new keyboards</span></li>
+          </ul>
+        </section>
+        <section class="column" data-column="doing" aria-labelledby="h-doing">
+          <h2 id="h-doing">Doing</h2>
+          <ul class="drop">
+            <li class="card" draggable="true" id="t3"><span>Build the contact form</span></li>
+          </ul>
+        </section>
+        <section class="column" data-column="done" aria-labelledby="h-done">
+          <h2 id="h-done">Done</h2>
+          <ul class="drop"></ul>
+        </section>
+      </div>
+      <p id="announce" role="status" class="visually-hidden"></p>
+
+      <h2>Dropping files</h2>
+      <div id="dropzone" class="dropzone">Drop image files here</div>
+      <ul id="files"></ul>
+    </main>
+
+    <script>
+      const COLUMNS = ["todo", "doing", "done"];
+      const NAMES = { todo: "To do", doing: "Doing", done: "Done" };
+      const announce = (text) => (document.getElementById("announce").textContent = text);
+
+      function moveCard(card, column) {
+        document.querySelector(`[data-column="${column}"] .drop`).append(card);
+        announce(`Moved "${card.querySelector("span").textContent}" to ${NAMES[column]}.`);
+      }
+
+      // ---- Mouse / touch: drag and drop ----
+      document.querySelectorAll(".card").forEach((card) => {
+        card.addEventListener("dragstart", (event) => {
+          event.dataTransfer.setData("text/plain", card.id);   // what is being dragged
+          event.dataTransfer.effectAllowed = "move";
+          card.classList.add("dragging");
+        });
+        card.addEventListener("dragend", () => card.classList.remove("dragging"));
+      });
+
+      document.querySelectorAll(".column").forEach((column) => {
+        column.addEventListener("dragover", (event) => {
+          event.preventDefault();          // REQUIRED: says "you may drop here"
+          column.classList.add("over");
+        });
+        column.addEventListener("dragleave", () => column.classList.remove("over"));
+        column.addEventListener("drop", (event) => {
+          event.preventDefault();
+          column.classList.remove("over");
+          const card = document.getElementById(event.dataTransfer.getData("text/plain"));
+          if (card) moveCard(card, column.dataset.column);
+        });
+      });
+
+      // ---- Keyboard: Move buttons on every card ----
+      document.querySelectorAll(".card").forEach((card) => {
+        for (const dir of [-1, 1]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = dir < 0 ? "◀" : "▶";
+          button.setAttribute("aria-label", `Move "${card.querySelector("span").textContent}" ${dir < 0 ? "left" : "right"}`);
+          button.addEventListener("click", () => {
+            const current = COLUMNS.indexOf(card.closest(".column").dataset.column);
+            const next = COLUMNS[current + dir];
+            if (next) { moveCard(card, next); button.focus(); }
+          });
+          card.append(button);
+        }
+      });
+
+      // ---- Files ----
+      const zone = document.getElementById("dropzone");
+      zone.addEventListener("dragover", (event) => { event.preventDefault(); zone.classList.add("over"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("over"));
+      zone.addEventListener("drop", (event) => {
+        event.preventDefault();
+        zone.classList.remove("over");
+        const list = document.getElementById("files");
+        for (const file of event.dataTransfer.files) {
+          const li = document.createElement("li");
+          li.textContent = `${file.name} (${Math.round(file.size / 1024)} KB, ${file.type || "unknown type"})`;
+          list.append(li);
+        }
+      });
+    </script>
+  </body>
+</html>
