@@ -1,0 +1,64 @@
+# Three tiers on two networks. The host reaches only the proxy; only the api reaches the database.
+#
+#   host ──8085──▶ proxy ──frontend──▶ api ──backend (internal)──▶ db
+name: tiers
+
+services:
+  proxy:
+    image: nginx:1.30-alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8085:80" # published on localhost only, not on every network card
+    networks: [frontend]
+    depends_on:
+      api:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ../04-compose/api # the visits API from example 04
+      target: runtime
+    environment:
+      MONGODB_URI: mongodb://db:27017/visits
+    networks: [frontend, backend] # the only service on both
+    depends_on:
+      db:
+        condition: service_healthy
+    # no "ports": reachable from other containers on its networks, not from the host
+
+  db:
+    image: mongo:9.0
+    networks:
+      backend:
+        aliases: [mongo] # a second DNS name on this network
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 10
+
+  # docker compose run --rm toolbox: a container on the frontend network, to try names and connections
+  toolbox:
+    profiles: [tools]
+    image: node:26-alpine
+    networks: [frontend]
+    command:
+      - node
+      - -e
+      - |
+        const dns = require("node:dns/promises"), net = require("node:net");
+        const tryConnect = (host, port) => new Promise((ok) => {
+          const s = net.connect({ host, port, timeout: 2000 }, () => (s.destroy(), ok("connected")));
+          s.on("error", (e) => ok(e.code)); s.on("timeout", () => (s.destroy(), ok("timed out")));
+        });
+        (async () => {
+          for (const [host, port] of [["proxy", 80], ["api", 3000], ["db", 27017]]) {
+            const ip = await dns.lookup(host).then((r) => r.address, (e) => e.code);
+            console.log(host.padEnd(6), "→", ip.padEnd(15), "→", await tryConnect(host, port));
+          }
+        })();
+
+networks:
+  frontend: {}
+  backend:
+    internal: true # no route to the outside world either: the database can't reach the internet

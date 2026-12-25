@@ -1,0 +1,41 @@
+# Model answer, part 2: the notes app from GHCR, nothing to build.
+# Replace YOU and the digest/tag with yours (docker buildx imagetools inspect ghcr.io/YOU/notes-api:main).
+name: notes
+
+services:
+  db:
+    image: mongo:9.0
+    volumes:
+      - notes-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 12
+    networks: [backend]
+
+  api:
+    # A digest names one exact image: it can't change under you the way a tag can
+    image: ghcr.io/YOU/notes-api@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    environment:
+      MONGODB_URI: mongodb://db:27017/notes
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [frontend, backend]
+
+  web:
+    image: ghcr.io/YOU/notes-web:sha-1a2b3c4 # an immutable-by-convention tag from the workflow
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [frontend]
+
+networks:
+  frontend: {}
+  backend:
+    internal: true
+
+volumes:
+  notes-data: {}

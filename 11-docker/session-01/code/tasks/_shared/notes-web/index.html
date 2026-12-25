@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notes</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 1rem; }
+      form { display: flex; gap: 0.5rem; } input { flex: 1; padding: 0.4rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Notes</h1>
+    <form id="add"><label for="text" class="sr-only">New note</label><input id="text" required /><button>Add</button></form>
+    <p id="status" role="status"></p>
+    <ul id="list"></ul>
+    <script type="module">
+      const list = document.querySelector("#list");
+      const status = document.querySelector("#status");
+      async function load() {
+        const res = await fetch("/api/notes");
+        if (!res.ok) return (status.textContent = "The API isn't answering.");
+        list.replaceChildren(...(await res.json()).map((n) => Object.assign(document.createElement("li"), { textContent: n.text })));
+      }
+      document.querySelector("#add").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const input = document.querySelector("#text");
+        await fetch("/api/notes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: input.value }) });
+        input.value = "";
+        load();
+      });
+      load();
+    </script>
+  </body>
+</html>

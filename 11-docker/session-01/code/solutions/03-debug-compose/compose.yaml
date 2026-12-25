@@ -1,0 +1,38 @@
+# Task 03, solution: the five bugs fixed (see FIXES.md).
+name: task03
+
+services:
+  db:
+    image: mongo:9.0
+    volumes:
+      - notes-data:/data/db # bug 5: was /data
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 10
+    networks: [backend]
+
+  api:
+    build: ../../tasks/_shared/notes-api
+    environment:
+      MONGODB_URI: mongodb://db:27017/notes # bugs 1 and 2: was MONGO_URI, and localhost
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [frontend, backend] # bug 4: was only on backend, so web couldn't reach it
+
+  web:
+    build: ../../tasks/_shared/notes-web
+    ports:
+      - "8183:80" # bug 3: was "80:8183" (host:container, backwards)
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [frontend]
+
+networks:
+  frontend: {}
+  backend: {}
+
+volumes:
+  notes-data: {}

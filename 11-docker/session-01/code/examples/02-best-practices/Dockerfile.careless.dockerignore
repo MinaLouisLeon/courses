@@ -1,0 +1,2 @@
+# The careless build ignores nothing (a Dockerfile-specific ignore file wins over .dockerignore),
+# to show what "COPY . ." ships when there is no .dockerignore.

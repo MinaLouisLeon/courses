@@ -1,0 +1,24 @@
+# Three ways to give a container storage.
+name: storage
+
+services:
+  writer:
+    image: node:26-alpine
+    # Appends a line every 2 seconds to a file on the named volume
+    command: ["node", "-e", "setInterval(() => require('fs').appendFileSync('/data/visits.txt', new Date().toISOString() + '\\n'), 2000)"]
+    volumes:
+      - logs:/data # named volume: managed by Docker, survives the container, shareable
+    tmpfs:
+      - /tmp # tmpfs: in memory only, gone when the container stops (scratch files, secrets)
+    stop_grace_period: 1s
+
+  web:
+    image: nginx:1.30-alpine
+    ports:
+      - "127.0.0.1:8086:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro # bind mount: a folder from your computer, read-only inside
+      - logs:/usr/share/nginx/html/log:ro # the same named volume, read-only here
+
+volumes:
+  logs: {}

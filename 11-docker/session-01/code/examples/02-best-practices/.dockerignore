@@ -1,0 +1,11 @@
+# Never sent to the builder: smaller context, faster builds, no secrets in images
+node_modules
+npm-debug.log*
+.git
+.env
+.env.*
+Dockerfile*
+.dockerignore
+README.md
+test
+coverage

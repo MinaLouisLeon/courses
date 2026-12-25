@@ -1,0 +1,18 @@
+# Task 02: the notes app (../_shared) as one Compose project. Fill in the TODOs, then:
+#   node scripts/check.mjs tasks/02-compose
+name: task02
+
+services:
+  db:
+    image: mongo:9.0
+    # TODO: a healthcheck (mongosh … db.adminCommand('ping')), a named volume for /data/db, the backend network only
+
+  api:
+    build: ../_shared/notes-api
+    # TODO: MONGODB_URI for the database service, start only when db is healthy, both networks, no published ports
+
+  web:
+    build: ../_shared/notes-web
+    # TODO: publish it on port 8182, frontend network only, start when api is healthy
+
+# TODO: two networks (frontend; backend, internal) and one named volume
