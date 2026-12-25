@@ -1,0 +1,9 @@
+{
+  "name": "02-product-queries",
+  "private": true,
+  "type": "module",
+  "description": "Product queries",
+  "scripts": {
+    "test": "node --test"
+  }
+}

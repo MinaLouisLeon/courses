@@ -1,0 +1,14 @@
+/* Shared look for the Session 4 examples and tasks */
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
+body { max-width: 52rem; margin: 0 auto; padding: 1.5rem; }
+button, input, select { font: inherit; min-height: 2.75rem; }
+button { padding: 0.25rem 1rem; border: 2px solid currentcolor; border-radius: 999px; background: none; cursor: pointer; }
+.card { padding: 1rem; border: 1px solid #8884; border-radius: 12px; margin-block: 1rem; }
+.sale { color: #c2410c; font-weight: 700; }
+.highlight { outline: 3px solid #1fae9e; }
+.log { min-height: 6rem; padding: 0.75rem; border-radius: 8px; background: #8881; font-family: ui-monospace, monospace; white-space: pre-wrap; }
+.tip { padding: 0.25rem 0.5rem; border-radius: 6px; background: #14162b; color: #fff; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#checks { margin-top: 2rem; padding: 1rem; border: 2px dashed #8886; border-radius: 12px; }
+#checks li.pass::marker { content: "✓  "; color: #0f766e; }
+#checks li.fail::marker { content: "✗  "; color: #b91c1c; }

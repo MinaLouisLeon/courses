@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task 03: events</title>
+    <link rel="stylesheet" href="../../examples/demo.css" />
+    <script defer src="script.js"></script>
+    <script defer src="check-lib.js"></script>
+    <script defer src="check.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Quantity, favourites and colours</h1>
+      <div class="card">
+        <button type="button" id="minus" aria-label="One less">−</button>
+        <label for="qty" class="visually-hidden">Quantity</label>
+        <input id="qty" type="number" min="1" max="5" value="1" />
+        <button type="button" id="plus" aria-label="One more">+</button>
+        <p id="line-total">350 EGP</p>
+      </div>
+      <p><button type="button" id="fav" aria-pressed="false">♡ Add to favourites</button></p>
+      <p><span id="info" tabindex="0" class="card">Delivery info</span> <span id="tip" class="tip" hidden>Free from 1,000 EGP</span></p>
+      <ul id="colours" class="card">
+        <li><button type="button" data-colour="black">Black</button></li>
+        <li><button type="button" data-colour="white">White</button></li>
+        <li><button type="button" data-colour="grey">Grey</button></li>
+      </ul>
+      <p>Chosen colour: <output id="chosen">none</output></p>
+      <form id="notify">
+        <label for="email">Email me when it's back</label>
+        <input id="email" name="email" type="email" required />
+        <button type="submit">Notify me</button>
+      </form>
+      <p id="message" role="status"></p>
+    </main>
+  </body>
+</html>

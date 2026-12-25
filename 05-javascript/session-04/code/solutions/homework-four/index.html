@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Homework four: favourites</title>
+    <link rel="stylesheet" href="../../examples/demo.css" />
+    <script defer src="script.js"></script>
+    <script defer src="check-lib.js"></script>
+    <script defer src="check.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>ShopLite favourites</h1>
+      <p><span id="fav-count">0</span> favourites ·
+        <input id="only-favs" type="checkbox" /> <label for="only-favs">Show favourites only</label></p>
+      <ul id="grid" class="card"></ul>
+      <p id="fav-status" role="status"></p>
+      <template id="product">
+        <li class="product">
+          <span class="name"></span> · <span class="price"></span>
+          <button type="button" class="fav" aria-pressed="false"><span class="visually-hidden">Favourite</span> ♡</button>
+        </li>
+      </template>
+    </main>
+  </body>
+</html>

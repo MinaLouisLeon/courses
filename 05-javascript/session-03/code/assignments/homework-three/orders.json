@@ -1,0 +1,12 @@
+[
+  { "id": "SL-1001", "customer": "Layla Hassan", "governorate": "Alexandria", "status": "delivered",
+    "items": [{ "id": "mouse", "qty": 2 }, { "id": "lamp", "qty": 1 }] },
+  { "id": "SL-1002", "customer": "Omar Fathy", "governorate": "Gharbia", "status": "shipped",
+    "items": [{ "id": "headphones", "qty": 1 }] },
+  { "id": "SL-1003", "customer": "Nour Adel", "governorate": "Cairo", "status": "cancelled",
+    "items": [{ "id": "keyboard", "qty": 1 }, { "id": "hub", "qty": 1 }] },
+  { "id": "SL-1004", "customer": "Karim Samy", "governorate": "Giza", "status": "delivered",
+    "items": [{ "id": "backpack", "qty": 1 }, { "id": "mouse", "qty": 1 }] },
+  { "id": "SL-1005", "customer": "Layla Hassan", "governorate": "Alexandria", "status": "pending",
+    "items": [{ "id": "keyboard", "qty": 1 }, { "id": "mouse", "qty": 1 }, { "id": "lamp", "qty": 2 }] }
+]

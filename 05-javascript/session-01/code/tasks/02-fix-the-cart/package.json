@@ -1,0 +1,9 @@
+{
+  "name": "02-fix-the-cart",
+  "private": true,
+  "type": "module",
+  "description": "Fix the cart total",
+  "scripts": {
+    "test": "node --test"
+  }
+}

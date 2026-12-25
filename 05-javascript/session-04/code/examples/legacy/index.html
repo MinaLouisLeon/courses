@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Legacy: inline handlers and keyCode</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script defer src="legacy.legacy.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>The old ways</h1>
+      <!-- 1. Inline handler attributes: HTML and JavaScript mixed, global functions, blocked by strict CSP -->
+      <button type="button" onclick="addToCart('lamp')">Add lamp (inline onclick)</button>
+      <!-- 2. keyCode / which numbers and the keypress event -->
+      <p><label for="old-input">Type here</label> <input id="old-input" type="text" /></p>
+      <pre class="log" id="log"></pre>
+      <!-- 3. jQuery (not loaded here): $(".price").addClass("sale"); $("#buy").on("click", fn); -->
+    </main>
+  </body>
+</html>

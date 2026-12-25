@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Example 05: events</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Events</h1>
+      <p><button type="button" id="add">Add to cart</button> Clicks: <output id="clicks">0</output></p>
+      <p><span id="hover-me" class="card">Hover over me</span> <span id="tip" class="tip" hidden>Free delivery from 1,000 EGP</span></p>
+      <form id="form" class="card">
+        <label for="qty">Quantity (try the arrow keys)</label>
+        <input id="qty" name="qty" type="number" min="1" max="5" value="1" />
+        <label for="gov">Governorate</label>
+        <select id="gov" name="gov"><option>Cairo</option><option>Gharbia</option></select>
+        <button type="submit">Save</button>
+      </form>
+      <pre class="log" id="log" aria-live="polite"></pre>
+    </main>
+  </body>
+</html>
