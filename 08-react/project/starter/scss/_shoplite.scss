@@ -1,0 +1,152 @@
+// What Bootstrap doesn't provide. Bootstrap's mixins and variables come from the configured module.
+@use "bootstrap/scss/bootstrap" as bs;
+
+// Icons from the inline sprite (Bootstrap Icons): sit on the text baseline like the icon font does
+.bi {
+  display: inline-block;
+  width: 1em;               // the width/height attributes are only a fallback: icons scale with the text (fs-4…)
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+// Prices: the sale price isn't underlined; the old price is smaller and muted (also in cards built by the script)
+.price {
+  ins {
+    text-decoration: none;
+  }
+
+  del {
+    font-size: 0.875em;
+    font-weight: 400;
+    color: var(--bs-secondary-color);
+  }
+}
+
+// The dark logo becomes white on the dark navbar (milestone 2's trick)
+.navbar-brand img {
+  filter: brightness(0) invert(1);
+}
+
+// Product cards: a gentle lift on hover and focus (the whole card is a link: .stretched-link)
+.product-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-2px);
+    box-shadow: bs.$box-shadow;
+  }
+
+  .card-img-top {
+    background: var(--bs-tertiary-bg);
+  }
+
+  // The keyboard focus ring goes around the whole card, not just the title
+  .stretched-link:focus-visible {
+    outline: 0;
+    box-shadow: none;
+
+    &::after {
+      border-radius: var(--bs-card-border-radius);
+      box-shadow: var(--bs-focus-ring-x, 0) var(--bs-focus-ring-y, 0) var(--bs-focus-ring-blur, 0) var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+    }
+  }
+}
+
+// Product page: the buy box stays in view beside the photo from md, below the sticky navbar
+.product-buy {
+  @include bs.media-breakpoint-up(md) {
+    top: 5rem;
+  }
+}
+
+.qty-input {
+  width: 6rem;
+}
+
+// Checkout: the summary sticks beside the form from lg
+// (only from lg: below it the card is position: relative, and "top" would push it over the form)
+.order-summary {
+  @include bs.media-breakpoint-up(lg) {
+    top: 5rem;
+  }
+}
+
+// Cart: compact quantity boxes; the table scrolls inside its box on very small screens (.table-responsive)
+.cart-table .form-select {
+  width: 5rem;
+}
+
+.cart-table :is(thead th, tbody td):nth-child(4),
+.cart-table tfoot td:nth-child(2) {
+  text-align: end;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card {
+    transition: none;
+
+    &:hover,
+    &:focus-within {
+      transform: none;
+    }
+  }
+}
+
+// Windows high contrast: draw the edges Bootstrap draws with backgrounds and shadows
+@media (forced-colors: active) {
+  .product-card,
+  .order-summary {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .btn,
+  .toast-container,
+  form[role="search"] {
+    display: none !important;
+  }
+
+  .product-card {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+  }
+}
+
+// ---- Milestone 6 (React): components that replaced Bootstrap's JavaScript
+
+// <main> gets focus after each navigation (RootLayout) so screen readers start there; it isn't a control, so no ring
+#main:focus {
+  outline: 0;
+}
+
+// The native <dialog> holds Bootstrap's .modal-content (components/Modal.tsx)
+dialog.modal-dialog-native {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  color: var(--bs-body-color);
+  background: transparent;
+
+  &::backdrop {
+    background: rgba(bs.$black, 0.5);
+  }
+}
+
+// Small product photos in the cart and wishlist
+.cart-thumb {
+  width: 4rem;
+  flex-shrink: 0;
+}
+
+// The filters drawer sits above the backdrop React adds (Bootstrap's script would add both)
+.offcanvas-lg.show {
+  z-index: bs.$zindex-offcanvas;
+}

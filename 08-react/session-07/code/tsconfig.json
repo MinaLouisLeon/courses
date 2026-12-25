@@ -1,0 +1,14 @@
+{
+  // For the vite config files and the scripts folder. Each other folder has its own tsconfig.json.
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": ["vite.config.ts", "vite.analyze.config.ts", "vite.compiler.config.ts"]
+}

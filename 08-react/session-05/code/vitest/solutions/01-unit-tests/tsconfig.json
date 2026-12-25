@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": [
+    ".",
+    "../../src",
+    "../../examples/04-integration",
+    "../../test/setup.ts"
+  ]
+}
