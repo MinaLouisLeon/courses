@@ -1,0 +1,41 @@
+id,age,city,purchases_6_months,device_last_purchase,payment_last_purchase,abandoned_cart_3_months,main_reason,first_time_trust,create_account_before_paying,comment
+R01,25-34,Alexandria,2-3 times,Laptop/desktop,Cash on delivery,Yes,Had to create an account,Known brand,No,Show delivery cost on the product page please
+R02,25-34,Mansoura,2-3 times,Phone,Card,Yes,Had to create an account,Reviews,Only after the order,
+R03,25-34,Giza,2-3 times,Phone,Cash on delivery,No,,Cash on delivery available,Only after the order,My address keeps getting cleared on mobile
+R04,45+,Alexandria,4+ times,Phone,Cash on delivery,Yes,Unexpected delivery fee,Cash on delivery available,No,
+R05,25-34,Cairo,2-3 times,Laptop/desktop,Cash on delivery,No,,Reviews,Only after the order,I want to know if the keyboard has Arabic letters
+R06,45+,Giza,4+ times,Laptop/desktop,Instalments,Yes,Unexpected delivery fee,Reviews,No,
+R07,25-34,Alexandria,Once,Laptop/desktop,Mobile wallet,Yes,Unexpected delivery fee,Clear returns policy,No,Instalments for expensive items
+R08,25-34,Alexandria,4+ times,Laptop/desktop,Cash on delivery,Yes,Not sure when it would arrive,Real photos,No,
+R09,18-24,Alexandria,4+ times,Phone,Cash on delivery,No,,Cash on delivery available,Only after the order,Real photos not 3D renders
+R10,25-34,Tanta,4+ times,Laptop/desktop,Cash on delivery,Yes,Not sure when it would arrive,Clear returns policy,No,
+R11,25-34,Alexandria,2-3 times,Phone,Card,Yes,Had to create an account,Cash on delivery available,Only after the order,Tell me the delivery day
+R12,35-44,Mansoura,2-3 times,Phone,Cash on delivery,Yes,Not sure when it would arrive,Reviews,Yes,
+R13,35-44,Mansoura,2-3 times,Laptop/desktop,Cash on delivery,Yes,Just browsing,Real photos,Yes,Why do I need an account to buy a mouse?
+R14,18-24,Alexandria,Once,Phone,Card,Yes,Unexpected delivery fee,Reviews,Only after the order,
+R15,25-34,Alexandria,4+ times,Phone,Cash on delivery,Yes,Had to create an account,Clear returns policy,No,WhatsApp support would be great
+R16,18-24,Aswan,2-3 times,Phone,Cash on delivery,Not sure,,Reviews,Yes,
+R17,45+,Cairo,Once,Phone,Mobile wallet,No,,Cash on delivery available,Only after the order,
+R18,25-34,Cairo,4+ times,Phone,Cash on delivery,Yes,Payment method not offered,Clear returns policy,Only after the order,Return shipping should be free if it's broken
+R19,18-24,Cairo,4+ times,Phone,Card,No,,Reviews,No,
+R20,35-44,Giza,2-3 times,Phone,Cash on delivery,Yes,Just browsing,Reviews,No,
+R21,18-24,Cairo,2-3 times,Phone,Card,No,,Reviews,Yes,Too many fields at checkout
+R22,25-34,Alexandria,2-3 times,Phone,Instalments,Yes,Unexpected delivery fee,Reviews,No,
+R23,35-44,Alexandria,Once,Laptop/desktop,Card,Yes,Unexpected delivery fee,Known brand,Yes,
+R24,25-34,Cairo,Once,Phone,Card,No,,Cash on delivery available,No,Explain specs in simple words
+R25,18-24,Aswan,4+ times,Phone,Card,No,,Clear returns policy,Only after the order,
+R26,35-44,Giza,Once,Phone,Mobile wallet,Yes,Checkout too long,Clear returns policy,No,
+R27,25-34,Cairo,Once,Phone,Cash on delivery,Not sure,,Real photos,Only after the order,Discount for buying 2
+R28,35-44,Cairo,2-3 times,Laptop/desktop,Cash on delivery,Yes,Unexpected delivery fee,Cash on delivery available,No,
+R29,35-44,Alexandria,Once,Phone,Cash on delivery,Yes,Checkout too long,Real photos,Only after the order,
+R30,25-34,Giza,4+ times,Phone,Cash on delivery,Yes,Unexpected delivery fee,Clear returns policy,No,
+R31,25-34,Alexandria,4+ times,Phone,Mobile wallet,Not sure,,Known brand,Only after the order,Phone number field never accepts my format
+R32,18-24,Cairo,2-3 times,Phone,Mobile wallet,Yes,Unexpected delivery fee,Clear returns policy,No,
+R33,18-24,Alexandria,2-3 times,Phone,Card,Yes,Payment method not offered,Reviews,Yes,
+R34,18-24,Cairo,2-3 times,Phone,Cash on delivery,No,,Cash on delivery available,Only after the order,
+R35,18-24,Giza,2-3 times,Laptop/desktop,Card,Yes,Had to create an account,Clear returns policy,No,Love cash on delivery
+R36,35-44,Tanta,2-3 times,Laptop/desktop,Cash on delivery,Yes,Not sure when it would arrive,Clear returns policy,Yes,
+R37,25-34,Alexandria,4+ times,Phone,Mobile wallet,No,,Clear returns policy,No,
+R38,18-24,Cairo,2-3 times,Phone,Cash on delivery,Yes,Checkout too long,Clear returns policy,Only after the order,
+R39,25-34,Mansoura,2-3 times,Phone,Cash on delivery,No,,Cash on delivery available,Only after the order,
+R40,25-34,Cairo,Once,Tablet,Cash on delivery,No,,Real photos,Only after the order,

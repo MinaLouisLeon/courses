@@ -1,0 +1,245 @@
+/* wire.css: a low-fidelity wireframe kit for developers.
+   Grey boxes, no colour, no real images: the point is structure and priority, not looks.
+   Use the classes on plain HTML, open it in a browser, resize to check mobile and desktop. */
+:root {
+  --w-ink: #2b2d38;
+  --w-mid: #8a8d9b;
+  --w-light: #d6d8e0;
+  --w-fill: #eef0f4;
+  --w-note: #c2410c;
+
+  color: var(--w-ink);
+  font-family: "Comic Neue", "Segoe Print", "Chalkboard SE", system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+  background: #fafafa;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5rem;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}
+
+.w-frame {
+  max-width: 72rem;
+  margin: 0 auto 2rem;
+  border: 2px solid var(--w-ink);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.w-frame--phone {
+  max-width: 24rem;
+  border-width: 3px;
+  border-radius: 28px;
+  padding-block: 1.25rem;
+}
+
+.w-label {
+  display: block;
+  max-width: 72rem;
+  margin: 0 auto 0.5rem;
+  color: var(--w-mid);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.w-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-block-end: 2px solid var(--w-ink);
+}
+
+.w-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.w-section {
+  padding: 1rem;
+}
+
+.w-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+}
+
+.w-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.w-box {
+  padding: 0.75rem;
+  border: 2px solid var(--w-ink);
+  border-radius: 6px;
+}
+
+.w-dashed {
+  border-style: dashed;
+}
+
+/* Image placeholder: a box with a cross */
+.w-img {
+  position: relative;
+  aspect-ratio: var(--ratio, 4 / 3);
+  border: 2px solid var(--w-ink);
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--w-mid) 50%, transparent calc(50% + 1px)),
+    linear-gradient(to top left, transparent calc(50% - 1px), var(--w-mid) 50%, transparent calc(50% + 1px)),
+    var(--w-fill);
+}
+
+/* Text placeholder: grey lines */
+.w-text {
+  display: grid;
+  gap: 0.45rem;
+  margin-block: 0.5rem;
+}
+
+.w-text::before,
+.w-text::after,
+.w-text span {
+  height: 0.55rem;
+  border-radius: 99px;
+  background: var(--w-light);
+  content: "";
+}
+
+.w-text::after {
+  width: 60%;
+}
+
+.w-logo {
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--w-ink);
+  font-weight: 700;
+}
+
+.w-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid var(--w-ink);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--w-ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.w-btn--primary {
+  background: var(--w-ink);
+  color: #fff;
+}
+
+.w-btn--block {
+  width: 100%;
+}
+
+.w-input {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-block: 0.25rem 0.75rem;
+  padding: 0.5rem;
+  border: 2px solid var(--w-ink);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+}
+
+.w-field > span {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.w-chip {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--w-ink);
+  border-radius: 99px;
+  font-size: 0.85rem;
+}
+
+.w-muted {
+  color: var(--w-mid);
+}
+
+/* Annotation: a numbered orange dot plus a note list */
+.w-note {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--w-note);
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.w-notes {
+  max-width: 72rem;
+  margin: 0 auto 2rem;
+  padding: 1rem 1.25rem;
+  border-inline-start: 4px solid var(--w-note);
+  background: #fff;
+  font-family: system-ui, sans-serif;
+}
+
+.w-notes li {
+  margin-block-end: 0.35rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--w-note);
+  outline-offset: 2px;
+}
+
+@media (width >= 48rem) {
+  .w-hide-desktop {
+    display: none;
+  }
+}
+
+@media (width < 48rem) {
+  body {
+    padding: 0.75rem;
+  }
+
+  .w-hide-mobile {
+    display: none;
+  }
+}

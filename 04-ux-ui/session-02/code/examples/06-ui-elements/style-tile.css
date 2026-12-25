@@ -1,0 +1,17 @@
+.sw {
+  display: flex;
+  gap: 3mm;
+  align-items: center;
+  margin-block-end: 2.5mm;
+}
+
+.chip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 12mm;
+  height: 12mm;
+  border: 1px solid #dcdfea;
+  border-radius: 8px;
+  font-weight: 700;
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Visual sitemap of ShopLite with proposed pages." />
+    <title>ShopLite sitemap</title>
+    <link rel="stylesheet" href="sitemap.css" />
+  </head>
+  <body>
+    <main>
+      <h1>ShopLite sitemap</h1>
+      <p class="lead">Every page and how it's reached. Dashed boxes are new pages proposed from the Session 1 research
+      (order tracking, returns, help). Orange boxes are task flows that run over several steps.</p>
+      <ul class="legend">
+        <li><span class="node">Page</span></li>
+        <li><span class="node node--task">Step in a flow</span></li>
+        <li><span class="node node--new">Proposed</span></li>
+      </ul>
+      <ul class="tree">
+        <li><span class="node node--home">Home<small>index.html</small></span>
+          <div class="cols">
+            <ul>
+              <li><span class="node">Products<small>all, with filters</small></span>
+                <ul>
+                  <li><span class="node">Keyboards and mice</span>
+                    <ul>
+                      <li><span class="node">KX-80 keyboard</span></li>
+                      <li><span class="node">Glide M2 mouse</span></li>
+                    </ul>
+                  </li>
+                  <li><span class="node">Audio</span><ul><li><span class="node">Calm H5 headphones</span></li></ul></li>
+                  <li><span class="node">Accessories</span>
+                    <ul>
+                      <li><span class="node">7-in-1 USB-C hub</span></li>
+                      <li><span class="node">Arc LED lamp</span></li>
+                    </ul>
+                  </li>
+                  <li><span class="node">Bags</span><ul><li><span class="node">Commuter backpack</span></li></ul></li>
+                </ul>
+              </li>
+            </ul>
+            <ul>
+              <li><span class="node">Cart</span>
+                <ul>
+                  <li><span class="node node--task">Checkout 1: delivery</span>
+                    <ul>
+                      <li><span class="node node--task">Checkout 2: payment and review</span>
+                        <ul><li><span class="node node--task">Thank you</span></li></ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li><span class="node node--new">Track an order<small>order number + phone, no account</small></span>
+                <ul><li><span class="node node--new">Start a return</span></li></ul>
+              </li>
+            </ul>
+            <ul>
+              <li><span class="node">Account<small>sign in, register, orders</small></span></li>
+              <li><span class="node">About</span><ul><li><span class="node">Delivery and returns</span></li></ul></li>
+              <li><span class="node node--new">Help<small>FAQ, WhatsApp, phone</small></span></li>
+              <li><span class="node">Contact</span></li>
+              <li><span class="node">Admin<small>staff only, not in navigation</small></span></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+      <section class="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">Notes for the class</h2>
+        <ul>
+          <li><strong>Organisation scheme:</strong> products are grouped by <em>topic</em> (what the thing is). The research
+          suggests adding a <em>task</em> entry point too: "Set up a home office", "Gifts for students".</li>
+          <li><strong>Depth:</strong> any product is two clicks from home (Products → category → product), or one with
+          search.</li>
+          <li><strong>Global navigation:</strong> Products, Track an order, Help, Cart. Utility navigation: Account.
+          Footer: About, Delivery and returns, Contact.</li>
+          <li><strong>Labels:</strong> "Track an order", not "Order management". Use the words customers used in interviews.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

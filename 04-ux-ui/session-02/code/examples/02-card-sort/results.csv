@@ -1,0 +1,361 @@
+participant,group_name,card
+P01,Keyboards and mice,KX-80 mechanical keyboard
+P01,Keyboards and mice,Glide M2 wireless mouse
+P01,Keyboards and mice,Monitor arm
+P01,Keyboards and mice,Large desk mat
+P01,Keyboards and mice,Wrist rest
+P01,Audio,Calm H5 noise-cancelling headphones
+P01,Audio,Webcam 1080p
+P01,Audio,USB microphone
+P01,Audio,Wireless earbuds
+P01,Audio,Bluetooth speaker
+P01,Audio,Noise machine
+P01,Cables and power,7-in-1 USB-C hub
+P01,Cables and power,Cable organiser kit
+P01,Cables and power,"Power bank 20,000 mAh"
+P01,Cables and power,Docking station
+P01,Cables and power,External SSD 1 TB
+P01,Lighting,Arc LED desk lamp
+P01,Lighting,Monitor light bar
+P01,Lighting,Ring light
+P01,Bags,Commuter laptop backpack
+P01,Bags,"USB-C cable, 2 m"
+P01,Bags,"Laptop sleeve 14"""
+P01,Desk and comfort,Laptop stand
+P01,Desk and comfort,Footrest
+P01,Desk and comfort,Ergonomic chair cushion
+P01,Desk and comfort,Phone stand
+P01,Desk and comfort,Blue-light glasses
+P01,Desk and comfort,Whiteboard 60 × 40 cm
+P01,Desk and comfort,Desk plant (artificial)
+P01,Other,Gift card
+P02,Input,KX-80 mechanical keyboard
+P02,Input,Glide M2 wireless mouse
+P02,Input,Large desk mat
+P02,Input,Wrist rest
+P02,Sound,Calm H5 noise-cancelling headphones
+P02,Sound,Webcam 1080p
+P02,Sound,USB microphone
+P02,Sound,Wireless earbuds
+P02,Sound,Bluetooth speaker
+P02,Sound,Noise machine
+P02,Connect and charge,7-in-1 USB-C hub
+P02,Connect and charge,Commuter laptop backpack
+P02,Connect and charge,Cable organiser kit
+P02,Connect and charge,"USB-C cable, 2 m"
+P02,Connect and charge,"Power bank 20,000 mAh"
+P02,Connect and charge,Docking station
+P02,Connect and charge,External SSD 1 TB
+P02,Lighting,Arc LED desk lamp
+P02,Lighting,Monitor light bar
+P02,Lighting,Ring light
+P02,Bags,Monitor arm
+P02,Bags,"Laptop sleeve 14"""
+P02,Desk and comfort,Laptop stand
+P02,Desk and comfort,Footrest
+P02,Desk and comfort,Ergonomic chair cushion
+P02,Desk and comfort,Phone stand
+P02,Desk and comfort,Blue-light glasses
+P02,Desk and comfort,Whiteboard 60 × 40 cm
+P02,Desk and comfort,Desk plant (artificial)
+P02,Other,Gift card
+P03,Typing and clicking,KX-80 mechanical keyboard
+P03,Typing and clicking,Glide M2 wireless mouse
+P03,Typing and clicking,Calm H5 noise-cancelling headphones
+P03,Typing and clicking,Large desk mat
+P03,Typing and clicking,Wrist rest
+P03,Typing and clicking,Monitor light bar
+P03,Headphones and speakers,Webcam 1080p
+P03,Headphones and speakers,USB microphone
+P03,Headphones and speakers,Wireless earbuds
+P03,Headphones and speakers,Bluetooth speaker
+P03,Headphones and speakers,Noise machine
+P03,Power and storage,7-in-1 USB-C hub
+P03,Power and storage,Cable organiser kit
+P03,Power and storage,"USB-C cable, 2 m"
+P03,Power and storage,"Power bank 20,000 mAh"
+P03,Power and storage,Docking station
+P03,Power and storage,External SSD 1 TB
+P03,Lighting,Arc LED desk lamp
+P03,Lighting,Ring light
+P03,Bags,Commuter laptop backpack
+P03,Bags,"Laptop sleeve 14"""
+P03,Desk and comfort,Monitor arm
+P03,Desk and comfort,Laptop stand
+P03,Desk and comfort,Footrest
+P03,Desk and comfort,Ergonomic chair cushion
+P03,Desk and comfort,Phone stand
+P03,Desk and comfort,Blue-light glasses
+P03,Desk and comfort,Whiteboard 60 × 40 cm
+P03,Desk and comfort,Desk plant (artificial)
+P03,Other,Gift card
+P04,Keyboards and mice,KX-80 mechanical keyboard
+P04,Keyboards and mice,Glide M2 wireless mouse
+P04,Keyboards and mice,Large desk mat
+P04,Keyboards and mice,Wrist rest
+P04,Audio,Webcam 1080p
+P04,Audio,USB microphone
+P04,Audio,Wireless earbuds
+P04,Audio,Bluetooth speaker
+P04,Audio,Noise machine
+P04,Cables and power,7-in-1 USB-C hub
+P04,Cables and power,Cable organiser kit
+P04,Cables and power,"USB-C cable, 2 m"
+P04,Cables and power,"Power bank 20,000 mAh"
+P04,Cables and power,Docking station
+P04,Cables and power,External SSD 1 TB
+P04,Lighting,Monitor light bar
+P04,Lighting,Ring light
+P04,Bags,Commuter laptop backpack
+P04,Bags,"Laptop sleeve 14"""
+P04,Desk and comfort,Calm H5 noise-cancelling headphones
+P04,Desk and comfort,Arc LED desk lamp
+P04,Desk and comfort,Monitor arm
+P04,Desk and comfort,Laptop stand
+P04,Desk and comfort,Footrest
+P04,Desk and comfort,Ergonomic chair cushion
+P04,Desk and comfort,Phone stand
+P04,Desk and comfort,Blue-light glasses
+P04,Desk and comfort,Whiteboard 60 × 40 cm
+P04,Desk and comfort,Desk plant (artificial)
+P04,Other,Gift card
+P05,Input,KX-80 mechanical keyboard
+P05,Input,Large desk mat
+P05,Input,Wrist rest
+P05,Sound,Calm H5 noise-cancelling headphones
+P05,Sound,Webcam 1080p
+P05,Sound,USB microphone
+P05,Sound,Wireless earbuds
+P05,Sound,Bluetooth speaker
+P05,Sound,Noise machine
+P05,Connect and charge,7-in-1 USB-C hub
+P05,Connect and charge,Cable organiser kit
+P05,Connect and charge,"USB-C cable, 2 m"
+P05,Connect and charge,"Power bank 20,000 mAh"
+P05,Connect and charge,Docking station
+P05,Connect and charge,External SSD 1 TB
+P05,Lighting,Arc LED desk lamp
+P05,Lighting,Monitor light bar
+P05,Lighting,Ring light
+P05,Bags,Commuter laptop backpack
+P05,Bags,Monitor arm
+P05,Bags,"Laptop sleeve 14"""
+P05,Desk and comfort,Laptop stand
+P05,Desk and comfort,Footrest
+P05,Desk and comfort,Ergonomic chair cushion
+P05,Desk and comfort,Phone stand
+P05,Desk and comfort,Blue-light glasses
+P05,Desk and comfort,Whiteboard 60 × 40 cm
+P05,Desk and comfort,Desk plant (artificial)
+P05,Other,Glide M2 wireless mouse
+P05,Other,Gift card
+P06,Typing and clicking,KX-80 mechanical keyboard
+P06,Typing and clicking,Glide M2 wireless mouse
+P06,Typing and clicking,Large desk mat
+P06,Typing and clicking,Wrist rest
+P06,Typing and clicking,"Laptop sleeve 14"""
+P06,Headphones and speakers,Webcam 1080p
+P06,Headphones and speakers,USB microphone
+P06,Headphones and speakers,Wireless earbuds
+P06,Headphones and speakers,Bluetooth speaker
+P06,Headphones and speakers,Noise machine
+P06,Power and storage,7-in-1 USB-C hub
+P06,Power and storage,Cable organiser kit
+P06,Power and storage,"USB-C cable, 2 m"
+P06,Power and storage,"Power bank 20,000 mAh"
+P06,Power and storage,Docking station
+P06,Power and storage,External SSD 1 TB
+P06,Lighting,Arc LED desk lamp
+P06,Lighting,Monitor light bar
+P06,Lighting,Ring light
+P06,Bags,Commuter laptop backpack
+P06,Desk and comfort,Calm H5 noise-cancelling headphones
+P06,Desk and comfort,Monitor arm
+P06,Desk and comfort,Laptop stand
+P06,Desk and comfort,Footrest
+P06,Desk and comfort,Ergonomic chair cushion
+P06,Desk and comfort,Phone stand
+P06,Desk and comfort,Blue-light glasses
+P06,Desk and comfort,Whiteboard 60 × 40 cm
+P06,Desk and comfort,Desk plant (artificial)
+P06,Other,Gift card
+P07,Work setup,KX-80 mechanical keyboard
+P07,Work setup,Glide M2 wireless mouse
+P07,Work setup,7-in-1 USB-C hub
+P07,Work setup,Monitor arm
+P07,Work setup,Laptop stand
+P07,Work setup,Large desk mat
+P07,Work setup,Cable organiser kit
+P07,Work setup,"USB-C cable, 2 m"
+P07,Work setup,Docking station
+P07,Work setup,External SSD 1 TB
+P07,Video calls,Calm H5 noise-cancelling headphones
+P07,Video calls,USB microphone
+P07,Video calls,Monitor light bar
+P07,Comfort and health,Arc LED desk lamp
+P07,Comfort and health,Wrist rest
+P07,Comfort and health,Footrest
+P07,Comfort and health,Ergonomic chair cushion
+P07,Comfort and health,Blue-light glasses
+P07,Comfort and health,Noise machine
+P07,On the go,Commuter laptop backpack
+P07,On the go,"Power bank 20,000 mAh"
+P07,On the go,Wireless earbuds
+P07,On the go,Bluetooth speaker
+P07,On the go,"Laptop sleeve 14"""
+P07,On the go,Phone stand
+P07,Decor,Ring light
+P07,Decor,Whiteboard 60 × 40 cm
+P07,Decor,Desk plant (artificial)
+P07,Gifts,Webcam 1080p
+P07,Gifts,Gift card
+P08,Work setup,KX-80 mechanical keyboard
+P08,Work setup,Glide M2 wireless mouse
+P08,Work setup,7-in-1 USB-C hub
+P08,Work setup,Monitor arm
+P08,Work setup,Laptop stand
+P08,Work setup,Large desk mat
+P08,Work setup,"USB-C cable, 2 m"
+P08,Work setup,Docking station
+P08,Work setup,External SSD 1 TB
+P08,Video calls,Calm H5 noise-cancelling headphones
+P08,Video calls,Webcam 1080p
+P08,Video calls,USB microphone
+P08,Video calls,Monitor light bar
+P08,Video calls,Ring light
+P08,Video calls,Noise machine
+P08,Comfort and health,Arc LED desk lamp
+P08,Comfort and health,Wrist rest
+P08,Comfort and health,Footrest
+P08,Comfort and health,Ergonomic chair cushion
+P08,Comfort and health,Blue-light glasses
+P08,On the go,Commuter laptop backpack
+P08,On the go,"Power bank 20,000 mAh"
+P08,On the go,Wireless earbuds
+P08,On the go,Bluetooth speaker
+P08,On the go,"Laptop sleeve 14"""
+P08,On the go,Phone stand
+P08,Decor,Whiteboard 60 × 40 cm
+P08,Decor,Desk plant (artificial)
+P08,Gifts,Cable organiser kit
+P08,Gifts,Gift card
+P09,Work setup,KX-80 mechanical keyboard
+P09,Work setup,Glide M2 wireless mouse
+P09,Work setup,7-in-1 USB-C hub
+P09,Work setup,Monitor arm
+P09,Work setup,Laptop stand
+P09,Work setup,Large desk mat
+P09,Work setup,Cable organiser kit
+P09,Work setup,"USB-C cable, 2 m"
+P09,Work setup,Ring light
+P09,Work setup,Docking station
+P09,Work setup,External SSD 1 TB
+P09,Video calls,Calm H5 noise-cancelling headphones
+P09,Video calls,Webcam 1080p
+P09,Video calls,USB microphone
+P09,Video calls,Monitor light bar
+P09,Comfort and health,Arc LED desk lamp
+P09,Comfort and health,Wrist rest
+P09,Comfort and health,Footrest
+P09,Comfort and health,Ergonomic chair cushion
+P09,Comfort and health,Blue-light glasses
+P09,Comfort and health,Noise machine
+P09,On the go,Commuter laptop backpack
+P09,On the go,"Power bank 20,000 mAh"
+P09,On the go,Wireless earbuds
+P09,On the go,Bluetooth speaker
+P09,On the go,"Laptop sleeve 14"""
+P09,On the go,Phone stand
+P09,Decor,Desk plant (artificial)
+P09,Gifts,Whiteboard 60 × 40 cm
+P09,Gifts,Gift card
+P10,Work setup,KX-80 mechanical keyboard
+P10,Work setup,Glide M2 wireless mouse
+P10,Work setup,7-in-1 USB-C hub
+P10,Work setup,Monitor arm
+P10,Work setup,Laptop stand
+P10,Work setup,Large desk mat
+P10,Work setup,"USB-C cable, 2 m"
+P10,Work setup,Docking station
+P10,Work setup,External SSD 1 TB
+P10,Video calls,Calm H5 noise-cancelling headphones
+P10,Video calls,Webcam 1080p
+P10,Video calls,USB microphone
+P10,Video calls,Monitor light bar
+P10,Video calls,Ring light
+P10,Comfort and health,Arc LED desk lamp
+P10,Comfort and health,Wrist rest
+P10,Comfort and health,Footrest
+P10,Comfort and health,Cable organiser kit
+P10,Comfort and health,Ergonomic chair cushion
+P10,Comfort and health,Blue-light glasses
+P10,Comfort and health,Noise machine
+P10,On the go,Commuter laptop backpack
+P10,On the go,"Power bank 20,000 mAh"
+P10,On the go,Wireless earbuds
+P10,On the go,Bluetooth speaker
+P10,On the go,"Laptop sleeve 14"""
+P10,Decor,Whiteboard 60 × 40 cm
+P10,Decor,Desk plant (artificial)
+P10,Gifts,Phone stand
+P10,Gifts,Gift card
+P11,On the desk,KX-80 mechanical keyboard
+P11,On the desk,Glide M2 wireless mouse
+P11,On the desk,7-in-1 USB-C hub
+P11,On the desk,Arc LED desk lamp
+P11,On the desk,Monitor arm
+P11,On the desk,Laptop stand
+P11,On the desk,Large desk mat
+P11,On the desk,Wrist rest
+P11,On the desk,Monitor light bar
+P11,On the desk,Phone stand
+P11,On the desk,Whiteboard 60 × 40 cm
+P11,On the desk,Desk plant (artificial)
+P11,For calls,Calm H5 noise-cancelling headphones
+P11,For calls,Webcam 1080p
+P11,For calls,USB microphone
+P11,For calls,Wireless earbuds
+P11,For calls,Ring light
+P11,Carry with you,Commuter laptop backpack
+P11,Carry with you,"Power bank 20,000 mAh"
+P11,Carry with you,Bluetooth speaker
+P11,Carry with you,"Laptop sleeve 14"""
+P11,Carry with you,External SSD 1 TB
+P11,Carry with you,Noise machine
+P11,Under the desk,Footrest
+P11,Under the desk,Cable organiser kit
+P11,Under the desk,Docking station
+P11,Under the desk,Ergonomic chair cushion
+P11,Health,"USB-C cable, 2 m"
+P11,Health,Blue-light glasses
+P11,Gifts,Gift card
+P12,On the desk,KX-80 mechanical keyboard
+P12,On the desk,Glide M2 wireless mouse
+P12,On the desk,7-in-1 USB-C hub
+P12,On the desk,Arc LED desk lamp
+P12,On the desk,Monitor arm
+P12,On the desk,Laptop stand
+P12,On the desk,Large desk mat
+P12,On the desk,Wrist rest
+P12,On the desk,Monitor light bar
+P12,On the desk,Phone stand
+P12,On the desk,Whiteboard 60 × 40 cm
+P12,On the desk,Desk plant (artificial)
+P12,For calls,Webcam 1080p
+P12,For calls,USB microphone
+P12,For calls,Wireless earbuds
+P12,For calls,Ring light
+P12,For calls,"Laptop sleeve 14"""
+P12,Carry with you,Commuter laptop backpack
+P12,Carry with you,"Power bank 20,000 mAh"
+P12,Carry with you,Bluetooth speaker
+P12,Carry with you,External SSD 1 TB
+P12,Under the desk,Footrest
+P12,Under the desk,Cable organiser kit
+P12,Under the desk,"USB-C cable, 2 m"
+P12,Under the desk,Docking station
+P12,Under the desk,Ergonomic chair cushion
+P12,Health,Blue-light glasses
+P12,Health,Noise machine
+P12,Gifts,Calm H5 noise-cancelling headphones
+P12,Gifts,Gift card

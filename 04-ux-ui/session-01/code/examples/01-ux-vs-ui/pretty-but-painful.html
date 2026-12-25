@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A deliberately bad checkout form for the UX vs UI discussion." />
+    <title>Checkout (pretty but painful)</title>
+    <link rel="stylesheet" href="pretty-but-painful.css" />
+  </head>
+  <body>
+    <header class="top">
+      <p class="brand">SHOPLITE</p>
+      <p class="steps">STEP 1 / 4</p>
+    </header>
+    <main class="wrap">
+      <h1>CHECKOUT</h1>
+      <div class="layout">
+        <form class="form" action="thanks.html">
+          <input type="text" name="name" placeholder="Name" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <input type="password" name="password" placeholder="Create a password" required />
+          <input type="text" name="dob" placeholder="Date of birth" required />
+          <input type="text" name="phone" placeholder="Phone" pattern="[0-9]{11}" required />
+          <input type="text" name="address" placeholder="Address" required />
+          <select name="area" required>
+            <option value="">Governorate</option>
+            <option>Sohag</option>
+            <option>Alexandria</option>
+            <option>Red Sea</option>
+            <option>Cairo</option>
+            <option>Aswan</option>
+            <option>Giza</option>
+          </select>
+          <p class="terms">
+            <input type="checkbox" name="terms" required />
+            <span>I accept the terms</span>
+          </p>
+          <div class="actions">
+            <button type="reset">RESET</button>
+            <button type="submit">SUBMIT</button>
+          </div>
+        </form>
+        <aside class="summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">ORDER</h2>
+          <ul>
+            <li><span>KX-80 mechanical keyboard</span> <span>1,450 EGP</span></li>
+            <li><span>Glide M2 wireless mouse</span> <span>350 EGP</span></li>
+            <li><span>Shipping</span> <span>Calculated later</span></li>
+          </ul>
+          <p class="total"><span>Total</span> <span>1,800 EGP*</span></p>
+        </aside>
+      </div>
+      <p class="fine">*Shipping, service fee and taxes are added at the last step.</p>
+    </main>
+  </body>
+</html>

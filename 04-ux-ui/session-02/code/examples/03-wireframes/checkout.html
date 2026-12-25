@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Low-fidelity wireframe of a one-page mobile checkout." />
+    <title>Wireframe: checkout</title>
+    <link rel="stylesheet" href="wire.css" />
+  </head>
+  <body>
+    <span class="w-label">Wireframe · checkout, one page · mobile first</span>
+    <main class="w-frame w-frame--phone">
+      <div class="w-bar"><span class="w-logo">ShopLite</span><span class="w-muted">Secure checkout</span></div>
+      <div class="w-section">
+        <div class="w-box"><strong>Your order</strong> <span class="w-note">1</span>
+          <p>Glide M2 mouse · 350<br />Delivery to Alexandria, Tue 1 Dec · 60<br /><strong>Total 410 EGP</strong></p></div>
+        <h2>Delivery <span class="w-note">2</span></h2>
+        <label class="w-field"><span>Full name</span><input class="w-input" type="text" /></label>
+        <label class="w-field"><span>Mobile number</span><input class="w-input" type="tel" /></label>
+        <label class="w-field"><span>Street address</span><input class="w-input" type="text" /></label>
+        <h2>Payment <span class="w-note">3</span></h2>
+        <div class="w-box"><strong>(•) Cash on delivery</strong><br />( ) Card<br />( ) Mobile wallet</div>
+        <p></p>
+        <a class="w-btn w-btn--primary w-btn--block" href="#">Place order · 410 EGP</a> <span class="w-note">4</span>
+        <p class="w-muted">No account needed. You can save your details after the order. <span class="w-note">5</span></p>
+      </div>
+    </main>
+    <ol class="w-notes">
+      <li>Order summary first on mobile, with delivery and the total. Nothing new appears at the end.</li>
+      <li>Only what delivery needs. Labels above fields; the phone field accepts spaces (shown in the hi-fi design).</li>
+      <li>Cash on delivery first: 55% of survey respondents used it.</li>
+      <li>The button repeats the amount, so there's no surprise.</li>
+      <li>Guest checkout; account offered after the order (only 7 of 40 would create one before paying).</li>
+    </ol>
+  </body>
+</html>

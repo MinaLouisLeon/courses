@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Calculate System Usability Scale scores." />
+    <title>SUS calculator</title>
+    <link rel="stylesheet" href="worksheet.css" />
+    <link rel="stylesheet" href="calculator.css" />
+    <script src="sus-calculator.js" defer></script>
+  </head>
+  <body>
+    <main class="sheet">
+      <header class="sheet-head"><h1>SUS calculator</h1><p>Paste one participant per line: 10 answers from 1 to 5</p></header>
+      <form id="sus-form">
+        <label for="answers"><strong>Answers</strong> (one line per participant, numbers separated by spaces or commas)</label>
+        <textarea id="answers" rows="7">4 2 5 1 4 2 5 2 4 1
+3 3 4 2 3 2 4 3 3 2
+5 1 5 1 5 1 5 1 5 2
+4 2 4 2 3 3 4 2 4 3
+2 4 3 3 2 4 3 4 2 3</textarea>
+        <p><button type="submit">Calculate</button></p>
+      </form>
+      <div id="out" role="status" aria-live="polite"></div>
+      <p class="footer-note">Sample answers are teaching data from five participants testing the ShopLite prototype.</p>
+    </main>
+  </body>
+</html>
