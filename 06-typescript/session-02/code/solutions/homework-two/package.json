@@ -1,0 +1,9 @@
+{
+  "name": "homework-two",
+  "private": true,
+  "type": "module",
+  "description": "Homework two: a typed order system in modules",
+  "scripts": {
+    "test": "tsc -p . && node --test"
+  }
+}

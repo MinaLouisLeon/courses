@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "categories": { "correctness": "error", "suspicious": "warn" },
+  "ignorePatterns": ["tasks/**", "hands-on/**", "examples/04-debugging/buggy-discount.ts", "examples/06-refactoring/before.ts", "examples/04-debugging/suppress.ts"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/ban-ts-comment": ["error", { "ts-expect-error": "allow-with-description" }],
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": "off",
+    "react/react-in-jsx-scope": "off"
+  }
+}

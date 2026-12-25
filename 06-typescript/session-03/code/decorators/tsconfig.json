@@ -1,0 +1,13 @@
+{
+  // Decorators generate code, so this folder is compiled with tsc and run with Node:  npm run decorators
+  "compilerOptions": {
+    "target": "es2022",
+    "lib": ["ES2023", "esnext.decorators"],
+    "module": "nodenext",
+    "types": ["node"],
+    "outDir": "dist",
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["*.ts"]
+}

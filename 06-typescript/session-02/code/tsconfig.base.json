@@ -1,0 +1,15 @@
+{
+  // Shared settings for every folder in this session (each folder has a tsconfig.json that extends this one).
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023"],
+    "module": "nodenext",
+    "types": ["node"],
+    "strict": true,                       // already the default since TypeScript 6; written here to be explicit
+    "noEmit": true,                       // tsc only checks; Node runs the .ts files itself
+    "allowImportingTsExtensions": true,   // import "./cart.ts", like Node expects
+    "erasableSyntaxOnly": true,           // only syntax Node can strip (no enums, namespaces, parameter properties)
+    "verbatimModuleSyntax": true,         // type-only imports must say "import type"
+    "skipLibCheck": true
+  }
+}

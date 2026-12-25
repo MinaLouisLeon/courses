@@ -1,0 +1,9 @@
+{
+  "name": "02-classes",
+  "private": true,
+  "type": "module",
+  "description": "Classes and inheritance",
+  "scripts": {
+    "test": "tsc -p . && node --test"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "01-annotate",
+  "private": true,
+  "type": "module",
+  "description": "Add the types",
+  "scripts": {
+    "test": "tsc -p . && node --test"
+  }
+}

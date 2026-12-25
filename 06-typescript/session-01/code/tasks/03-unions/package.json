@@ -1,0 +1,9 @@
+{
+  "name": "03-unions",
+  "private": true,
+  "type": "module",
+  "description": "Unions and narrowing",
+  "scripts": {
+    "test": "tsc -p . && node --test"
+  }
+}

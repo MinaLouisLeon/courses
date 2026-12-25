@@ -1,0 +1,19 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    "allowJs": true,
+    "checkJs": false,
+    "exactOptionalPropertyTypes": true,
+    "noUnusedLocals": true
+  },
+  "include": [
+    ".",
+    "../expect.ts"
+  ],
+  "exclude": [
+    "04-debugging/buggy-discount.ts"
+  ]
+}
