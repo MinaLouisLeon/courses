@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "ShopLite",
+    "slug": "shoplite",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "shoplite",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "example.shoplite"
+    },
+    "android": {
+      "package": "example.shoplite",
+      "adaptiveIcon": {
+        "backgroundColor": "#F28C28",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}

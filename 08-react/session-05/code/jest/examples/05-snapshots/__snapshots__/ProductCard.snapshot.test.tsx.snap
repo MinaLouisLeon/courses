@@ -1,0 +1,31 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ProductCard snapshots matches the saved markup for a sold-out product 1`] = `
+<article
+  aria-labelledby="p-headphones"
+  class="card"
+>
+  <img
+    alt=""
+    height="300"
+    src="/images/products/headphones-400.jpg"
+    width="400"
+  />
+  <h3
+    id="p-headphones"
+  >
+    Calm H5 noise-cancelling headphones
+  </h3>
+  <p
+    class="price"
+  >
+    2,300 EGP
+     
+  </p>
+  <p
+    class="badge badge--out"
+  >
+    Sold out
+  </p>
+</article>
+`;

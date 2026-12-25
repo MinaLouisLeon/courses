@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Keyboards, mice, headphones and desk accessories, delivered to every governorate in Egypt." />
+    <title>ShopLite</title>
+    <link rel="icon" href="/images/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#14162b" />
+    <script>
+      // Colour mode before the page is drawn, so dark-mode users never see a white flash.
+      // The same rule as src/lib/theme.ts (resolveTheme): the saved choice, or the system setting for "auto".
+      (() => {
+        let saved = "auto";
+        try { saved = localStorage.getItem("shoplite-theme") ?? "auto"; } catch { /* storage blocked */ }
+        const dark = saved === "dark" || (saved !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.bsTheme = dark ? "dark" : "light";
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 1rem">ShopLite needs JavaScript. Call us on +20 3 1234 5678 to order by phone.</p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+// ShopLite styles (milestone 5; milestone 6 imports them from src/main.tsx, and Vite compiles the Sass): Bootstrap 5.3 compiled with ShopLite's theme, plus the few styles Bootstrap doesn't have.
+// No separate build step: npm run dev and npm run build compile this file.
+// Milestone 2's hand-written design system (tokens, layout, components) is replaced by Bootstrap. Its design
+// decisions survive as Bootstrap variables below: the same colours, radii, fonts and 4.5:1 contrast.
+@use "bootstrap/scss/bootstrap" with (
+  // Colours: ShopLite's orange is the primary colour, with dark text (white on #ff6b3d fails 4.5:1)
+  $primary: #ff6b3d,
+  $secondary: #4a4e69,
+  $success: #198754,
+  $danger: #b91c1c,
+  $dark: #14162b,
+  $min-contrast-ratio: 4.5,
+
+  // Text and links (orange text would fail contrast, so links use the darker "accent text" colour)
+  $body-color: #14162b,
+  $body-secondary-color: #4a4e69,
+  $link-color: #c2410c,
+  $link-hover-color: #9a3412,
+  $body-color-dark: #e8e9f2,
+  $body-bg-dark: #0f1124,
+  $body-secondary-bg-dark: #181b33,
+  $body-tertiary-bg-dark: #22264a,
+  $body-secondary-color-dark: #b4b8d0,
+  $link-color-dark: #ff9a76,
+  $link-hover-color-dark: #ffc2ab,
+  $border-color-dark: #353a62,
+
+  // Focus: milestone 2's teal focus ring, visible on white, on orange and on the dark header
+  $focus-ring-color: rgba(#0f766e, 0.45),
+  $input-focus-border-color: #0f766e,
+
+  // Shape and type
+  $border-radius: 0.625rem,
+  $border-radius-sm: 0.375rem,
+  $border-radius-lg: 1rem,
+  $font-family-sans-serif: (system-ui, -apple-system, "Segoe UI", roboto, "Noto Sans Arabic", sans-serif),
+  $headings-font-weight: 700,
+  $enable-reduced-motion: true
+);
+@use "shoplite";
