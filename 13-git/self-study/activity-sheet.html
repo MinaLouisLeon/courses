@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Git and GitHub: self-study activity sheet</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  :root { --ink:#14162B; --ink2:#232744; --muted:#5D6279; --line:#DCDFEA; --mist:#F2F3F8;
+          --accent:#FF6B3D; --accent-soft:#FFE6DC; --teal:#1FAE9E; --teal-soft:#DDF5F1; --warn-soft:#FFF4DE; }
+  * { box-sizing: border-box; }
+  html { font-family: "Inter", system-ui, sans-serif; font-size: 9.6pt; color: var(--ink); line-height: 1.5;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; }
+  h1 { font-size: 21pt; margin: 0 0 1mm; letter-spacing: -0.01em; }
+  .kicker { color: var(--teal); font-size: 7.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .lead { color: var(--muted); margin: 1mm 0 4mm; max-width: 150mm; }
+  .head { position: relative; padding-bottom: 3mm; border-bottom: 1.5px solid var(--line); margin-bottom: 4mm; }
+  .orb { position: absolute; right: 0; top: 0; width: 18mm; height: 18mm; border-radius: 50%; background: var(--accent);
+         color: #fff; font: 700 15pt "JetBrains Mono", monospace; display: flex; align-items: center; justify-content: center; }
+  .meta { display: flex; gap: 6mm; font-size: 8.5pt; color: var(--muted); }
+  .meta b { color: var(--ink); }
+  h2 { font-size: 12.5pt; margin: 5mm 0 2mm; display: flex; align-items: center; gap: 2.5mm; break-after: avoid; }
+  h2 .n { background: var(--accent); color: #fff; width: 6.5mm; height: 6.5mm; border-radius: 50%; display: inline-flex;
+          align-items: center; justify-content: center; font-size: 9pt; flex: none; }
+  ol.steps { margin: 0; padding-left: 5mm; }
+  ol.steps li { margin: 0 0 1.6mm; padding-left: 1mm; }
+  ol.steps li::marker { color: var(--accent); font-weight: 700; }
+  code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.88em; background: var(--mist); padding: 0.05em 0.35em;
+         border-radius: 3px; color: #B5401C; }
+  pre { font: 8.3pt/1.5 "JetBrains Mono", Consolas, monospace; background: var(--ink); color: #E8EAF6; padding: 2.5mm 3.5mm;
+        border-radius: 2mm; margin: 1.5mm 0 2.5mm; white-space: pre-wrap; break-inside: avoid; }
+  pre .c { color: #8A90B2; }
+  .tip { background: var(--teal-soft); border-radius: 2mm; padding: 2mm 3.5mm; margin: 2mm 0; break-inside: avoid; font-size: 9pt; }
+  .tip b { color: #13786C; }
+  .warn { background: var(--accent-soft); border-radius: 2mm; padding: 2mm 3.5mm; margin: 2mm 0; break-inside: avoid; font-size: 9pt; }
+  .warn b { color: #C2410C; }
+  .check table { break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th { text-align: left; font-size: 7.5pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+       border-bottom: 1.5px solid var(--ink); padding: 1.5mm 2mm; }
+  td { border-bottom: 1px solid var(--line); padding: 1.15mm 2mm; vertical-align: top; }
+  td.box { width: 8mm; } td.box span { display: inline-block; width: 4mm; height: 4mm; border: 1.3px solid var(--ink2); border-radius: 1mm; }
+  td.no { width: 8mm; color: var(--accent); font-weight: 700; }
+  tr.part td { padding: 1mm 2mm; background: var(--mist); font-weight: 700; font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
+  .ar { background: var(--warn-soft); border: 1px solid #F5D9A6; border-radius: 2mm; padding: 2.5mm 4mm; margin: 4mm 0 0;
+        font-family: "IBM Plex Sans Arabic", "Inter", sans-serif; font-size: 10pt; line-height: 1.8; text-align: right; direction: rtl; break-inside: avoid; }
+  .ar bdi { white-space: nowrap; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="orb">git</div>
+  <div class="kicker">React Track · Course 13 · Self-study</div>
+  <h1>Git and GitHub: activity sheet</h1>
+  <p class="lead">Practise everything from both sessions on a repository of your own. Work through the four parts in order;
+  each step says what to type and what you should see. When you finish, run the self-check and tick the checklist on the last page.</p>
+  <div class="meta"><span><b>You need</b> a computer, a GitHub account, Node.js</span><span><b>Hand in</b> your repository link and the self-check output</span></div>
+</div>
+
+<h2><span class="n">1</span>Install and configure Git</h2>
+<ol class="steps">
+  <li>Install Git. <b>Windows:</b> <code>winget install --id Git.Git -e</code> or the installer from git-scm.com (keep the defaults,
+    choose your editor). <b>macOS:</b> <code>brew install git</code>. <b>Linux:</b> <code>sudo apt install git</code>. Check with <code>git --version</code>.</li>
+  <li>Tell Git who you are and how new repositories start:
+<pre>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"     <span class="c"># the email of your GitHub account</span>
+git config --global init.defaultBranch main
+git config --global core.editor "code --wait"         <span class="c"># or your editor</span>
+git config --global --list                            <span class="c"># check</span></pre></li>
+  <li>Install the GitHub CLI (<code>winget install GitHub.cli</code>, <code>brew install gh</code>) and sign in with <code>gh auth login</code>.
+    It sets up HTTPS credentials for Git, so you never type a password.</li>
+</ol>
+
+<h2><span class="n">2</span>Create a repository and put it on GitHub</h2>
+<ol class="steps">
+  <li>Make a folder <code>git-practice</code>, open a terminal in it and run <code>git init</code>. <code>git status</code> says
+    "On branch main, No commits yet".</li>
+  <li>Create <code>README.md</code> (a title and one line about the repository) and a <code>.gitignore</code> containing
+    <code>node_modules/</code>, <code>.env</code> and <code>*.log</code>. Then <code>git add README.md .gitignore</code> and
+    <code>git commit -m "Add a README and a gitignore"</code>.</li>
+  <li>Add a <code>notes.md</code> and grow it in at least five small commits, one idea each. Before each commit look at
+    <code>git diff</code>, then <code>git add -p</code> to review, then commit with a message that says <i>what changed</i>
+    ("Add notes on staging", not "update").</li>
+  <li>Read your history: <code>git log --oneline --graph</code>, <code>git show HEAD</code>, <code>git log -p notes.md</code>,
+    <code>git blame notes.md</code>.</li>
+  <li>Publish it: <code>gh repo create git-practice --public --source=. --push</code>. Open the repository on GitHub and find your commits.</li>
+</ol>
+<div class="tip"><b>Without gh:</b> create an empty repository on github.com (no README), then
+<code>git remote add origin https://github.com/&lt;you&gt;/git-practice.git</code> and <code>git push -u origin main</code>.</div>
+
+<h2><span class="n">3</span>Branches, a pull request and a conflict</h2>
+<ol class="steps">
+  <li><code>git switch -c feature/glossary</code>, add <code>glossary.md</code> with five Git terms, commit, and
+    <code>git push -u origin feature/glossary</code>.</li>
+  <li>Open a pull request: <code>gh pr create --fill</code> (or the "Compare &amp; pull request" button). Read the diff on GitHub,
+    leave yourself a comment, then merge with <b>Create a merge commit</b> and delete the branch.</li>
+  <li>Back home: <code>git switch main</code>, <code>git pull</code>, <code>git fetch --prune</code>, <code>git branch -d feature/glossary</code>.</li>
+  <li>Make a conflict on purpose. Create <code>feature/a</code> and <code>feature/b</code> from <code>main</code>; on each,
+    change <i>the same line</i> of <code>README.md</code> differently and commit. Merge <code>feature/a</code> into <code>main</code>,
+    then <code>git merge feature/b</code>.</li>
+  <li>Git stops with a conflict. Open <code>README.md</code>, keep what is right, delete the <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>,
+    <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> lines, then <code>git add README.md</code> and <code>git commit</code>.
+    Delete both branches and push.</li>
+</ol>
+
+<h2><span class="n">4</span>Undo safely and release</h2>
+<ol class="steps">
+  <li>Commit and push a change you'll regret (for example, a wrong line in <code>notes.md</code>). It's public now, so don't
+    rewrite history: <code>git revert &lt;hash&gt;</code> creates a new commit that undoes it. Push.</li>
+  <li>Practise the local undos on a scratch change: <code>git restore notes.md</code> (discard edits),
+    <code>git restore --staged notes.md</code> (unstage), <code>git commit --amend</code> on a commit you haven't pushed yet,
+    <code>git stash</code> and <code>git stash pop</code>.</li>
+  <li>Release: <code>git tag -a v1.0.0 -m "First release"</code>, <code>git push origin v1.0.0</code>, then
+    <code>gh release create v1.0.0 --generate-notes</code>.</li>
+  <li>Make sure everything is committed and pushed: <code>git status</code> says "nothing to commit, working tree clean" and
+    "up to date with 'origin/main'".</li>
+</ol>
+<div class="warn"><b>Never</b> <code>git push --force</code> to <code>main</code>, and never commit <code>.env</code>, keys or
+passwords. If a secret was pushed, revoke it first; removing it from history doesn't make it secret again.</div>
+
+<section class="check">
+<h2><span class="n">✓</span>Check your work</h2>
+<p>Download <code>self-check.mjs</code> from the course folder and run it on your repository. It only reads; it changes nothing.</p>
+<pre>node self-check.mjs C:\path\to\git-practice        <span class="c"># or ~/git-practice</span>
+<span class="c"># ✓  1. Git is installed (2.98)   …   16 of 16 done: the self-study is complete</span></pre>
+<p>Each ✗ line says how to fix it. Tick the boxes below as the self-check passes them.</p>
+
+<table>
+  <thead><tr><th></th><th>#</th><th>What the self-check looks for</th></tr></thead>
+  <tbody>
+    <tr class="part"><td colspan="3">Part 1: install and configure</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">1</td><td>Git is installed (2.28 or newer)</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">2</td><td>Your name and email are configured</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">3</td><td>New repositories start on <code>main</code></td></tr>
+    <tr class="part"><td colspan="3">Part 2: a repository on GitHub</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">4</td><td>The folder is a Git repository</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">5</td><td><code>origin</code> points to GitHub</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">6</td><td><code>README.md</code> and <code>.gitignore</code> are committed</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">7</td><td>At least 8 commits</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">8</td><td>Every message says what changed (no "update", "fix", "wip")</td></tr>
+    <tr class="part"><td colspan="3">Part 3: branches, a pull request, a conflict</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">9</td><td>History has a merge commit</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">10</td><td>Merged branches are deleted on GitHub</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">11</td><td>No conflict markers are left in the files</td></tr>
+    <tr class="part"><td colspan="3">Part 4: undo and release</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">12</td><td>A pushed commit was undone with <code>git revert</code></td></tr>
+    <tr><td class="box"><span></span></td><td class="no">13</td><td>An annotated tag <code>v1.0.0</code></td></tr>
+    <tr><td class="box"><span></span></td><td class="no">14</td><td>The tag is on GitHub</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">15</td><td>Your <code>main</code> and GitHub's <code>main</code> are the same commit</td></tr>
+    <tr><td class="box"><span></span></td><td class="no">16</td><td>Nothing uncommitted</td></tr>
+  </tbody>
+</table>
+
+<div class="two" style="margin-top:3mm">
+  <div class="tip"><b>Can you explain…</b> the working tree, the staging area and the repository? Why <code>revert</code> and not
+    <code>reset</code> on pushed commits? What <code>git pull</code> does in two steps?</div>
+  <div class="tip"><b>Going further:</b> add an SSH key (<code>ssh-keygen -t ed25519</code>) and switch <code>origin</code> to SSH;
+    push the same repository to GitLab.com as a second remote.</div>
+</div>
+
+<div class="ar">
+هذه ورقة نشاط للتعلم الذاتي: ثبّت <bdi>Git</bdi> واضبط اسمك وبريدك والفرع الافتراضي <bdi>main</bdi>، ثم أنشئ مستودعاً باسم <bdi>git-practice</bdi> بملف <bdi>README</bdi> و <bdi>.gitignore</bdi> وثمانية <bdi>commits</bdi> صغيرة على الأقل برسائل واضحة، وانشره على <bdi>GitHub.</bdi> بعد ذلك أنشئ فرعاً وطلب دمج (<bdi>pull request</bdi>) وادمجه، واصنع تعارضاً عن قصد وحلّه. ثم تراجع عن <bdi>commit</bdi> منشور بالأمر <bdi>git revert</bdi> دون إعادة كتابة التاريخ، وأنشئ وسماً <bdi>v1.0.0</bdi> وادفعه. في النهاية شغّل <bdi>self-check.mjs</bdi> على مستودعك، وضع علامة على كل بند ينجح، وسلّم رابط المستودع ونتيجة الفحص.
+</div>
+</section>
+
+</body>
+</html>
