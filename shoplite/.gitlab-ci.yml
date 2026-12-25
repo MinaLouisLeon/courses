@@ -1,0 +1,88 @@
+# ShopLite's pipeline on GitLab (Course 13, session 2): the same checks as .github/workflows/ci.yml.
+# GitLab runs it on every merge request and on pushes to main. GitLab.com's shared runners run each job in a container.
+stages: [check, test, trace, build]
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+default:
+  image: node:26 # Debian-based: the MongoDB binary the API's tests download needs glibc (not Alpine)
+  interruptible: true
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  MONGOMS_DOWNLOAD_DIR: "$CI_PROJECT_DIR/.cache/mongodb-binaries"
+
+.npm-cache: &npm-cache
+  cache:
+    key:
+      files: [package-lock.json, api/package-lock.json]
+    paths: [.npm/, .cache/mongodb-binaries/]
+
+commits:
+  stage: check
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    GIT_DEPTH: 0 # the whole history, to read the merge request's commits
+  script:
+    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - node scripts/check-commits.mjs "origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME..HEAD"
+
+shop:
+  stage: test
+  <<: *npm-cache
+  script:
+    - npm ci
+    - npm run lint
+    - npm run typecheck
+    - npm run docs:check
+    - npm run coverage
+    - npm run test:jest
+  coverage: '/All files\s*\|\s*[\d.]+\s*\|\s*[\d.]+\s*\|\s*[\d.]+\s*\|\s*([\d.]+)/'
+  artifacts:
+    when: always
+    paths: [coverage/]
+    expire_in: 1 week
+
+api:
+  stage: test
+  <<: *npm-cache
+  script:
+    - cd api
+    - npm ci
+    - npm run lint
+    - npm run check
+    - npm run coverage
+    - npm run test:jest
+  artifacts:
+    when: always
+    paths: [api/coverage/]
+    expire_in: 1 week
+
+trace:
+  stage: trace
+  <<: *npm-cache
+  needs: [shop, api]
+  script:
+    - npm ci
+    - npm ci --prefix api
+    - npm run trace
+  artifacts:
+    when: always
+    paths: [reports/]
+    expire_in: 1 month
+
+images:
+  stage: build
+  image: docker:29
+  services: [docker:29-dind]
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  needs: [shop, api]
+  script:
+    - cp api/.env.example api/.env # compose.yaml reads the API's settings from api/.env (not in the repository)
+    - docker compose build

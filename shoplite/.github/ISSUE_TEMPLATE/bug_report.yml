@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in ShopLite doesn't work as specified
+title: "fix: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+      placeholder: "I added 2 mice and WELCOME10 at checkout; the discount showed 70.5 EGP instead of 71 EGP."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: criterion
+    attributes:
+      label: Acceptance criterion
+      description: The criterion in docs/requirements/ this breaks, if you know it (e.g. CHK-04).
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Shop (browser), API, Docker setup, Documentation]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, device or OS
+      placeholder: "Chrome 143 on Android, 390 px wide"

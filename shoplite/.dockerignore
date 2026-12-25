@@ -1,0 +1,14 @@
+# For the web image (the root Dockerfile). api/Dockerfile has its own: api/Dockerfile.dockerignore
+**/node_modules
+dist
+coverage
+api
+.git
+.env
+.env.*
+!.env.example
+Dockerfile*
+.dockerignore
+compose*.yaml
+render.yaml
+*.md

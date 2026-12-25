@@ -1,0 +1,34 @@
+name: Feature request
+description: A new behaviour for ShopLite, as a user story with acceptance criteria
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: Who needs it, what they want, and why.
+      value: "As a …, I want …, so that …"
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Business rules
+      description: The rules with their numbers ("free from 1,000 EGP", "at most 5"). No "reasonable" or "fast".
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      description: Concrete examples, with real values and the boundaries.
+      value: |
+        - Given …
+          When …
+          Then …
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Open questions
+      description: What still needs a decision, and who decides.

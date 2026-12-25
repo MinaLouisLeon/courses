@@ -1,0 +1,20 @@
+# Used instead of ../.dockerignore when building api/Dockerfile (a Dockerfile-specific ignore file)
+**/node_modules
+**/coverage
+**/.env
+**/.env.*
+!**/.env.example
+.git
+dist
+src
+public
+scss
+test
+index.html
+*.config.*
+tsconfig*.json
+package.json
+package-lock.json
+api/Dockerfile*
+api/README.md
+api/docs
